@@ -90,7 +90,8 @@ extension NFCWriter: NFCTagReaderSessionDelegate {
     session.connect(to: tag) { error in
       if error != nil {
         session.invalidate(
-          errorMessage: String(localized: "Connection error. Please hold tag steady and try again."))
+          errorMessage: String(localized: "Connection error. Please hold tag steady and try again.")
+        )
         return
       }
 
@@ -121,7 +122,8 @@ extension NFCWriter: NFCTagReaderSessionDelegate {
       if error != nil {
         // Tag doesn't support NDEF queries (Amiibos, hotel cards, etc.)
         session.invalidate(
-          errorMessage: String(localized: "This tag cannot be written to. Use a blank NFC tag instead."))
+          errorMessage: String(
+            localized: "This tag cannot be written to. Use a blank NFC tag instead."))
         return
       }
 
@@ -148,7 +150,8 @@ extension NFCWriter: NFCTagReaderSessionDelegate {
     tag.queryNDEFStatus { status, capacity, error in
       if error != nil {
         session.invalidate(
-          errorMessage: String(localized: "This tag cannot be written to. Use a blank NFC tag instead."))
+          errorMessage: String(
+            localized: "This tag cannot be written to. Use a blank NFC tag instead."))
         return
       }
 

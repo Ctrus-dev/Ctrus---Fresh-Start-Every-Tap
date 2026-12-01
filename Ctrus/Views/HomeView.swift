@@ -317,7 +317,8 @@ struct HomeView: View {
         pendingDeepLinkStopAction = nil
       }
     } message: {
-      Text("A link is trying to stop your active session. Only continue if you opened this yourself.")
+      Text(
+        "A link is trying to stop your active session. Only continue if you opened this yourself.")
     }
   }
 

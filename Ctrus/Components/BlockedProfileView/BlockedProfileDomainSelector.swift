@@ -49,9 +49,9 @@ struct BlockedProfileDomainSelector: View {
           ? "\(domainCount) domain selected"
           : "\(domainCount) domains selected"
       )
-        .font(.footnote)
-        .foregroundStyle(.gray)
-        .padding(.top, 4)
+      .font(.footnote)
+      .foregroundStyle(.gray)
+      .padding(.top, 4)
     }
   }
 }

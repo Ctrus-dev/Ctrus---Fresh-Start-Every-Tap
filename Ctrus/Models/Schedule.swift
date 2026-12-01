@@ -214,7 +214,8 @@ struct BlockedProfileSchedule: Codable, Equatable {
 
     for daysBack in 0...1 {
       guard
-        let day = calendar.date(byAdding: .day, value: -daysBack, to: calendar.startOfDay(for: now)),
+        let day = calendar.date(
+          byAdding: .day, value: -daysBack, to: calendar.startOfDay(for: now)),
         let weekday = Weekday(rawValue: calendar.component(.weekday, from: day)),
         days.contains(weekday),
         let start = calendar.date(

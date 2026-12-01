@@ -292,9 +292,10 @@ private struct ParentTagsView: View {
       guard !parentTags.contains(where: { $0.uid == uid }) else { return }
 
       let usedNumbers = Set(parentTags.map(\.label))
-      let number = (1...(parentTags.count + 1)).first {
-        !usedNumbers.contains(String(localized: "Parents' Ctrus \($0)"))
-      } ?? parentTags.count + 1
+      let number =
+        (1...(parentTags.count + 1)).first {
+          !usedNumbers.contains(String(localized: "Parents' Ctrus \($0)"))
+        } ?? parentTags.count + 1
 
       parentTags.append(
         ParentTag(

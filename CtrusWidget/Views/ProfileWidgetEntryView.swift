@@ -12,8 +12,8 @@ import WidgetKit
 
 // MARK: - Widget View
 struct ProfileWidgetEntryView: View {
-    var entry: ProfileControlProvider.Entry
-    @Environment(\.widgetFamily) var widgetFamily: WidgetFamily   
+  var entry: ProfileControlProvider.Entry
+  @Environment(\.widgetFamily) var widgetFamily: WidgetFamily
 
   // Computed property to determine if we should use white text
   private var shouldUseWhiteText: Bool {
@@ -45,212 +45,212 @@ struct ProfileWidgetEntryView: View {
     return entry.deepLinkURL ?? URL(string: "Ctrus://")!
   }
 
-    var body: some View {
-        
-        switch widgetFamily {
+  var body: some View {
 
-        //Lockscreen: Inline widget above clock
-        case .accessoryInline:
-            if entry.isPauseActive {
-                Label(
-                    title: { Text("Paused") },
-                    icon: { Image(systemName: "pause.circle.fill") }
-                )
-            } else if entry.isBreakActive {
-                Label(
-                    title: { Text("On a Break") },
-                    icon: { Image(systemName: "cup.and.heat.waves.fill") }
-                )
-            } else if entry.isSessionActive, let startTime = entry.sessionStartTime {
-                Label(
-                    title: { Text(startTime, style: .timer) },
-                    icon: { Image(systemName: "clock.fill") }
-                )
-            } else {
-                Label(entry.profileName ?? String(localized: "No Profile"), systemImage: "hourglass")
+    switch widgetFamily {
+
+    //Lockscreen: Inline widget above clock
+    case .accessoryInline:
+      if entry.isPauseActive {
+        Label(
+          title: { Text("Paused") },
+          icon: { Image(systemName: "pause.circle.fill") }
+        )
+      } else if entry.isBreakActive {
+        Label(
+          title: { Text("On a Break") },
+          icon: { Image(systemName: "cup.and.heat.waves.fill") }
+        )
+      } else if entry.isSessionActive, let startTime = entry.sessionStartTime {
+        Label(
+          title: { Text(startTime, style: .timer) },
+          icon: { Image(systemName: "clock.fill") }
+        )
+      } else {
+        Label(entry.profileName ?? String(localized: "No Profile"), systemImage: "hourglass")
+      }
+
+    //Lockscreen: Regular rectangular widget
+    case .accessoryRectangular:
+      // Top section with profile name
+      VStack(alignment: .leading, spacing: 2) {
+        Text(entry.profileName ?? String(localized: "No Profile"))
+          .font(.caption)
+          .fontWeight(.bold)
+          .lineLimit(1)
+        // Status section with break (one line), pause (one line), or session timer with info (two lines)
+        if entry.isBreakActive {
+          HStack(spacing: 4) {
+            Image(systemName: "cup.and.heat.waves.fill")
+              .font(.caption2)
+            if let breakEndDate = entry.breakEndDate {
+              Text(breakEndDate, style: .timer)
+                .font(.caption2)
             }
-
-        //Lockscreen: Regular rectangular widget
-        case .accessoryRectangular:
-            // Top section with profile name
-            VStack(alignment: .leading, spacing: 2) {
-                Text(entry.profileName ?? String(localized: "No Profile"))
-                    .font(.caption)
-                    .fontWeight(.bold)
-                    .lineLimit(1)
-                // Status section with break (one line), pause (one line), or session timer with info (two lines)
-                if entry.isBreakActive {
-                    HStack(spacing: 4) {
-                        Image(systemName: "cup.and.heat.waves.fill")
-                            .font(.caption2)
-                        if let breakEndDate = entry.breakEndDate {
-                            Text(breakEndDate, style: .timer)
-                                .font(.caption2)
-                        }
-                    }
-                } else if entry.isPauseActive {
-                    HStack(spacing: 4) {
-                        Image(systemName: "pause.circle.fill")
-                            .font(.caption2)
-                        Text("Paused")
-                            .font(.caption2)
-                    }
-                // Session info (Blocked count + enabled options count)
-                } else if entry.isSessionActive, let startTime = entry.sessionStartTime {
-                    if let profile = entry.profileSnapshot {
-                        Text("\(getBlockedCount(from: profile)) Blocked")
-                            .font(.caption2)
-                            .foregroundStyle(.secondary)
-                    }
-                    // Bottom section: Timer
-                    HStack(spacing: 4) {
-                        Image(systemName: "clock.fill")
-                            .font(.caption2)
-                        Text(startTime, style: .timer)
-                            .font(.system(size: 16).bold())
-                    }
-                } else {
-                    Text("Tap to start")
-                        .font(.caption2)
-                        .foregroundStyle(.secondary)
-                }
-            }
-            
-            //Homescreen widget
-            default:
-                ZStack {
-                    // Main content
-                    VStack(spacing: 8) {
-                        // Top section: Profile name (left) and logo (right)
-                        HStack {
-                            Text(entry.profileName ?? String(localized: "No Profile"))
-                                .font(.system(size: 14))
-                                .fontWeight(.bold)
-                                .foregroundColor(shouldUseWhiteText ? .white : .primary)
-                                .lineLimit(1)
-
-                            Spacer()
-
-                            Image("CtrusInvLogo")
-                                .renderingMode(.template)
-                                .resizable()
-                                .scaledToFit()
-                                .frame(width: 40, height: 40)
-                                .foregroundColor(.white)
-                                .offset(x: 6)
-                        }
-                        .padding(.top, 8)
-
-                        // Middle section: Blocked count
-                        HStack {
-                            VStack(alignment: .leading, spacing: 2) {
-                                if let profile = entry.profileSnapshot {
-                                    let blockedCount = getBlockedCount(from: profile)
-
-                                    Text("\(blockedCount) Blocked")
-                                        .font(.system(size: 10))
-                                        .fontWeight(.medium)
-                                        .foregroundColor(shouldUseWhiteText ? .white : .secondary)
-                                } else {
-                                    Text("No profile selected")
-                                        .font(.system(size: 8))
-                                        .foregroundColor(shouldUseWhiteText ? .white : .secondary)
-                                }
-                            }
-
-                            Spacer()
-                        }
-
-                        // Bottom section: Status message or timer (takes up most space)
-                        VStack {
-                            if entry.isBreakActive {
-                                HStack(spacing: 4) {
-                                    Image(systemName: "cup.and.heat.waves.fill")
-                                        .font(.body)
-                                        .foregroundColor(.white)
-                                    if let breakEndDate = entry.breakEndDate {
-                                        Text(breakEndDate, style: .timer)
-                                            .font(.body)
-                                            .fontWeight(.bold)
-                                            .foregroundColor(.white)
-                                    }
-                                }
-                            } else if entry.isPauseActive {
-                                HStack(spacing: 4) {
-                                    Image(systemName: "pause.circle.fill")
-                                        .font(.body)
-                                        .foregroundColor(.white)
-                                    Text("Paused")
-                                        .font(.body)
-                                        .fontWeight(.bold)
-                                        .foregroundColor(.white)
-                                }
-                            } else if entry.isSessionActive {
-                                if let startTime = entry.sessionStartTime {
-                                    HStack(spacing: 4) {
-                                        Image(systemName: "clock.fill")
-                                            .font(.body)
-                                            .foregroundColor(.white)
-                                        Text(
-                                            Date(
-                                                timeIntervalSinceNow: startTime.timeIntervalSince1970
-                                                    - Date().timeIntervalSince1970
-                                            ),
-                                            style: .timer
-                                        )
-                                        .font(.system(size: 22))
-                                        .fontWeight(.bold)
-                                        .foregroundColor(.white)
-                                    }
-                                }
-                            } else {
-                                Link(destination: linkToOpen) {
-                                    Text(quickLaunchEnabled ? "Tap to launch" : "Tap to open")
-                                        .font(.body)
-                                        .fontWeight(.medium)
-                                        .foregroundColor(shouldUseWhiteText ? .white : .secondary)
-                                }
-                            }
-                        }
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
-                        .padding(.bottom, 8)
-                    }
-                    .blur(radius: isUnavailable ? 3 : 0)
-
-                    // Unavailable overlay
-                    if isUnavailable {
-                        VStack(spacing: 4) {
-                            Image(systemName: "exclamationmark.triangle.fill")
-                                .font(.title2)
-                                .foregroundColor(.orange)
-
-                            Text("Unavailable")
-                                .font(.system(size: 16))
-                                .fontWeight(.bold)
-                                .foregroundColor(.primary)
-
-                            Text("Different profile active")
-                                .font(.system(size: 10))
-                                .foregroundColor(.secondary)
-                                .multilineTextAlignment(.center)
-                        }
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
-                        .background(Color(UIColor.systemBackground).opacity(0.9))
-                        .cornerRadius(8)
-                    }
-                }
-            }
+          }
+        } else if entry.isPauseActive {
+          HStack(spacing: 4) {
+            Image(systemName: "pause.circle.fill")
+              .font(.caption2)
+            Text("Paused")
+              .font(.caption2)
+          }
+          // Session info (Blocked count + enabled options count)
+        } else if entry.isSessionActive, let startTime = entry.sessionStartTime {
+          if let profile = entry.profileSnapshot {
+            Text("\(getBlockedCount(from: profile)) Blocked")
+              .font(.caption2)
+              .foregroundStyle(.secondary)
+          }
+          // Bottom section: Timer
+          HStack(spacing: 4) {
+            Image(systemName: "clock.fill")
+              .font(.caption2)
+            Text(startTime, style: .timer)
+              .font(.system(size: 16).bold())
+          }
+        } else {
+          Text("Tap to start")
+            .font(.caption2)
+            .foregroundStyle(.secondary)
         }
-    }
+      }
 
-  // Helper function to count total blocked items
-  private func getBlockedCount(from profile: SharedData.ProfileSnapshot) -> Int {
-    let appCount =
-      profile.selectedActivity.categories.count + profile.selectedActivity.applications.count
-    let webDomainCount = profile.selectedActivity.webDomains.count
-    let customDomainCount = profile.domains?.count ?? 0
-    return appCount + webDomainCount + customDomainCount
+    //Homescreen widget
+    default:
+      ZStack {
+        // Main content
+        VStack(spacing: 8) {
+          // Top section: Profile name (left) and logo (right)
+          HStack {
+            Text(entry.profileName ?? String(localized: "No Profile"))
+              .font(.system(size: 14))
+              .fontWeight(.bold)
+              .foregroundColor(shouldUseWhiteText ? .white : .primary)
+              .lineLimit(1)
+
+            Spacer()
+
+            Image("CtrusInvLogo")
+              .renderingMode(.template)
+              .resizable()
+              .scaledToFit()
+              .frame(width: 40, height: 40)
+              .foregroundColor(.white)
+              .offset(x: 6)
+          }
+          .padding(.top, 8)
+
+          // Middle section: Blocked count
+          HStack {
+            VStack(alignment: .leading, spacing: 2) {
+              if let profile = entry.profileSnapshot {
+                let blockedCount = getBlockedCount(from: profile)
+
+                Text("\(blockedCount) Blocked")
+                  .font(.system(size: 10))
+                  .fontWeight(.medium)
+                  .foregroundColor(shouldUseWhiteText ? .white : .secondary)
+              } else {
+                Text("No profile selected")
+                  .font(.system(size: 8))
+                  .foregroundColor(shouldUseWhiteText ? .white : .secondary)
+              }
+            }
+
+            Spacer()
+          }
+
+          // Bottom section: Status message or timer (takes up most space)
+          VStack {
+            if entry.isBreakActive {
+              HStack(spacing: 4) {
+                Image(systemName: "cup.and.heat.waves.fill")
+                  .font(.body)
+                  .foregroundColor(.white)
+                if let breakEndDate = entry.breakEndDate {
+                  Text(breakEndDate, style: .timer)
+                    .font(.body)
+                    .fontWeight(.bold)
+                    .foregroundColor(.white)
+                }
+              }
+            } else if entry.isPauseActive {
+              HStack(spacing: 4) {
+                Image(systemName: "pause.circle.fill")
+                  .font(.body)
+                  .foregroundColor(.white)
+                Text("Paused")
+                  .font(.body)
+                  .fontWeight(.bold)
+                  .foregroundColor(.white)
+              }
+            } else if entry.isSessionActive {
+              if let startTime = entry.sessionStartTime {
+                HStack(spacing: 4) {
+                  Image(systemName: "clock.fill")
+                    .font(.body)
+                    .foregroundColor(.white)
+                  Text(
+                    Date(
+                      timeIntervalSinceNow: startTime.timeIntervalSince1970
+                        - Date().timeIntervalSince1970
+                    ),
+                    style: .timer
+                  )
+                  .font(.system(size: 22))
+                  .fontWeight(.bold)
+                  .foregroundColor(.white)
+                }
+              }
+            } else {
+              Link(destination: linkToOpen) {
+                Text(quickLaunchEnabled ? "Tap to launch" : "Tap to open")
+                  .font(.body)
+                  .fontWeight(.medium)
+                  .foregroundColor(shouldUseWhiteText ? .white : .secondary)
+              }
+            }
+          }
+          .frame(maxWidth: .infinity, maxHeight: .infinity)
+          .padding(.bottom, 8)
+        }
+        .blur(radius: isUnavailable ? 3 : 0)
+
+        // Unavailable overlay
+        if isUnavailable {
+          VStack(spacing: 4) {
+            Image(systemName: "exclamationmark.triangle.fill")
+              .font(.title2)
+              .foregroundColor(.orange)
+
+            Text("Unavailable")
+              .font(.system(size: 16))
+              .fontWeight(.bold)
+              .foregroundColor(.primary)
+
+            Text("Different profile active")
+              .font(.system(size: 10))
+              .foregroundColor(.secondary)
+              .multilineTextAlignment(.center)
+          }
+          .frame(maxWidth: .infinity, maxHeight: .infinity)
+          .background(Color(UIColor.systemBackground).opacity(0.9))
+          .cornerRadius(8)
+        }
+      }
+    }
   }
+}
+
+// Helper function to count total blocked items
+private func getBlockedCount(from profile: SharedData.ProfileSnapshot) -> Int {
+  let appCount =
+    profile.selectedActivity.categories.count + profile.selectedActivity.applications.count
+  let webDomainCount = profile.selectedActivity.webDomains.count
+  let customDomainCount = profile.domains?.count ?? 0
+  return appCount + webDomainCount + customDomainCount
+}
 
 #Preview(as: .systemSmall) {
   ProfileControlWidget()
@@ -720,18 +720,18 @@ struct ProfileWidgetEntryView: View {
     focusMessage: "Deep focus",
     useProfileURL: true
   )
-    
-    // Preview 3: No profile selected
-    ProfileWidgetEntry(
-      date: .now,
-      selectedProfileId: nil,
-      profileName: "No Profile Selected",
-      activeSession: nil,
-      profileSnapshot: nil,
-      deepLinkURL: URL(string: "Ctrus://"),
-      focusMessage: "Select a profile to get started",
-      useProfileURL: false
-    )
+
+  // Preview 3: No profile selected
+  ProfileWidgetEntry(
+    date: .now,
+    selectedProfileId: nil,
+    profileName: "No Profile Selected",
+    activeSession: nil,
+    profileSnapshot: nil,
+    deepLinkURL: URL(string: "Ctrus://"),
+    focusMessage: "Select a profile to get started",
+    useProfileURL: false
+  )
 
   // Preview 4: Break state
   let breakProfileId = UUID()

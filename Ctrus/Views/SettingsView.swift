@@ -397,7 +397,8 @@ struct SettingsView: View {
       .alert("Invalid Code", isPresented: $showInvalidUnlockCodeAlert) {
         Button("OK", role: .cancel) {}
       } message: {
-        Text("That unlock code isn't valid or has expired. Visit recover.ctrus.pt to get a new one.")
+        Text(
+          "That unlock code isn't valid or has expired. Visit recover.ctrus.pt to get a new one.")
       }
       .alert("Connection Problem", isPresented: $showUnlockNetworkErrorAlert) {
         Button("OK", role: .cancel) {}

@@ -125,7 +125,6 @@ final class BlockedProfileDraft: ObservableObject {
     isChildMode || !physicalUnblockItems.isEmpty
   }
 
-
   var selectedStrategyAllowsTimedBreaks: Bool {
     return selectedStrategy?.allowsTimedBreaks ?? true
   }

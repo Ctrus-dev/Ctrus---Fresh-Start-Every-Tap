@@ -221,7 +221,8 @@ struct ProfileUsageMiniBarChart: View {
           Text(label)
             .font(.system(size: 6, weight: .semibold))
             .foregroundStyle(
-              forcedLight ? Color.fixedLightSecondaryText.opacity(0.7) : Color.secondary.opacity(0.7)
+              forcedLight
+                ? Color.fixedLightSecondaryText.opacity(0.7) : Color.secondary.opacity(0.7)
             )
             .frame(maxWidth: .infinity)
         }
@@ -256,7 +257,8 @@ private struct ProfileSummaryMetadataLine: View {
     case .updatedAt(let date):
       let formatter = RelativeDateTimeFormatter()
       formatter.unitsStyle = .short
-      return String(localized: "Updated \(formatter.localizedString(for: date, relativeTo: Date()))")
+      return String(
+        localized: "Updated \(formatter.localizedString(for: date, relativeTo: Date()))")
     }
   }
 

@@ -191,8 +191,7 @@ class StrategyManager: ObservableObject {
     case invalidLink
   }
 
-  func resolveDeepLinkAction(_ profileId: String, context: ModelContext) -> DeepLinkSessionAction
-  {
+  func resolveDeepLinkAction(_ profileId: String, context: ModelContext) -> DeepLinkSessionAction {
     guard let profileUUID = UUID(uuidString: profileId) else {
       return .invalidLink
     }
@@ -385,7 +384,8 @@ class StrategyManager: ObservableObject {
         )
         self.errorMessage =
           String(
-            localized: "Profile \(profile.name) has disable background stops enabled, not stopping it"
+            localized:
+              "Profile \(profile.name) has disable background stops enabled, not stopping it"
           )
         return
       }
@@ -777,7 +777,8 @@ class StrategyManager: ObservableObject {
           grace: WakeAlarmManager.missedSessionGrace, skip: profile.scheduleSkip),
         // Already ran, and was stopped.
         !profile.sessions.contains(where: {
-          $0.startTime >= start.addingTimeInterval(-BlockedProfileSchedule.registrationSettleSeconds)
+          $0.startTime
+            >= start.addingTimeInterval(-BlockedProfileSchedule.registrationSettleSeconds)
         }),
         let profileSnapshot = SharedData.snapshot(for: profile.id.uuidString)
       else {
@@ -980,7 +981,9 @@ class StrategyManager: ObservableObject {
   // Recovery path for someone who lost their Ctrus tag and has no emergency
   // breaks left. The code is fetched from recover.ctrus.pt, outside the app,
   // and is single-use.
-  func unlockWithRecoveryCode(_ code: String, context: ModelContext) async -> RecoveryCodeVerification {
+  func unlockWithRecoveryCode(_ code: String, context: ModelContext) async
+    -> RecoveryCodeVerification
+  {
     // Child mode never contacts recover.ctrus.pt — only the parents end
     // sessions there.
     guard !ChildModeStore.isChildMode else {

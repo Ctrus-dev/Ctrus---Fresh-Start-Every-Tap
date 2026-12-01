@@ -64,26 +64,33 @@ private enum GuidedProfileStep: Int, Identifiable {
   var introDescription: String {
     switch self {
     case .name:
-      return String(localized: "Profiles group the apps, websites, and rules you want to use together.")
+      return String(
+        localized: "Profiles group the apps, websites, and rules you want to use together.")
     case .strategy:
       return String(localized: "Pick the blocking method that fits this profile.")
     case .apps:
-      return String(localized: "Select the apps or categories this profile should restrict or allow.")
+      return String(
+        localized: "Select the apps or categories this profile should restrict or allow.")
     case .domains:
-      return String(localized: "Add specific domains and decide whether Safari website blocking applies.")
+      return String(
+        localized: "Add specific domains and decide whether Safari website blocking applies.")
     case .strictUnlocks:
       return String(
-        localized: "You'll need to bring your iPhone close to your Ctrus to scan it before you can continue."
+        localized:
+          "You'll need to bring your iPhone close to your Ctrus to scan it before you can continue."
       )
     case .schedule:
       return String(
-        localized: "Choose the days of the week and start time this profile should turn on by itself."
+        localized:
+          "Choose the days of the week and start time this profile should turn on by itself."
       )
     case .breaks:
-      return String(localized: "Timed breaks let you pause once during a session without ending the profile.")
+      return String(
+        localized: "Timed breaks let you pause once during a session without ending the profile.")
     case .strictSafeguards:
       return String(
-        localized: "These settings make it harder to work around restrictions by deleting or installing apps."
+        localized:
+          "These settings make it harder to work around restrictions by deleting or installing apps."
       )
     case .review:
       return String(localized: "Create the profile now, or go back to adjust any section.")

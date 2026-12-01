@@ -23,8 +23,9 @@ class NFCScannerUtil: NSObject {
   private var urlToWrite: String?
 
   func scan(profileName: String) {
-    scan(alertMessage: String(
-      localized: "Hold your iPhone near your Ctrus to trigger \(profileName)"))
+    scan(
+      alertMessage: String(
+        localized: "Hold your iPhone near your Ctrus to trigger \(profileName)"))
   }
 
   func scan(alertMessage: String) {

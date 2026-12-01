@@ -262,7 +262,8 @@ class ShieldConfigurationExtension: ShieldConfigurationDataSource {
       ),
       (
         String(localized: "The tree takes time to bear fruit…"),
-        String(localized: "You keep coming back to \(title) whenever you want, that's the problem."),
+        String(
+          localized: "You keep coming back to \(title) whenever you want, that's the problem."),
         String(localized: "Got it")
       ),
       (

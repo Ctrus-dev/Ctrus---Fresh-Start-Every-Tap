@@ -25,9 +25,12 @@ struct DomainPicker: View {
   private var message: String {
     return allowMode
       ? String(
-        localized: "Apple limits this to 50 domains. Add domains that you want to remain accessible during sessions.")
+        localized:
+          "Apple limits this to 50 domains. Add domains that you want to remain accessible during sessions."
+      )
       : String(
-        localized: "Apple limits this to 50 domains. Add domains that you want to restrict during sessions.")
+        localized:
+          "Apple limits this to 50 domains. Add domains that you want to restrict during sessions.")
   }
 
   var body: some View {
@@ -132,7 +135,9 @@ struct DomainPicker: View {
     guard isValidDomain(trimmedDomain) else {
       showError(
         String(
-          localized: "Enter a valid domain without https:// or www. (e.g., google.com, reddit.com, facebook.com)")
+          localized:
+            "Enter a valid domain without https:// or www. (e.g., google.com, reddit.com, facebook.com)"
+        )
       )
       return
     }

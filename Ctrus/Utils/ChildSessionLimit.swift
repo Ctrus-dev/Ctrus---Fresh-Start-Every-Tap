@@ -183,7 +183,8 @@ enum ChildSessionLimit {
       let strategyData = profile.strategyData
     else { return nil }
     // StrategyTimerData's duration, which falls back to 15 minutes the same way.
-    let minutes = (try? JSONDecoder().decode(TimerDuration.self, from: strategyData))?
+    let minutes =
+      (try? JSONDecoder().decode(TimerDuration.self, from: strategyData))?
       .durationInMinutes ?? 15
     return TimeInterval(minutes * 60)
   }

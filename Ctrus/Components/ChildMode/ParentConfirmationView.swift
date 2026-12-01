@@ -177,10 +177,11 @@ struct ParentConfirmationView: View {
   private var lockText: some View {
     Text(
       String(
-        localized: "Too many attempts. Try again in \(Self.formattedWait(lockRemaining))."))
-      .font(.footnote)
-      .foregroundStyle(.secondary)
-      .multilineTextAlignment(.center)
+        localized: "Too many attempts. Try again in \(Self.formattedWait(lockRemaining)).")
+    )
+    .font(.footnote)
+    .foregroundStyle(.secondary)
+    .multilineTextAlignment(.center)
   }
 
   // MARK: - Actions

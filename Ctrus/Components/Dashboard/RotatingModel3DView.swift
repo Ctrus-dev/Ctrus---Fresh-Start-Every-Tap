@@ -1,7 +1,7 @@
 import SceneKit
-import simd
 import SwiftUI
 import UIKit
+import simd
 
 /// Interactive USDZ model: drag to rotate freely around its own center,
 /// and recolors its accent material to match the app's active theme color.

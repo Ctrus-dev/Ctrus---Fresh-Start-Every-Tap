@@ -122,10 +122,12 @@ struct BlockedProfileAppsFields: View {
 
     // iOS doesn't always shield every app in a chosen category.
     if !draft.enableAllowMode {
-      Text("If an app isn't blocked when you choose its whole category, open the category and select its apps one by one instead.")
-        .font(.caption)
-        .foregroundStyle(.secondary)
-        .fixedSize(horizontal: false, vertical: true)
+      Text(
+        "If an app isn't blocked when you choose its whole category, open the category and select its apps one by one instead."
+      )
+      .font(.caption)
+      .foregroundStyle(.secondary)
+      .fixedSize(horizontal: false, vertical: true)
     }
 
     ProfileFieldDivider(isVisible: showsSeparators)
@@ -164,7 +166,9 @@ struct BlockedProfileAppsSection: View {
   var disabled: Bool
 
   var body: some View {
-    Section(draft.enableAllowMode ? String(localized: "Allowed Apps") : String(localized: "Blocked Apps")) {
+    Section(
+      draft.enableAllowMode ? String(localized: "Allowed Apps") : String(localized: "Blocked Apps")
+    ) {
       BlockedProfileAppsFields(
         draft: draft,
         showingActivityPicker: $showingActivityPicker,
@@ -232,7 +236,10 @@ struct BlockedProfileDomainsSection: View {
   var disabled: Bool
 
   var body: some View {
-    Section(draft.enableAllowModeDomain ? String(localized: "Allowed Domains") : String(localized: "Blocked Domains")) {
+    Section(
+      draft.enableAllowModeDomain
+        ? String(localized: "Allowed Domains") : String(localized: "Blocked Domains")
+    ) {
       BlockedProfileDomainsFields(
         draft: draft,
         showingDomainPicker: $showingDomainPicker,
@@ -808,4 +815,3 @@ struct BlockedProfileStrictSafeguardsSection: View {
     }
   }
 }
-

@@ -167,7 +167,8 @@ struct SoftUnblockConfigurationView: View {
       return String(localized: "Your opens do not reset during this session.")
     }
 
-    return String(localized: "You get all your opens back every \(allowanceResetIntervalInHours) hours.")
+    return String(
+      localized: "You get all your opens back every \(allowanceResetIntervalInHours) hours.")
   }
 }
 
