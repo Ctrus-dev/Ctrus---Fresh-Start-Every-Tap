@@ -157,7 +157,7 @@ struct ChildModeSetupView: View {
 
     case .recoveryKey:
       Text(ParentCredentials.formattedRecoveryKey(recoveryKey))
-        .font(.system(.title, design: .monospaced))
+        .font(.title)
         .fontWeight(.semibold)
         .textSelection(.enabled)
         .frame(maxWidth: .infinity)

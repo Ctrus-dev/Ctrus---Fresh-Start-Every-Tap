@@ -371,6 +371,29 @@
         }
       }
     },
+    "%@'s alarm is turned off.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@'s alarm is turned off."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El despertador de %@ está desactivado."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O despertador de %@ está desligado."
+          }
+        }
+      }
+    },
     "%@'s schedule is not running.": {
       "extractionState": "manual",
       "localizations": {
@@ -390,6 +413,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "O horário de %@ não está a funcionar."
+          }
+        }
+      }
+    },
+    "%@'s schedule is saved, but Ctrus's alarms have been turned off in Settings, so its alarm won't ring. Turn Alarms back on for Ctrus in Settings to repair it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@'s schedule is saved, but Ctrus's alarms have been turned off in Settings, so its alarm won't ring. Turn Alarms back on for Ctrus in Settings to repair it."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El horario de %@ está guardado, pero las alarmas de Ctrus se han desactivado en Ajustes, así que su alarma no sonará. Vuelve a activar las Alarmas de Ctrus en Ajustes para repararlo."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O horário de %@ está guardado, mas os alarmes do Ctrus foram desligados nas Definições, por isso o alarme não vai tocar. Volta a ligar os Alarmes do Ctrus nas Definições para o reparar."
           }
         }
       }
@@ -1851,6 +1897,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "Som do alarme"
+          }
+        }
+      }
+    },
+    "Alarms turned off": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alarms turned off"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alarmas desactivadas"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alarmes desligados"
           }
         }
       }
@@ -4266,6 +4335,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "Precisa do Ctrus para parar"
+          }
+        }
+      }
+    },
+    "Ctrus's alarms were turned off in Settings. While they're off, Alarm mode's alarm can't ring.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ctrus's alarms were turned off in Settings. While they're off, Alarm mode's alarm can't ring."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las alarmas de Ctrus se desactivaron en Ajustes. Mientras estén desactivadas, la alarma del modo Despertador no puede sonar."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os alarmes do Ctrus foram desligados nas Definições. Enquanto estiverem desligados, o alarme do modo Despertador não consegue tocar."
+          }
+        }
+      }
+    },
+    "Ctrus's Time Sensitive notifications were turned off. If the alarm is silenced with the side button, they're what brings it back, so without them it can stay silent until the phone is picked up.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ctrus's Time Sensitive notifications were turned off. If the alarm is silenced with the side button, they're what brings it back, so without them it can stay silent until the phone is picked up."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se desactivaron las notificaciones urgentes de Ctrus. Si la alarma se silencia con el botón lateral, son ellas las que la hacen volver, así que sin ellas puede quedarse en silencio hasta que alguien coja el teléfono."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As notificações urgentes do Ctrus foram desligadas. Se o alarme for silenciado com o botão lateral, são elas que o fazem voltar, por isso sem elas pode ficar em silêncio até alguém pegar no telemóvel."
           }
         }
       }
@@ -6727,6 +6842,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "As Atividades em tempo real estão desligadas"
+          }
+        }
+      }
+    },
+    "Live Activities turned off": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live Activities turned off"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actividades en directo desactivadas"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atividades em tempo real desligadas"
+          }
+        }
+      }
+    },
+    "Live Activities were turned off for Ctrus. While they're off, Alarm mode's alarm can't show on the lock screen.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live Activities were turned off for Ctrus. While they're off, Alarm mode's alarm can't show on the lock screen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se desactivaron las Actividades en directo de Ctrus. Mientras estén desactivadas, la alarma del modo Despertador no puede aparecer en la pantalla bloqueada."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As Atividades em tempo real do Ctrus foram desligadas. Enquanto estiverem desligadas, o alarme do modo Despertador não consegue aparecer no ecrã bloqueado."
           }
         }
       }
@@ -12087,6 +12248,29 @@
         }
       }
     },
+    "The alarm is still on. Scan your Ctrus to stop it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The alarm is still on. Scan your Ctrus to stop it."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La alarma sigue activa. Escanea tu Ctrus para pararla."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O alarme continua ligado. Passa o teu Ctrus para o parar."
+          }
+        }
+      }
+    },
     "The alarm rings %@ at %@": {
       "extractionState": "manual",
       "localizations": {
@@ -12823,6 +13007,29 @@
         }
       }
     },
+    "Time Sensitive notifications turned off": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time Sensitive notifications turned off"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notificaciones urgentes desactivadas"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notificações urgentes desligadas"
+          }
+        }
+      }
+    },
     "Timed breaks let you pause once during a session without ending the profile.": {
       "extractionState": "manual",
       "localizations": {
@@ -13371,6 +13578,75 @@
           "stringUnit": {
             "state": "translated",
             "value": "Terça-feira"
+          }
+        }
+      }
+    },
+    "Turn Alarms back on in Settings › Ctrus so the alarm rings again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn Alarms back on in Settings › Ctrus so the alarm rings again."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vuelve a activar las Alarmas en Ajustes › Ctrus para que la alarma vuelva a sonar."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volta a ligar os Alarmes em Definições › Ctrus para o alarme voltar a tocar."
+          }
+        }
+      }
+    },
+    "Turn Live Activities back on in Settings › Ctrus so the alarm shows again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn Live Activities back on in Settings › Ctrus so the alarm shows again."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vuelve a activar las Actividades en directo en Ajustes › Ctrus para que la alarma vuelva a aparecer."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volta a ligar as Atividades em tempo real em Definições › Ctrus para o alarme voltar a aparecer."
+          }
+        }
+      }
+    },
+    "Turn Notifications and Time Sensitive Notifications back on in Settings › Ctrus › Notifications.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn Notifications and Time Sensitive Notifications back on in Settings › Ctrus › Notifications."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vuelve a activar las Notificaciones y las Notificaciones urgentes en Ajustes › Ctrus › Notificaciones."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volta a ligar as Notificações e as Notificações urgentes em Definições › Ctrus › Notificações."
           }
         }
       }

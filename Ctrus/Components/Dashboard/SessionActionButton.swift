@@ -133,7 +133,7 @@ struct SessionTimeAccessory: View {
   // A large base size with a low minimum scale factor lets the clock text
   // grow to fill the given frame while still shrinking to fit longer
   // durations (hours-long sessions) without clipping.
-  private let timeFont = Font.system(size: 28, weight: .bold, design: .monospaced)
+  private let timeFont = Font.system(size: 28, weight: .bold).monospacedDigit()
   private let labelFont = Font.system(size: 17, weight: .semibold)
 
   private var stateTitle: String? {
@@ -209,7 +209,7 @@ struct AlarmSessionTimeAccessory: View {
   private let labelFont = Font.system(size: 17, weight: .semibold)
 
   private var timeFont: Font {
-    .system(size: breakTime == nil ? 28 : 22, weight: .bold, design: .monospaced)
+    .system(size: breakTime == nil ? 28 : 22, weight: .bold).monospacedDigit()
   }
 
   var body: some View {
@@ -221,7 +221,7 @@ struct AlarmSessionTimeAccessory: View {
           clockRow(
             systemImageName: "cup.and.heat.waves.fill",
             time: breakTime,
-            font: .system(size: 17, weight: .bold, design: .monospaced)
+            font: .system(size: 17, weight: .bold).monospacedDigit()
           )
           .opacity(0.75)
           .accessibilityLabel(String(localized: "On a Break"))

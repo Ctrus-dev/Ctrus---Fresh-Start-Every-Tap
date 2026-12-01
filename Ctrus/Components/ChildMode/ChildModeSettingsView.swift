@@ -339,7 +339,7 @@ private struct NewRecoveryKeyView: View {
         .fixedSize(horizontal: false, vertical: true)
 
         Text(ParentCredentials.formattedRecoveryKey(recoveryKey))
-          .font(.system(.title, design: .monospaced))
+          .font(.title)
           .fontWeight(.semibold)
           .textSelection(.enabled)
           .frame(maxWidth: .infinity)

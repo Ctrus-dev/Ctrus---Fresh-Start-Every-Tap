@@ -68,6 +68,7 @@ private struct RotatingModel3DRepresentable: UIViewRepresentable {
         modelNode.addChildNode(child)
       }
       centerAndScale(modelNode)
+      applyWebsiteShading(to: modelNode)
       pivotNode.addChildNode(modelNode)
       context.coordinator.modelNode = modelNode
       context.coordinator.applyThemeColor(themeColor, animated: false)
@@ -88,6 +89,36 @@ private struct RotatingModel3DRepresentable: UIViewRepresentable {
 
   func makeCoordinator() -> Coordinator {
     Coordinator()
+  }
+
+  // Same shading as the 3D model on the website (ctrus-modelo-3d block): a key
+  // light from the top right, a soft fill from the bottom left and a faint
+  // highlight, worked out in sRGB like the web's WebGL shader so both match.
+  private static let websiteShader = """
+    #pragma body
+    float3 N = normalize(_surface.normal);
+    float3 K = normalize(float3(0.45, 0.7, 0.8));
+    float3 F = normalize(float3(-0.6, -0.25, 0.5));
+    float d = max(dot(N, K), 0.0);
+    float f = max(dot(N, F), 0.0);
+    float3 V = normalize(-_surface.position);
+    float3 H = normalize(K + V);
+    float s = pow(max(dot(N, H), 0.0), 40.0) * 0.18;
+    float3 base = pow(max(_surface.diffuse.rgb, float3(0.0)), float3(1.0 / 2.2));
+    float3 c = min(base * (0.74 + 0.3 * d + 0.1 * f) + float3(s), float3(1.0));
+    _output.color = float4(pow(c, float3(2.2)), 1.0);
+    """
+
+  private func applyWebsiteShading(to node: SCNNode) {
+    for material in node.geometry?.materials ?? [] {
+      if material.name?.contains("Verde") != true {
+        material.diffuse.contents = UIColor.white
+      }
+      material.shaderModifiers = [.fragment: Self.websiteShader]
+    }
+    for child in node.childNodes {
+      applyWebsiteShading(to: child)
+    }
   }
 
   private func centerAndScale(_ node: SCNNode) {

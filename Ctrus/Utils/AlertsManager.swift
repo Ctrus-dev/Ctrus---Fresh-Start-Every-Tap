@@ -3,6 +3,7 @@ import Combine
 import FamilyControls
 import Foundation
 import UIKit
+import UserNotifications
 
 class AlertsManager: ObservableObject {
   static let shared = AlertsManager()
@@ -32,6 +33,29 @@ class AlertsManager: ObservableObject {
         ))
     }
 
+    // Alarm access is turned off separately from Screen Time access, in
+    // Settings › Ctrus. Without it an Alarm mode schedule still starts its
+    // sessions but never rings, so it needs repairing too — from Settings,
+    // since the app can't ask for it again once it's been refused.
+    let alarmProfilesWithoutAccess = profilesMissingAlarmAccess(in: profiles)
+    notePermissionsForParents(profiles: profiles)
+    updatedAlerts.append(
+      contentsOf: alarmProfilesWithoutAccess.map { profile in
+        HomeAlert(
+          type: .alarmAccessOff(profileId: profile.id),
+          title: String(localized: "Schedule needs repair"),
+          message: String(localized: "\(profile.name)'s alarm is turned off."),
+          detailMessage:
+            String(
+              localized:
+                "\(profile.name)'s schedule is saved, but Ctrus's alarms have been turned off in Settings, so its alarm won't ring. Turn Alarms back on for Ctrus in Settings to repair it."
+            ),
+          primaryActionTitle: String(localized: "Open Settings"),
+          iconName: "calendar.badge.exclamationmark"
+        )
+      }
+    )
+
     // Without Screen Time access, DeviceActivityCenter can't monitor anything —
     // every schedule would show as out of sync, on top of the access alert
     // above. Fixing a schedule when there's no access to fix it with would
@@ -40,7 +64,11 @@ class AlertsManager: ObservableObject {
       updatedAlerts.append(
         contentsOf:
           profiles
-          .filter { $0.scheduleIsOutOfSync }
+          // One repair at a time: the alarm's, from Settings, comes first.
+          .filter { profile in
+            profile.scheduleIsOutOfSync
+              && !alarmProfilesWithoutAccess.contains { $0.id == profile.id }
+          }
           .map { profile in
             HomeAlert(
               type: .scheduleOutOfSync(profileId: profile.id),
@@ -100,7 +128,7 @@ class AlertsManager: ObservableObject {
     isBlocking: Bool
   ) -> String? {
     switch alert.type {
-    case .screenTimeAccess, .alarmLiveActivitiesOff:
+    case .screenTimeAccess, .alarmLiveActivitiesOff, .alarmAccessOff:
       return nil
     case .scheduleOutOfSync(let profileId):
       if profile(with: profileId, in: profiles) == nil {
@@ -141,7 +169,7 @@ class AlertsManager: ObservableObject {
       guard let profile = profile(with: profileId, in: profiles) else { return }
       DeviceActivityCenterUtil.scheduleTimerActivity(for: profile)
       onScheduleRepaired()
-    case .alarmLiveActivitiesOff:
+    case .alarmLiveActivitiesOff, .alarmAccessOff:
       if let url = URL(string: UIApplication.openSettingsURLString) {
         UIApplication.shared.open(url)
       }
@@ -152,6 +180,38 @@ class AlertsManager: ObservableObject {
     guard let selectedAlert else { return }
     if !alerts.contains(where: { $0.id == selectedAlert.id }) {
       self.selectedAlert = nil
+    }
+  }
+
+  /// In child mode, the parents' log records Alarm mode's permissions being
+  /// turned off, as it does Screen Time access.
+  private func notePermissionsForParents(profiles: [BlockedProfiles]) {
+    guard #available(iOS 26.0, *) else { return }
+    let hasAlarmProfiles = profiles.contains {
+      WakeAlarmManager.isAlarmProfile($0.blockingStrategyId) && $0.schedule?.isActive == true
+    }
+    ChildModeStore.notePermissions(
+      alarmAccess: AlarmScheduleUtil.isAuthorized,
+      liveActivities: ActivityAuthorizationInfo().areActivitiesEnabled,
+      hasAlarmProfiles: hasAlarmProfiles
+    )
+
+    // Notifications turned off altogether count too: the time-sensitive ones
+    // go with them.
+    UNUserNotificationCenter.current().getNotificationSettings { settings in
+      let isOn =
+        settings.authorizationStatus == .authorized
+        && settings.timeSensitiveSetting == .enabled
+      DispatchQueue.main.async {
+        ChildModeStore.noteTimeSensitive(isOn: isOn, hasAlarmProfiles: hasAlarmProfiles)
+      }
+    }
+  }
+
+  private func profilesMissingAlarmAccess(in profiles: [BlockedProfiles]) -> [BlockedProfiles] {
+    guard #available(iOS 26.0, *), !AlarmScheduleUtil.isAuthorized else { return [] }
+    return profiles.filter {
+      WakeAlarmManager.isAlarmProfile($0.blockingStrategyId) && $0.schedule?.isActive == true
     }
   }
 

@@ -27,6 +27,9 @@ struct TamperLogEntry: Codable, Equatable, Identifiable {
     case permissionRevoked
     case clockChanged
     case pinLockout
+    case alarmAccessRevoked
+    case liveActivitiesTurnedOff
+    case timeSensitiveTurnedOff
   }
 
   var id = UUID()
@@ -44,6 +47,10 @@ struct TamperLogEntry: Codable, Equatable, Identifiable {
     case .permissionRevoked: return String(localized: "Some permissions may have been turned off")
     case .clockChanged: return String(localized: "Phone date changed")
     case .pinLockout: return String(localized: "5 wrong codes in a row")
+    case .alarmAccessRevoked: return String(localized: "Alarms turned off")
+    case .liveActivitiesTurnedOff: return String(localized: "Live Activities turned off")
+    case .timeSensitiveTurnedOff:
+      return String(localized: "Time Sensitive notifications turned off")
     }
   }
 
@@ -52,6 +59,9 @@ struct TamperLogEntry: Codable, Equatable, Identifiable {
     case .permissionRevoked: return "shield.slash"
     case .clockChanged: return "clock.badge.exclamationmark"
     case .pinLockout: return "lock.fill"
+    case .alarmAccessRevoked: return "alarm.waves.left.and.right"
+    case .liveActivitiesTurnedOff: return "alarm"
+    case .timeSensitiveTurnedOff: return "bell.slash"
     }
   }
 
@@ -67,7 +77,8 @@ struct TamperLogEntry: Codable, Equatable, Identifiable {
     case .pinLockout:
       guard let lockDuration else { return nil }
       return String(localized: "Code entry locked for \(Self.formattedDuration(lockDuration))")
-    case .permissionRevoked:
+    case .permissionRevoked, .alarmAccessRevoked, .liveActivitiesTurnedOff,
+      .timeSensitiveTurnedOff:
       return nil
     }
   }
@@ -85,6 +96,21 @@ struct TamperLogEntry: Codable, Equatable, Identifiable {
       return String(
         localized:
           "Someone entered the wrong parent code 5 times in a row, so entering it was locked for a while."
+      )
+    case .alarmAccessRevoked:
+      return String(
+        localized:
+          "Ctrus's alarms were turned off in Settings. While they're off, Alarm mode's alarm can't ring."
+      )
+    case .liveActivitiesTurnedOff:
+      return String(
+        localized:
+          "Live Activities were turned off for Ctrus. While they're off, Alarm mode's alarm can't show on the lock screen."
+      )
+    case .timeSensitiveTurnedOff:
+      return String(
+        localized:
+          "Ctrus's Time Sensitive notifications were turned off. If the alarm is silenced with the side button, they're what brings it back, so without them it can stay silent until the phone is picked up."
       )
     }
   }
@@ -105,6 +131,17 @@ struct TamperLogEntry: Codable, Equatable, Identifiable {
       return String(
         localized:
           "If it wasn't you, your child may be trying to guess the code. If you think they know it, change it in Child Mode settings."
+      )
+    case .alarmAccessRevoked:
+      return String(
+        localized: "Turn Alarms back on in Settings › Ctrus so the alarm rings again.")
+    case .liveActivitiesTurnedOff:
+      return String(
+        localized: "Turn Live Activities back on in Settings › Ctrus so the alarm shows again.")
+    case .timeSensitiveTurnedOff:
+      return String(
+        localized:
+          "Turn Notifications and Time Sensitive Notifications back on in Settings › Ctrus › Notifications."
       )
     }
   }
@@ -131,6 +168,9 @@ enum ChildModeStore {
     case parentTags
     case tamperLog
     case tamperLogUnseen
+    case lastKnownAlarmAccess
+    case lastKnownLiveActivities
+    case lastKnownTimeSensitive
   }
 
   static var appMode: AppMode {
@@ -195,6 +235,39 @@ enum ChildModeStore {
     }
     tamperLog = log
     tamperLogUnseen = true
+  }
+
+  /// Logs Alarm mode's own permissions being turned off in Settings › Ctrus,
+  /// once each time one goes from on to off — only noticed when the app is
+  /// opened, like Screen Time access. Off while there's no Alarm mode
+  /// profile isn't logged: nothing depends on it then.
+  static func notePermissions(
+    alarmAccess: Bool, liveActivities: Bool, hasAlarmProfiles: Bool
+  ) {
+    let wasAlarmAccess = suite.object(forKey: Key.lastKnownAlarmAccess.rawValue) as? Bool
+    let wasLiveActivities = suite.object(forKey: Key.lastKnownLiveActivities.rawValue) as? Bool
+
+    if hasAlarmProfiles {
+      if wasAlarmAccess == true && !alarmAccess {
+        logTamper(.alarmAccessRevoked)
+      }
+      if wasLiveActivities == true && !liveActivities {
+        logTamper(.liveActivitiesTurnedOff)
+      }
+    }
+
+    suite.set(alarmAccess, forKey: Key.lastKnownAlarmAccess.rawValue)
+    suite.set(liveActivities, forKey: Key.lastKnownLiveActivities.rawValue)
+  }
+
+  /// Like `notePermissions`, for the notifications that wake the phone when
+  /// iOS holds a silenced alarm back. Read on its own, as reading it is async.
+  static func noteTimeSensitive(isOn: Bool, hasAlarmProfiles: Bool) {
+    let wasOn = suite.object(forKey: Key.lastKnownTimeSensitive.rawValue) as? Bool
+    if hasAlarmProfiles && wasOn == true && !isOn {
+      logTamper(.timeSensitiveTurnedOff)
+    }
+    suite.set(isOn, forKey: Key.lastKnownTimeSensitive.rawValue)
   }
 
   // A single watcher reads the clock only to spot date changes, so one change

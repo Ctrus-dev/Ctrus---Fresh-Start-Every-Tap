@@ -118,7 +118,7 @@ struct ParentConfirmationView: View {
         TextField("XXXX-XXXX-XXXX", text: $recoveryKey)
           .textInputAutocapitalization(.characters)
           .autocorrectionDisabled()
-          .font(.system(.title3, design: .monospaced))
+          .font(.title3)
           .multilineTextAlignment(.center)
           .padding(12)
           .background(Color.secondary.opacity(0.12), in: RoundedRectangle(cornerRadius: 12))

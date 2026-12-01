@@ -5,6 +5,7 @@ struct HomeAlert: Identifiable {
     case screenTimeAccess
     case scheduleOutOfSync(profileId: UUID)
     case alarmLiveActivitiesOff
+    case alarmAccessOff(profileId: UUID)
   }
 
   let type: AlertType
@@ -22,6 +23,8 @@ struct HomeAlert: Identifiable {
       return "schedule-out-of-sync-\(profileId.uuidString)"
     case .alarmLiveActivitiesOff:
       return "alarm-live-activities-off"
+    case .alarmAccessOff(let profileId):
+      return "alarm-access-off-\(profileId.uuidString)"
     }
   }
 }

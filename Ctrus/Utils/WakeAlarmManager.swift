@@ -2,9 +2,14 @@ import AVFoundation
 import ActivityKit
 import AudioToolbox
 import CallKit
+import CoreHaptics
 import Foundation
+import OSLog
 import SwiftUI
 import UIKit
+import UserNotifications
+
+private let log = Logger(subsystem: "com.Ctrus.monitor", category: "WakeAlarmManager")
 
 /// Alarm mode's alarm, from the night before to the Ctrus tap.
 ///
@@ -32,6 +37,10 @@ final class WakeAlarmManager: ObservableObject {
   private static let callHold: TimeInterval = 5 * 60
   // How long after the app is left a call that starts still holds it back.
   private static let leaveCallWatch: TimeInterval = 20
+  // How long after the app is left the system alarm comes back. Not sooner:
+  // leaving is often followed by the side button, and an alarm that comes up
+  // within a second of it can come up silent, and stay that way.
+  private static let leaveHandOffDelay: TimeInterval = 5
 
   /// Sounds offered for the alarm. Each tone is under 30 seconds, the most
   /// AlarmKit plays.
@@ -76,6 +85,11 @@ final class WakeAlarmManager: ObservableObject {
     guard #available(iOS 26.0, *), await AlarmScheduleUtil.requestAuthorization() else {
       return alarmAccessDeniedMessage
     }
+    // Wakes the phone when iOS holds an alarm back; the alarm itself doesn't
+    // need it, so a refusal doesn't stop the profile being saved.
+    _ = try? await UNUserNotificationCenter.current().requestAuthorization(options: [
+      .alert, .sound,
+    ])
     // Unlike alarm access, there's no asking for these: only Settings turns them on.
     guard ActivityAuthorizationInfo().areActivitiesEnabled else {
       return liveActivitiesOffMessage
@@ -114,11 +128,15 @@ final class WakeAlarmManager: ObservableObject {
   private var previewPlayer: AVAudioPlayer?
   private var previewStop: DispatchWorkItem?
   private var vibrationTimer: Timer?
+  private var hapticEngine: CHHapticEngine?
+  private var hapticPlayer: CHHapticAdvancedPatternPlayer?
   private var tickTimer: Timer?
   private var lastSparesPush = Date.distantPast
   private var ringingSoundId: String?
   // The app's sound couldn't be heard, so the system alarm was set to ring.
   private var handedToSystem = false
+  // So a sound that keeps failing to start is logged once, not every second.
+  private var hasLoggedPlayFailure = false
   private let callObserver = CXCallObserver()
   private var leaveWatch: Task<Void, Never>?
   private var leaveWatchBackgroundTask = UIBackgroundTaskIdentifier.invalid
@@ -216,16 +234,25 @@ final class WakeAlarmManager: ObservableObject {
     if let record, record.alarmDate == desiredDate, record.allowsSnooze == allowsSnooze,
       record.soundId == soundId
     {
-      return
+      // Unless AlarmKit no longer has any of them (a move of the spares that
+      // failed, say): then nothing would ring, so they're set again.
+      if !AlarmScheduleUtil.alarms(withIds: record.alarmIds).isEmpty {
+        return
+      }
+      log.error("Alarms for \(profileId, privacy: .public) are gone; setting them again")
     }
 
     if let record {
       AlarmScheduleUtil.cancel(record.alarmIds)
     }
 
-    // A running session's alarm can already be due.
+    // A running session's alarm can already be due. If the app is open to
+    // ring it, the spares go a minute ahead, as tick() keeps them.
+    let isDue = desiredDate <= Date()
+    let lead =
+      isDue && UIApplication.shared.applicationState == .active ? Self.inAppSparesLead : 1
     let ids = await AlarmScheduleUtil.schedule(
-      at: max(desiredDate, Date().addingTimeInterval(1)),
+      at: max(desiredDate, Date().addingTimeInterval(lead)),
       profileId: profileId,
       profileName: snapshot.name,
       soundId: soundId,
@@ -279,6 +306,7 @@ final class WakeAlarmManager: ObservableObject {
   /// The Ctrus or an emergency unblock ended the session: silence it and set
   /// the next session's alarm.
   func sessionEnded(profileId: UUID) {
+    log.notice("Session ended for \(profileId, privacy: .public)")
     stopSound()
     setSnoozedUntil(nil)
     setDueProfileId(nil)
@@ -327,6 +355,7 @@ final class WakeAlarmManager: ObservableObject {
       SharedData.snapshot(for: profileId.uuidString)?.schedule?.alarmSnoozeMinutes
       ?? BlockedProfileSchedule.defaultSnoozeMinutes
     let until = Date().addingTimeInterval(TimeInterval(snoozeMinutes * 60))
+    log.notice("Snoozed \(profileId, privacy: .public) until \(until, privacy: .public)")
     setSnoozedUntil(until)
     stopSound()
 
@@ -376,6 +405,8 @@ final class WakeAlarmManager: ObservableObject {
   }
 
   private func appBecameActive() {
+    log.notice(
+      "App became active; due: \(self.dueProfileId?.uuidString ?? "none", privacy: .public)")
     leaveWatch?.cancel()
     leaveWatch = nil
     endLeaveWatchBackgroundTask()
@@ -390,6 +421,7 @@ final class WakeAlarmManager: ObservableObject {
     stopRequestProfileId = nil
 
     guard let profileId = dueProfileId, !isSnoozed else { return }
+    log.notice("App left while \(profileId, privacy: .public) is due; handing to the system alarm")
     stopSound()
 
     // The sound can't outlive the app, so the system alarm comes straight
@@ -401,7 +433,7 @@ final class WakeAlarmManager: ObservableObject {
       self?.leaveWatch?.cancel()
       self?.endLeaveWatchBackgroundTask()
     }
-    let ringAgainAt = Date().addingTimeInterval(isOnCall ? Self.callHold : 1)
+    let ringAgainAt = Date().addingTimeInterval(isOnCall ? Self.callHold : Self.leaveHandOffDelay)
     enqueue { await self.moveSpares(of: profileId, to: ringAgainAt) }
 
     // Left to make a call: once it starts, the alarm stops ringing over it.
@@ -409,6 +441,7 @@ final class WakeAlarmManager: ObservableObject {
       let watchUntil = Date().addingTimeInterval(Self.leaveCallWatch)
       while !Task.isCancelled, Date() < watchUntil {
         if self.isOnCall {
+          log.notice("Call started after leaving; holding the alarm")
           let holdUntil = Date().addingTimeInterval(Self.callHold)
           await self.enqueue { await self.moveSpares(of: profileId, to: holdUntil) }.value
           break
@@ -466,6 +499,7 @@ final class WakeAlarmManager: ObservableObject {
       stopSound()
       if currentDate.timeIntervalSince(lastSparesPush) >= 30 {
         lastSparesPush = currentDate
+        log.notice("On a call; holding the alarm")
         let holdUntil = currentDate.addingTimeInterval(Self.callHold)
         enqueue { await self.moveSpares(of: profileId, to: holdUntil) }
       }
@@ -487,6 +521,9 @@ final class WakeAlarmManager: ObservableObject {
       && (ringingSoundId == BlockedProfileSchedule.vibrateAlarmSound
         || AVAudioSession.sharedInstance().outputVolume >= Self.minimumInAppVolume)
     if isAudible {
+      if handedToSystem {
+        log.notice("In-app sound audible again")
+      }
       handedToSystem = false
       if currentDate.timeIntervalSince(lastSparesPush) >= 30 {
         lastSparesPush = currentDate
@@ -496,8 +533,18 @@ final class WakeAlarmManager: ObservableObject {
     } else if !handedToSystem {
       handedToSystem = true
       lastSparesPush = .distantPast
-      let ringAt = currentDate.addingTimeInterval(1)
-      enqueue { await self.moveSpares(of: profileId, to: ringAt) }
+      // One already ringing is left to ring: moving the spares would stop it
+      // for one that has yet to start.
+      let isSystemRinging = AlarmScheduleUtil.alarms(
+        withIds: records[profileId.uuidString]?.alarmIds ?? []
+      ).contains { $0.state == .alerting }
+      log.notice(
+        "In-app sound can't be heard; system alarm already ringing: \(isSystemRinging, privacy: .public)"
+      )
+      if !isSystemRinging {
+        let ringAt = currentDate.addingTimeInterval(1)
+        enqueue { await self.moveSpares(of: profileId, to: ringAt) }
+      }
     }
   }
 
@@ -519,6 +566,7 @@ final class WakeAlarmManager: ObservableObject {
 
   private func setDueProfileId(_ profileId: UUID?) {
     guard dueProfileId != profileId else { return }
+    log.notice("Due profile: \(profileId?.uuidString ?? "none", privacy: .public)")
     dueProfileId = profileId
   }
 
@@ -533,14 +581,22 @@ final class WakeAlarmManager: ObservableObject {
 
     let allowsSnooze = isSnoozeAvailable(in: snapshot, snoozesUsed: record.snoozesUsed ?? 0)
     let soundId = snapshot.schedule?.alarmSoundId ?? BlockedProfileSchedule.defaultAlarmSound
-    AlarmScheduleUtil.cancel(record.alarmIds)
-    record.alarmIds = await AlarmScheduleUtil.schedule(
+    log.notice("Moving spares of \(profileId, privacy: .public) to \(date, privacy: .public)")
+    let newIds = await AlarmScheduleUtil.schedule(
       at: date,
       profileId: profileId,
       profileName: snapshot.name,
       soundId: soundId,
       allowsSnooze: allowsSnooze
     )
+    // The old ones go only once new ones are set, so a move that fails leaves
+    // the alarm where it was rather than nowhere.
+    guard !newIds.isEmpty else {
+      log.error("Couldn't move spares of \(profileId, privacy: .public); keeping the old ones")
+      return
+    }
+    AlarmScheduleUtil.cancel(record.alarmIds)
+    record.alarmIds = newIds
     record.allowsSnooze = allowsSnooze
     record.soundId = soundId
     setRecord(record, for: profileId)
@@ -557,7 +613,7 @@ final class WakeAlarmManager: ObservableObject {
       try AVAudioSession.sharedInstance().setCategory(.playback)
       try AVAudioSession.sharedInstance().setActive(true)
     } catch {
-      print("Alarm mode: couldn't start the audio session: \(error)")
+      log.error("Couldn't start the audio session: \(error, privacy: .public)")
     }
 
     isRinging = true
@@ -565,28 +621,108 @@ final class WakeAlarmManager: ObservableObject {
     lastSparesPush = .distantPast
 
     // The system alarm vibrates alongside its sound, so the app does too.
-    vibrationTimer = Timer.scheduledTimer(withTimeInterval: 1.5, repeats: true) { _ in
-      AudioServicesPlaySystemSound(kSystemSoundID_Vibrate)
-    }
-    AudioServicesPlaySystemSound(kSystemSoundID_Vibrate)
+    startVibration()
 
     guard soundId != BlockedProfileSchedule.vibrateAlarmSound else { return }
 
     player = makePlayer(for: soundId)
     player?.numberOfLoops = -1
-    player?.play()
+    let isPlaying = player?.play() ?? false
+    if isPlaying {
+      if hasLoggedPlayFailure {
+        log.notice("In-app sound started")
+      }
+      hasLoggedPlayFailure = false
+    } else if !hasLoggedPlayFailure {
+      hasLoggedPlayFailure = true
+      log.error(
+        "In-app sound \(soundId, privacy: .public) didn't start (player: \(self.player != nil, privacy: .public))"
+      )
+    }
   }
 
   private func stopSound() {
     player?.stop()
     player = nil
-    vibrationTimer?.invalidate()
-    vibrationTimer = nil
+    stopVibration()
     ringingSoundId = nil
 
     guard isRinging else { return }
     isRinging = false
     try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+  }
+
+  // MARK: - Vibration
+
+  /// iOS's own "Alert" vibration, which the system alarm falls back to for a
+  /// tone of its own like Ctrus's: a second at full strength, then still
+  /// until two seconds have gone by, over and over.
+  private static let vibrationOn: TimeInterval = 1
+  private static let vibrationPeriod: TimeInterval = 2
+
+  private func startVibration() {
+    stopVibration()
+    guard CHHapticEngine.capabilitiesForHardware().supportsHaptics else {
+      startFallbackVibration()
+      return
+    }
+
+    do {
+      let engine = try CHHapticEngine()
+      engine.playsHapticsOnly = true
+      engine.isAutoShutdownEnabled = false
+      // Reset when the system takes the haptics away (another app's audio,
+      // say); brought back so the alarm doesn't go still.
+      engine.resetHandler = { [weak self] in
+        DispatchQueue.main.async {
+          guard let self, self.isRinging else { return }
+          log.notice("Haptic engine reset; starting the vibration again")
+          self.startVibration()
+        }
+      }
+      try engine.start()
+
+      let buzz = CHHapticEvent(
+        eventType: .hapticContinuous,
+        parameters: [
+          CHHapticEventParameter(parameterID: .hapticIntensity, value: 1),
+          CHHapticEventParameter(parameterID: .hapticSharpness, value: 0.6),
+        ],
+        relativeTime: 0,
+        duration: Self.vibrationOn
+      )
+      let pattern = try CHHapticPattern(events: [buzz], parameters: [])
+      let player = try engine.makeAdvancedPlayer(with: pattern)
+      player.loopEnabled = true
+      player.loopEnd = Self.vibrationPeriod
+      try player.start(atTime: CHHapticTimeImmediate)
+
+      hapticEngine = engine
+      hapticPlayer = player
+    } catch {
+      log.error("Couldn't start the alarm vibration: \(error, privacy: .public)")
+      startFallbackVibration()
+    }
+  }
+
+  /// The plain system buzz, for when Core Haptics can't be used.
+  private func startFallbackVibration() {
+    vibrationTimer = Timer.scheduledTimer(
+      withTimeInterval: Self.vibrationPeriod, repeats: true
+    ) { _ in
+      AudioServicesPlaySystemSound(kSystemSoundID_Vibrate)
+    }
+    AudioServicesPlaySystemSound(kSystemSoundID_Vibrate)
+  }
+
+  private func stopVibration() {
+    vibrationTimer?.invalidate()
+    vibrationTimer = nil
+    try? hapticPlayer?.stop(atTime: CHHapticTimeImmediate)
+    hapticPlayer = nil
+    hapticEngine?.resetHandler = {}
+    hapticEngine?.stop()
+    hapticEngine = nil
   }
 
   /// Plays a sound for 3 seconds while choosing it.

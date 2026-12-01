@@ -1,7 +1,11 @@
 import ActivityKit
 import AlarmKit
 import Foundation
+import OSLog
 import SwiftUI
+import UserNotifications
+
+private let log = Logger(subsystem: "com.Ctrus.monitor", category: "AlarmScheduleUtil")
 
 /// The AlarmKit side of Alarm mode: sets and cancels the system alarms that
 /// ring with the app closed, the phone locked, on silent or in a Focus.
@@ -31,6 +35,21 @@ enum AlarmScheduleUtil {
     }
   }
 
+  /// How far ahead of now an alarm is set at the soonest. Setting one goes
+  /// through AlarmKit one alarm at a time, so a date only a second away can
+  /// already be gone by the time it gets there.
+  private static let minimumLead: TimeInterval = 2
+
+  /// A notification follows each of the first spares by this much. While an
+  /// alarm sits on screen silenced — by the side button, or come up silent —
+  /// iOS holds back the next spares for as long as the phone sleeps, and
+  /// fires them all once the screen wakes. The notification is there to wake
+  /// it.
+  private static let wakeNotificationDelay: TimeInterval = 10
+  // Only the first ones: they're pending from the night before, and an app
+  // gets 64 at most, shared with the session reminders.
+  private static let wakeNotificationCount = 20
+
   /// Sets the alarm at `date` plus its spares, and returns the ids it set.
   /// If AlarmKit refuses more, it keeps the ones it got.
   static func schedule(
@@ -40,13 +59,16 @@ enum AlarmScheduleUtil {
     soundId: String,
     allowsSnooze: Bool
   ) async -> [UUID] {
-    guard isAuthorized else { return [] }
+    guard isAuthorized else {
+      log.error("Not setting alarms for \(profileId, privacy: .public): no alarm access")
+      return []
+    }
     installSoundsIfNeeded()
 
     var ids: [UUID] = []
     for offset in spareOffsets {
       let id = UUID()
-      let fireDate = date.addingTimeInterval(offset)
+      let fireDate = max(date.addingTimeInterval(offset), Date().addingTimeInterval(minimumLead))
       do {
         _ = try await AlarmManager.shared.schedule(
           id: id,
@@ -55,11 +77,21 @@ enum AlarmScheduleUtil {
             allowsSnooze: allowsSnooze)
         )
         ids.append(id)
+        if ids.count <= wakeNotificationCount {
+          scheduleWakeNotification(
+            for: id, at: fireDate.addingTimeInterval(wakeNotificationDelay),
+            profileName: profileName)
+        }
       } catch {
-        print("Alarm mode: stopped setting alarms at \(ids.count): \(error)")
+        log.error(
+          "Stopped setting alarms at \(ids.count, privacy: .public) (\(fireDate, privacy: .public)): \(error, privacy: .public)"
+        )
         break
       }
     }
+    log.notice(
+      "Set \(ids.count, privacy: .public) alarms for \(profileId, privacy: .public) from \(date, privacy: .public)"
+    )
     return ids
   }
 
@@ -90,7 +122,9 @@ enum AlarmScheduleUtil {
       do {
         try fileManager.copyItem(at: source, to: destination)
       } catch {
-        print("Alarm mode: couldn't copy \(source.lastPathComponent) to Library/Sounds: \(error)")
+        log.error(
+          "Couldn't copy \(source.lastPathComponent, privacy: .public) to Library/Sounds: \(error, privacy: .public)"
+        )
       }
     }
   }
@@ -99,11 +133,49 @@ enum AlarmScheduleUtil {
     (try? AlarmManager.shared.alarms) ?? []
   }
 
+  /// Those of `ids` AlarmKit still has, set or ringing.
+  static func alarms(withIds ids: [UUID]) -> [Alarm] {
+    let wanted = Set(ids)
+    return allAlarms.filter { wanted.contains($0.id) }
+  }
+
   static func cancel(_ ids: [UUID]) {
+    guard !ids.isEmpty else { return }
+    log.notice("Cancelling \(ids.count, privacy: .public) alarms")
+    let notificationIds = ids.map(wakeNotificationId)
+    let notifications = UNUserNotificationCenter.current()
+    notifications.removePendingNotificationRequests(withIdentifiers: notificationIds)
+    notifications.removeDeliveredNotifications(withIdentifiers: notificationIds)
     for id in ids {
       // One that's ringing is stopped first, so it leaves the screen too.
       try? AlarmManager.shared.stop(id: id)
       try? AlarmManager.shared.cancel(id: id)
+    }
+  }
+
+  private static func wakeNotificationId(for alarmId: UUID) -> String {
+    "alarmWake.\(alarmId.uuidString)"
+  }
+
+  private static func scheduleWakeNotification(
+    for alarmId: UUID, at date: Date, profileName: String
+  ) {
+    let content = UNMutableNotificationContent()
+    content.title = profileName
+    content.body = String(localized: "The alarm is still on. Scan your Ctrus to stop it.")
+    // Through a Focus such as Sleep, which is on when the alarm rings.
+    content.interruptionLevel = .timeSensitive
+
+    let interval = max(1, date.timeIntervalSinceNow)
+    let request = UNNotificationRequest(
+      identifier: wakeNotificationId(for: alarmId),
+      content: content,
+      trigger: UNTimeIntervalNotificationTrigger(timeInterval: interval, repeats: false)
+    )
+    UNUserNotificationCenter.current().add(request) { error in
+      if let error {
+        log.error("Couldn't set a wake notification: \(error, privacy: .public)")
+      }
     }
   }
 

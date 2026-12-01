@@ -5,10 +5,10 @@ class ThemeManager: ObservableObject {
   static let shared = ThemeManager()
 
   // Single source of truth for all theme colors — matches the app icon fills
-  static let availableColors: [(name: String, color: Color)] = [
-    ("Orange", Color(hex: "FF9016")),
-    ("Lemon", Color(hex: "FEC600")),
-    ("Lime", Color(hex: "00AE42")),
+  static let availableColors: [(name: String, color: Color, pastel: Color)] = [
+    ("Orange", Color(hex: "FF9016"), Color(hex: "FFECD6")),
+    ("Lemon", Color(hex: "FEC600"), Color(hex: "FFF6D6")),
+    ("Lime", Color(hex: "00AE42"), Color(hex: "D6FFE6")),
   ]
 
   private static let defaultColorName = "Orange"
@@ -35,14 +35,8 @@ class ThemeManager: ObservableObject {
   }
 
   var pastelBackground: Color {
-    let uiColor = UIColor(themeColor)
-    var hue: CGFloat = 0
-    var saturation: CGFloat = 0
-    var brightness: CGFloat = 0
-    var alpha: CGFloat = 0
-    uiColor.getHue(&hue, saturation: &saturation, brightness: &brightness, alpha: &alpha)
-
-    return Color(UIColor(hue: hue, saturation: saturation * 0.22, brightness: 0.99, alpha: 1))
+    Self.availableColors.first(where: { $0.name == themeColorName })?.pastel
+      ?? Self.availableColors.first!.pastel
   }
 }
 
