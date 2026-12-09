@@ -736,7 +736,7 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = CtrusDeviceMonitor/CtrusDeviceMonitor.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 6;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = CtrusDeviceMonitor/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = CtrusDeviceMonitor;
@@ -767,7 +767,7 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = CtrusDeviceMonitor/CtrusDeviceMonitor.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 6;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = CtrusDeviceMonitor/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = CtrusDeviceMonitor;
@@ -924,7 +924,7 @@
 				CODE_SIGN_ENTITLEMENTS = Ctrus/Ctrus.entitlements;
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 6;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_ASSET_PATHS = "\"Ctrus/Preview Content\"";
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -976,7 +976,7 @@
 				CODE_SIGN_ENTITLEMENTS = Ctrus/Ctrus.entitlements;
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 6;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_ASSET_PATHS = "\"Ctrus/Preview Content\"";
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -1023,7 +1023,7 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 6;
 				DEAD_CODE_STRIPPING = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
@@ -1046,7 +1046,7 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 6;
 				DEAD_CODE_STRIPPING = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
@@ -1068,7 +1068,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 6;
 				DEAD_CODE_STRIPPING = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
@@ -1090,7 +1090,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 6;
 				DEAD_CODE_STRIPPING = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
@@ -1113,7 +1113,7 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = CtrusShieldConfig/CtrusShieldConfig.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 6;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = CtrusShieldConfig/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = CtrusShieldConfig;
@@ -1140,7 +1140,7 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = CtrusShieldConfig/CtrusShieldConfig.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 6;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = CtrusShieldConfig/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = CtrusShieldConfig;
@@ -1170,7 +1170,7 @@
 				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
 				CODE_SIGN_ENTITLEMENTS = CtrusWidget/CtrusWidgetExtension.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 6;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = CtrusWidget/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = CtrusWidget;
@@ -1203,7 +1203,7 @@
 				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
 				CODE_SIGN_ENTITLEMENTS = CtrusWidget/CtrusWidgetExtension.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 6;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = CtrusWidget/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = CtrusWidget;
@@ -1235,7 +1235,7 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = CtrusShieldAction/CtrusShieldAction.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 6;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = CtrusShieldAction/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = CtrusShieldAction;
@@ -1262,7 +1262,7 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = CtrusShieldAction/CtrusShieldAction.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 6;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = CtrusShieldAction/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = CtrusShieldAction;
