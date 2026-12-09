@@ -3603,6 +3603,29 @@
         }
       }
     },
+    "Choose how it ends": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose how it ends"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige cómo termina"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolhe como termina"
+          }
+        }
+      }
+    },
     "Choose how it starts": {
       "extractionState": "manual",
       "localizations": {
@@ -3737,6 +3760,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "Escolhe a proteção da sessão"
+          }
+        }
+      }
+    },
+    "Choose the days and time this profile starts on its own. It stays on until you end it with your Ctrus.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose the days and time this profile starts on its own. It stays on until you end it with your Ctrus."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige los días y la hora en que este perfil empieza solo. Sigue activo hasta que lo termines con tu Ctrus."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolhe os dias e a hora em que este perfil começa sozinho. Fica ativo até o terminares com o teu Ctrus."
           }
         }
       }
@@ -5328,6 +5374,29 @@
         }
       }
     },
+    "End the session with your Ctrus, or also let it stop on its own at a time you choose.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "End the session with your Ctrus, or also let it stop on its own at a time you choose."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Termina la sesión con tu Ctrus, o deja también que se detenga sola a la hora que elijas."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Termina a sessão com o teu Ctrus, ou deixa-a também parar sozinha a uma hora que escolheres."
+          }
+        }
+      }
+    },
     "End Time": {
       "extractionState": "manual",
       "localizations": {
@@ -6336,6 +6405,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "Se uma app não for bloqueada ao escolheres a categoria inteira, abre a categoria e seleciona as apps uma a uma."
+          }
+        }
+      }
+    },
+    "If you chose an end time, the session also stops on its own at that time.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If you chose an end time, the session also stops on its own at that time."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si elegiste una hora de fin, la sesión también se detiene sola a esa hora."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se escolheste uma hora de fim, a sessão também para sozinha a essa hora."
           }
         }
       }
@@ -11121,6 +11213,29 @@
         }
       }
     },
+    "Start the session with your Ctrus. End it with your Ctrus too, or choose a time for it to stop on its own.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start the session with your Ctrus. End it with your Ctrus too, or choose a time for it to stop on its own."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empieza la sesión con tu Ctrus. Termínala también con el Ctrus, o elige una hora para que se detenga sola."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Começa a sessão com o teu Ctrus. Termina-a também com o Ctrus, ou escolhe uma hora para ela parar sozinha."
+          }
+        }
+      }
+    },
     "Start Time": {
       "extractionState": "manual",
       "localizations": {
@@ -11370,6 +11485,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "Impede que as apps sejam eliminadas durante as sessões, incluindo o Ctrus."
+          }
+        }
+      }
+    },
+    "Stop at a Set Time": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop at a Set Time"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detener a una Hora Fija"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parar a uma Hora Definida"
           }
         }
       }
@@ -12474,6 +12612,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "O código lido estava vazio."
+          }
+        }
+      }
+    },
+    "The session also ends on its own at this time, without your Ctrus. If it starts after this time, it ends at this time the next day.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The session also ends on its own at this time, without your Ctrus. If it starts after this time, it ends at this time the next day."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La sesión también termina sola a esta hora, sin tu Ctrus. Si empieza después, termina a esa hora al día siguiente."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A sessão também termina sozinha a esta hora, sem o teu Ctrus. Se começar depois dela, termina a essa hora no dia seguinte."
           }
         }
       }
@@ -13605,6 +13766,29 @@
         }
       }
     },
+    "Turn back on": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn back on"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volver a activar"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voltar a ligar"
+          }
+        }
+      }
+    },
     "Turn Live Activities back on in Settings › Ctrus so the alarm shows again.": {
       "extractionState": "manual",
       "localizations": {
@@ -14452,6 +14636,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ups"
+          }
+        }
+      }
+    },
+    "With your Ctrus": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With your Ctrus"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con tu Ctrus"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Com o teu Ctrus"
           }
         }
       }

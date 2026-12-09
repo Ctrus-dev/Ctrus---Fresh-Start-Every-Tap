@@ -1,7 +1,6 @@
 import SwiftUI
 
 class NavigationManager: ObservableObject {
-  @Published var profileId: String? = nil
   @Published var link: URL? = nil
 
   @Published var navigateToProfileId: String? = nil
@@ -13,9 +12,8 @@ class NavigationManager: ObservableObject {
     let parts = path.split(separator: "/")
     if let basePath = parts[safe: 0], let profileId = parts[safe: 1] {
       switch String(basePath) {
-      case "profile":
-        self.profileId = String(profileId)
-        self.link = url
+      // `profile/<id>` used to start or stop that profile's session straight
+      // away; sessions only start in the app now, with the Ctrus.
       case "navigate":
         self.navigateToProfileId = String(profileId)
         self.link = url
@@ -26,7 +24,6 @@ class NavigationManager: ObservableObject {
   }
 
   func clearNavigation() {
-    profileId = nil
     link = nil
     navigateToProfileId = nil
   }

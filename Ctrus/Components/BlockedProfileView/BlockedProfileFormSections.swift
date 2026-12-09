@@ -90,6 +90,52 @@ struct BlockedProfileStrategyFields: View {
   }
 }
 
+/// Ctrus NFC's optional end time, in its own section once the mode is picked.
+struct BlockedProfileEndTimeFields: View {
+  @ObservedObject var draft: BlockedProfileDraft
+  @EnvironmentObject private var themeManager: ThemeManager
+  var disabled: Bool
+  var showsSeparators: Bool = false
+
+  var body: some View {
+    CustomToggle(
+      title: String(localized: "Stop at a Set Time"),
+      description: String(
+        localized:
+          "The session also ends on its own at this time, without your Ctrus. If it starts after this time, it ends at this time the next day."
+      ),
+      isOn: $draft.endsAtTime,
+      isDisabled: disabled
+    )
+
+    if draft.endsAtTime {
+      ProfileFieldDivider(isVisible: showsSeparators)
+
+      DatePicker(
+        String(localized: "End Time"),
+        selection: endTimeBinding,
+        displayedComponents: .hourAndMinute
+      )
+      .tint(themeManager.themeColor)
+      .disabled(disabled)
+    }
+  }
+
+  private var endTimeBinding: Binding<Date> {
+    Binding(
+      get: {
+        Calendar.current.date(
+          bySettingHour: draft.endHour, minute: draft.endMinute, second: 0, of: Date()) ?? Date()
+      },
+      set: { newValue in
+        let components = Calendar.current.dateComponents([.hour, .minute], from: newValue)
+        draft.endHour = components.hour ?? draft.endHour
+        draft.endMinute = components.minute ?? draft.endMinute
+      }
+    )
+  }
+}
+
 struct BlockedProfileStrategySection: View {
   @ObservedObject var draft: BlockedProfileDraft
   var disabled: Bool
@@ -411,12 +457,11 @@ struct BlockedProfileScheduleFields: View {
     .tint(themeManager.themeColor)
     .disabled(disabled)
 
-    ProfileFieldDivider(isVisible: showsSeparators)
-
+    // Schedule mode has no duration: it runs until the Ctrus is scanned.
     if draft.useAlarm {
+      ProfileFieldDivider(isVisible: showsSeparators)
+
       alarmFields
-    } else {
-      durationPicker
     }
 
     // A one-time alarm has no later sessions to skip.
@@ -542,32 +587,6 @@ struct BlockedProfileScheduleFields: View {
     .alignmentGuide(.listRowSeparatorLeading) { _ in 0 }
   }
 
-  private var durationPicker: some View {
-    // Drawn as its own labeled row instead of relying on Picker's default
-    // style, which only shows the row's label when the picker sits inside a
-    // List/Form — outside one (the guided flow's plain VStack) it collapses
-    // to just the value, dropping "Duration" entirely.
-    HStack {
-      Text("Duration")
-
-      Spacer()
-
-      Picker("Duration", selection: durationBinding) {
-        Text(BlockedProfileSchedule.durationText(forHours: nil)).tag(Int?.none)
-        ForEach(BlockedProfileSchedule.availableDurationsInHours, id: \.self) { hours in
-          Text(BlockedProfileSchedule.durationText(forHours: hours)).tag(Int?.some(hours))
-        }
-      }
-      .labelsHidden()
-      .pickerStyle(.menu)
-      // A menu-style picker drawn outside a List/Form (the guided flow) uses
-      // the app's accent color for its value instead of the gray a Form row
-      // gives it automatically, so it's pinned to match Break Duration.
-      .tint(.secondary)
-    }
-    .disabled(disabled)
-  }
-
   private func toggle(_ day: Weekday) {
     if let index = draft.schedule.days.firstIndex(of: day) {
       draft.schedule.days.remove(at: index)
@@ -587,15 +606,19 @@ struct BlockedProfileScheduleFields: View {
     )
   }
 
-  private var durationBinding: Binding<Int?> {
-    Binding(
-      get: { draft.schedule.durationInHours },
-      set: { draft.schedule.durationInHours = $0 }
-    )
-  }
-
   private func dateFrom(hour: Int, minute: Int) -> Date {
     Calendar.current.date(bySettingHour: hour, minute: minute, second: 0, of: Date()) ?? Date()
+  }
+}
+
+struct BlockedProfileEndTimeSection: View {
+  @ObservedObject var draft: BlockedProfileDraft
+  var disabled: Bool
+
+  var body: some View {
+    Section("End Time") {
+      BlockedProfileEndTimeFields(draft: draft, disabled: disabled)
+    }
   }
 }
 

@@ -87,6 +87,10 @@ struct BlockedProfileView: View {
           disabled: isBlocking
         )
 
+        if draft.useEndTime {
+          BlockedProfileEndTimeSection(draft: draft, disabled: isBlocking)
+        }
+
         if draft.useSchedule {
           BlockedProfileScheduleSection(draft: draft, disabled: isBlocking)
         }

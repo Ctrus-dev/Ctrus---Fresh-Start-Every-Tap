@@ -32,6 +32,10 @@ final class BlockedProfileDraft: ObservableObject {
   @Published var isOneTimeAlarm: Bool
   @Published var childTag: ChildTag?
   @Published var childTagCanStop: Bool
+  // Ctrus NFC only: also stop on its own at this time of day.
+  @Published var endsAtTime = false
+  @Published var endHour = 18
+  @Published var endMinute = 0
   // Captured once at load so save() can tell whether the schedule itself
   // changed, instead of always bumping `updatedAt` on every save (which
   // re-arms the "too new, skip today" guard and can silently cancel that
@@ -48,10 +52,6 @@ final class BlockedProfileDraft: ObservableObject {
         schedule.days = []
       }
 
-      // Alarm mode never ends on a timer; the alarm does that.
-      if useAlarm {
-        schedule.durationInHours = nil
-      }
     }
   }
 
@@ -105,10 +105,50 @@ final class BlockedProfileDraft: ObservableObject {
 
     enforceStrategyBreaksPolicy()
 
+    if profile?.blockingStrategyId == NFCBlockingStrategy.id,
+      let strategyData = profile?.strategyData
+    {
+      let timerData = StrategyTimerData.toStrategyTimerData(from: strategyData)
+      if let hour = timerData.endHour, let minute = timerData.endMinute {
+        endsAtTime = true
+        endHour = hour
+        endMinute = minute
+      }
+    }
+
     // Track edits made after initial setup so we can warn before discarding them.
     dirtyTrackingCancellable = objectWillChange.sink { [weak self] _ in
       self?.isDirty = true
     }
+  }
+
+  var useEndTime: Bool {
+    selectedStrategy?.getIdentifier() == NFCBlockingStrategy.id
+  }
+
+  /// What Ctrus NFC stores: the end time, or nothing to run until scanned.
+  private var endTimeStrategyData: Data? {
+    guard useEndTime, endsAtTime else { return nil }
+    return StrategyTimerData.toData(
+      from: StrategyTimerData(
+        durationInMinutes: StrategyTimerData.minutesUntil(hour: endHour, minute: endMinute),
+        hideStopButton: false,
+        endHour: endHour,
+        endMinute: endMinute
+      ))
+  }
+
+  // Ctrus NFC keeps its end time in `strategyData`. The other modes manage
+  // theirs on their own, so it's only cleared when leaving Ctrus NFC.
+  private func saveEndTime(to profile: BlockedProfiles, in context: ModelContext) throws {
+    if !useEndTime {
+      guard let strategyData = profile.strategyData,
+        StrategyTimerData.toStrategyTimerData(from: strategyData).hasEndTime
+      else { return }
+    }
+    profile.strategyData = endTimeStrategyData
+    BlockedProfiles.updateSnapshot(for: profile)
+    try context.save()
   }
 
   var isValid: Bool {
@@ -158,6 +198,9 @@ final class BlockedProfileDraft: ObservableObject {
       allowSkip = false
     }
 
+    // A duration from before Schedule mode dropped it is cleared on save.
+    schedule.durationInHours = nil
+
     if schedule != initialSchedule {
       schedule.updatedAt = Date()
     }
@@ -199,6 +242,7 @@ final class BlockedProfileDraft: ObservableObject {
         enableEmergencyUnblock: enableEmergencyUnblock
       )
 
+      try saveEndTime(to: updatedProfile, in: context)
       DeviceActivityCenterUtil.scheduleTimerActivity(for: updatedProfile)
       return updatedProfile
     }
@@ -232,6 +276,7 @@ final class BlockedProfileDraft: ObservableObject {
       enableEmergencyUnblock: enableEmergencyUnblock
     )
 
+    try saveEndTime(to: newProfile, in: context)
     DeviceActivityCenterUtil.scheduleTimerActivity(for: newProfile)
     return newProfile
   }

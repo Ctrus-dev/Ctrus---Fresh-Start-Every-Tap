@@ -2,6 +2,7 @@ import Foundation
 
 enum SessionTimeCalculator {
   private static let timerStrategyIds: Set<String> = [
+    NFCBlockingStrategy.id,
     NFCTimerBlockingStrategy.id,
     ShortcutTimerBlockingStrategy.id,
   ]
@@ -72,6 +73,13 @@ enum SessionTimeCalculator {
     }
 
     let timerData = StrategyTimerData.toStrategyTimerData(from: strategyData)
+    // Ctrus NFC only counts down when it has an end time; otherwise it runs
+    // until the Ctrus is scanned and counts up.
+    if session.blockedProfile.blockingStrategyId == NFCBlockingStrategy.id,
+      !timerData.hasEndTime
+    {
+      return nil
+    }
     return TimeInterval(timerData.durationInMinutes * 60)
   }
 

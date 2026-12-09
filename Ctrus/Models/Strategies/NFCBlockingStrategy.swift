@@ -6,7 +6,9 @@ class NFCBlockingStrategy: BlockingStrategy {
 
   var name: String = String(localized: "Ctrus NFC")
   var description: String = String(
-    localized: "You'll need your Ctrus to both start and end the session.")
+    localized:
+      "Start the session with your Ctrus. End it with your Ctrus too, or choose a time for it to stop on its own."
+  )
   var color: Color = .yellow
   var pickerCategory: BlockingStrategyPickerCategory = .mostPopular
 
@@ -29,6 +31,8 @@ class NFCBlockingStrategy: BlockingStrategy {
     forceStart: Bool?
   ) -> (any View)? {
     nfcScanner.onTagScanned = { tag in
+      let endsAtTime = Self.prepareEndTime(for: profile, in: context)
+
       self.appBlocker.activateRestrictions(for: BlockedProfiles.getSnapshot(for: profile))
 
       let tag = tag.url ?? tag.id
@@ -40,6 +44,11 @@ class NFCBlockingStrategy: BlockingStrategy {
           withProfile: profile,
           forceStart: forceStart ?? false
         )
+
+      if endsAtTime {
+        DeviceActivityCenterUtil.startStrategyTimerActivity(for: profile)
+      }
+
       self.onSessionCreation?(.started(activeSession))
     }
 
@@ -87,5 +96,25 @@ class NFCBlockingStrategy: BlockingStrategy {
     nfcScanner.scan(profileName: session.blockedProfile.name)
 
     return nil
+  }
+
+  /// With an end time set, works out how long this session runs until then and
+  /// stores it, before the session is created, so the countdown, the timer
+  /// that ends it and child mode's real-time check all read the same length.
+  private static func prepareEndTime(for profile: BlockedProfiles, in context: ModelContext) -> Bool
+  {
+    guard profile.blockingStrategyId == NFCBlockingStrategy.id,
+      let strategyData = profile.strategyData
+    else { return false }
+    var timerData = StrategyTimerData.toStrategyTimerData(from: strategyData)
+    guard let endHour = timerData.endHour, let endMinute = timerData.endMinute else {
+      return false
+    }
+
+    timerData.durationInMinutes = StrategyTimerData.minutesUntil(hour: endHour, minute: endMinute)
+    profile.strategyData = StrategyTimerData.toData(from: timerData)
+    BlockedProfiles.updateSnapshot(for: profile)
+    try? context.save()
+    return true
   }
 }

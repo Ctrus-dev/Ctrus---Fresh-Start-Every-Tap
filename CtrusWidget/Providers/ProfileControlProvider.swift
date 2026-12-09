@@ -21,9 +21,8 @@ struct ProfileControlProvider: AppIntentTimelineProvider {
       profileName: "Focus Session",
       activeSession: nil,
       profileSnapshot: nil,
-      deepLinkURL: URL(string: "https://ctrus.pt/profile/placeholder"),
-      focusMessage: "Stay focused and avoid distractions",
-      useProfileURL: false
+      deepLinkURL: URL(string: "https://ctrus.pt/navigate/placeholder"),
+      focusMessage: "Stay focused and avoid distractions"
     )
   }
 
@@ -53,8 +52,7 @@ struct ProfileControlProvider: AppIntentTimelineProvider {
           activeSession: currentEntry.activeSession,
           profileSnapshot: currentEntry.profileSnapshot,
           deepLinkURL: currentEntry.deepLinkURL,
-          focusMessage: currentEntry.focusMessage,
-          useProfileURL: currentEntry.useProfileURL
+          focusMessage: currentEntry.focusMessage
         )
         entries.append(futureEntry)
       }
@@ -98,11 +96,7 @@ struct ProfileControlProvider: AppIntentTimelineProvider {
     // Create deep link URL based on configuration
     var deepLinkURL: URL?
     if let profileId = targetProfileId {
-      if let useProfileURL = configuration.useProfileURL, useProfileURL == true {
-        deepLinkURL = URL(string: "https://ctrus.pt/profile/\(profileId)")
-      } else {
-        deepLinkURL = URL(string: "https://ctrus.pt/navigate/\(profileId)")
-      }
+      deepLinkURL = URL(string: "https://ctrus.pt/navigate/\(profileId)")
     } else {
       deepLinkURL = URL(string: "Ctrus://")
     }
@@ -118,8 +112,7 @@ struct ProfileControlProvider: AppIntentTimelineProvider {
       activeSession: activeSession,
       profileSnapshot: profileSnapshot,
       deepLinkURL: deepLinkURL,
-      focusMessage: focusMessage,
-      useProfileURL: configuration.useProfileURL
+      focusMessage: focusMessage
     )
   }
 }

@@ -59,17 +59,11 @@ struct ProfileSelectionIntent: WidgetConfigurationIntent {
   @Parameter(title: "Profile", description: "The profile to monitor in the widget")
   var profile: WidgetProfileEntity?
 
-  @Parameter(
-    title: "Quick Launch",
-    description: "Launch the profile directly without navigating to the app")
-  var useProfileURL: Bool?
+  // No "Quick Launch": tapping the widget only ever opens the app, so a
+  // session is always started there, with the Ctrus.
+  init() {}
 
-  init() {
-    self.useProfileURL = false
-  }
-
-  init(profile: WidgetProfileEntity?, useProfileURL: Bool = false) {
+  init(profile: WidgetProfileEntity?) {
     self.profile = profile
-    self.useProfileURL = useProfileURL
   }
 }

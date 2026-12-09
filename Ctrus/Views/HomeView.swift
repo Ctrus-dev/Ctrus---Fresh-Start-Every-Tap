@@ -70,11 +70,6 @@ struct HomeView: View {
   @State private var alertTitle = ""
   @State private var alertMessage = ""
 
-  // A deep link (e.g. a universal link tapped outside the app) that would
-  // stop the active session needs confirmation before it's carried out —
-  // see `pendingDeepLinkStopAction`.
-  @State private var pendingDeepLinkStopAction: StrategyManager.DeepLinkSessionAction? = nil
-
   // Intro sheet
   @AppStorage("showIntroScreen") private var showIntroScreen = true
   @AppStorage("pendingChildModeSetup") private var pendingChildModeSetup = false
@@ -139,12 +134,6 @@ struct HomeView: View {
       maxHeight: .infinity,
       alignment: .topLeading
     )
-    .onChange(of: navigationManager.profileId) { _, newValue in
-      if let profileId = newValue, navigationManager.link != nil {
-        toggleSessionFromDeeplink(profileId)
-        navigationManager.clearNavigation()
-      }
-    }
     .onChange(of: navigationManager.navigateToProfileId) { _, newValue in
       if let profileId = newValue {
         // With more than one profile, the picker sheet is more friction than
@@ -298,28 +287,6 @@ struct HomeView: View {
     } message: {
       Text(alertMessage)
     }
-    .alert(
-      "Stop your session?",
-      isPresented: Binding(
-        get: { pendingDeepLinkStopAction != nil },
-        set: { isPresented in
-          if !isPresented { pendingDeepLinkStopAction = nil }
-        }
-      )
-    ) {
-      Button("Stop", role: .destructive) {
-        if let action = pendingDeepLinkStopAction {
-          strategyManager.performDeepLinkAction(action, context: context)
-        }
-        pendingDeepLinkStopAction = nil
-      }
-      Button("Cancel", role: .cancel) {
-        pendingDeepLinkStopAction = nil
-      }
-    } message: {
-      Text(
-        "A link is trying to stop your active session. Only continue if you opened this yourself.")
-    }
   }
 
   private var pageBody: some View {
@@ -338,7 +305,7 @@ struct HomeView: View {
             onAlertTapped: { alert in
               presentAlert(alert)
             },
-            tamperEntry: visibleTamperEntry,
+            tamperTitle: tamperPillTitle,
             onTamperTapped: openTamperLog
           )
 
@@ -435,6 +402,23 @@ struct HomeView: View {
   // Schedule-mode profiles can't be held to start — they start on their own —
   // so the hint says so when there are any.
   private var sessionHint: String {
+    guard hasEndTimeProfile else { return startHint }
+    return startHint + " "
+      + String(
+        localized: "If you chose an end time, the session also stops on its own at that time.")
+  }
+
+  // Ctrus NFC can also stop on its own at a set time.
+  private var hasEndTimeProfile: Bool {
+    profiles.contains { profile in
+      guard profile.blockingStrategyId == NFCBlockingStrategy.id,
+        let strategyData = profile.strategyData
+      else { return false }
+      return StrategyTimerData.toStrategyTimerData(from: strategyData).hasEndTime
+    }
+  }
+
+  private var startHint: String {
     let scheduleCount = profiles.filter {
       StrategyManager.scheduledStrategyIds.contains($0.blockingStrategyId ?? "")
     }.count
@@ -469,18 +453,6 @@ struct HomeView: View {
       .foregroundStyle(Color.fixedLightSecondaryText)
       .multilineTextAlignment(.center)
       .frame(maxWidth: .infinity, alignment: .center)
-  }
-
-  private func toggleSessionFromDeeplink(_ profileId: String) {
-    let action = strategyManager.resolveDeepLinkAction(profileId, context: context)
-
-    switch action {
-    case .stop:
-      // Opening a link should never silently end a session — confirm first.
-      pendingDeepLinkStopAction = action
-    default:
-      strategyManager.performDeepLinkAction(action, context: context)
-    }
   }
 
   private func strategyButtonPress(_ profile: BlockedProfiles) {
@@ -585,15 +557,14 @@ struct HomeView: View {
       ? ChildModeStore.tamperLog.last : nil
   }
 
-  // Missing Screen Time access comes first; what else was logged shows once
-  // access is back.
-  private var visibleTamperEntry: TamperLogEntry? {
-    guard ChildModeStore.isChildMode,
-      !alertsManager.alerts.contains(where: { $0.type == .screenTimeAccess })
-    else {
-      return nil
-    }
-    return unseenTamperEntry
+  // Child mode: the way into the parents' log comes first whenever something
+  // new was logged or anything is turned off, and stays while it's still off.
+  // The log has the buttons to turn it back on.
+  private var tamperPillTitle: String? {
+    guard ChildModeStore.isChildMode else { return nil }
+    if let unseenTamperEntry { return unseenTamperEntry.title }
+    guard !alertsManager.alerts.isEmpty else { return nil }
+    return String(localized: "Attempt log")
   }
 
   private func openTamperLog() {

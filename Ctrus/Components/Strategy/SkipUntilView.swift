@@ -167,8 +167,7 @@ private struct SingleDayCalendar: UIViewRepresentable {
     schedule: BlockedProfileSchedule(
       days: [.monday, .wednesday, .friday],
       startHour: 22,
-      startMinute: 0,
-      durationInHours: 2
+      startMinute: 0
     ),
     errorMessage: .constant(nil),
     onSkip: { _ in }

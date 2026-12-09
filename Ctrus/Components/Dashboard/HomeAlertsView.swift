@@ -3,27 +3,28 @@ import SwiftUI
 struct HomeAlertsView: View {
   let alerts: [HomeAlert]
   let onAlertTapped: (HomeAlert) -> Void
-  // Child mode's attempt log, shown after the other alerts as one more pill.
-  var tamperEntry: TamperLogEntry? = nil
+  // Child mode's attempt log, always the first pill: the parents fix things
+  // from there.
+  var tamperTitle: String? = nil
   var onTamperTapped: () -> Void = {}
 
   var body: some View {
-    if !alerts.isEmpty || tamperEntry != nil {
+    if !alerts.isEmpty || tamperTitle != nil {
       ScrollView(.horizontal, showsIndicators: false) {
         HStack(spacing: 8) {
+          if let tamperTitle {
+            Button(action: onTamperTapped) {
+              HomeAlertPill(iconName: "exclamationmark.shield.fill", title: tamperTitle)
+            }
+            .buttonStyle(.plain)
+          }
+
           ForEach(alerts) { alert in
             Button {
               onAlertTapped(alert)
             } label: {
               HomeAlertPill(iconName: alert.iconName, title: alert.title)
                 .accessibilityHint(alert.message)
-            }
-            .buttonStyle(.plain)
-          }
-
-          if let tamperEntry {
-            Button(action: onTamperTapped) {
-              HomeAlertPill(iconName: "exclamationmark.shield.fill", title: tamperEntry.title)
             }
             .buttonStyle(.plain)
           }

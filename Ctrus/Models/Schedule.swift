@@ -35,21 +35,19 @@ enum Weekday: Int, CaseIterable, Codable, Equatable {
 }
 
 struct BlockedProfileSchedule: Codable, Equatable {
-  /// Hour counts a session can run for before it stops on its own.
-  static let availableDurationsInHours = [1, 2, 3, 4]
-
   var days: [Weekday]
 
   var startHour: Int
   var startMinute: Int
 
-  // Superseded by `durationInHours`, which is what the monitored interval is
-  // built from now. Kept only so already-stored schedules keep decoding.
+  // No longer used: the monitored window is built from `endComponents`. Kept
+  // only so already-stored schedules keep decoding.
   var endHour: Int = 23
   var endMinute: Int = 59
 
-  /// `nil` runs until the Ctrus is scanned; otherwise the session stops on its
-  /// own after this many hours.
+  // Schedule mode used to offer a duration after which the session stopped on
+  // its own. It now always runs until the Ctrus is scanned, so this is only
+  // kept so stored schedules keep decoding, and is otherwise ignored.
   var durationInHours: Int?
 
   var updatedAt: Date = Date()
@@ -117,39 +115,20 @@ struct BlockedProfileSchedule: Codable, Equatable {
     return !days.isEmpty
   }
 
-  var hasAutomaticEnd: Bool {
-    return durationInHours != nil
-  }
+  // Always false now: see `durationInHours`.
+  var hasAutomaticEnd: Bool { false }
 
-  var automaticEndDurationInSeconds: TimeInterval? {
-    guard let durationInHours else { return nil }
-    return TimeInterval(durationInHours * 3600)
-  }
+  var automaticEndDurationInSeconds: TimeInterval? { nil }
 
-  /// Wall clock end of the window DeviceActivity monitors. An indefinite
-  /// schedule still needs one, so it holds the window open until the end of the
-  /// day — nothing stops when it closes.
+  /// Wall clock end of the window DeviceActivity monitors. The schedule has no
+  /// end of its own, so the window just stays open until the end of the day —
+  /// nothing stops when it closes.
   var endComponents: (hour: Int, minute: Int) {
     let startMinutes = startHour * 60 + startMinute
-
-    guard let durationInHours else {
-      // DeviceActivity refuses windows under 15 minutes, so a late start runs
-      // the window past midnight instead.
-      let endMinutes = max(23 * 60 + 59, startMinutes + 15) % (24 * 60)
-      return (endMinutes / 60, endMinutes % 60)
-    }
-
-    let minutesFromMidnight = (startMinutes + durationInHours * 60) % (24 * 60)
-    return (minutesFromMidnight / 60, minutesFromMidnight % 60)
-  }
-
-  static func durationText(forHours hours: Int?) -> String {
-    guard let hours else { return String(localized: "Indefinite") }
-    return hours == 1 ? String(localized: "1 hour") : String(localized: "\(hours) hours")
-  }
-
-  var durationText: String {
-    return Self.durationText(forHours: durationInHours)
+    // DeviceActivity refuses windows under 15 minutes, so a late start runs
+    // the window past midnight instead.
+    let endMinutes = max(23 * 60 + 59, startMinutes + 15) % (24 * 60)
+    return (endMinutes / 60, endMinutes % 60)
   }
 
   var summaryText: String {
@@ -163,10 +142,10 @@ struct BlockedProfileSchedule: Codable, Equatable {
 
     let start = formattedTimeString(hour24: startHour, minute: startMinute)
 
-    return "\(daysSummary) · \(start) · \(durationText)"
+    return "\(daysSummary) · \(start)"
   }
 
-  /// Alarm mode's summary: the end time takes the duration's place.
+  /// Alarm mode's summary, with the alarm's time at the end.
   var alarmSummaryText: String {
     guard isActive else { return String(localized: "No Schedule Set") }
 

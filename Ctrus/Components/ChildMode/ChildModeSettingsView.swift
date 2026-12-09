@@ -1,5 +1,6 @@
 import SwiftData
 import SwiftUI
+import UserNotifications
 
 /// Settings > Child mode, reached only after the parents confirm.
 struct ChildModeSettingsView: View {
@@ -419,6 +420,7 @@ struct TamperLogView: View {
           }
         }
       }
+
     }
     .navigationTitle(String(localized: "Attempt log"))
     .navigationBarTitleDisplayMode(.inline)
@@ -449,7 +451,35 @@ struct TamperLogView: View {
 }
 
 private struct TamperLogEntryView: View {
+  @Environment(\.scenePhase) private var scenePhase
+  @EnvironmentObject private var themeManager: ThemeManager
+  @EnvironmentObject private var alertsManager: AlertsManager
+  @EnvironmentObject private var requestAuthorizer: RequestAuthorizer
+  @EnvironmentObject private var strategyManager: StrategyManager
+  @Query(sort: \BlockedProfiles.order) private var profiles: [BlockedProfiles]
+
   let entry: TamperLogEntry
+
+  @State private var timeSensitiveIsOff = false
+
+  // What this entry turned off and is still off, with the same buttons as
+  // Home's alerts. Gone once it's back on.
+  private var fixAlerts: [HomeAlert] {
+    alertsManager.alerts.filter { alert in
+      switch (entry.type, alert.type) {
+      case (.permissionRevoked, .screenTimeAccess),
+        (.alarmAccessRevoked, .alarmAccessOff),
+        (.liveActivitiesTurnedOff, .alarmLiveActivitiesOff):
+        return true
+      default:
+        return false
+      }
+    }
+  }
+
+  private var showsTimeSensitiveFix: Bool {
+    entry.type == .timeSensitiveTurnedOff && timeSensitiveIsOff
+  }
 
   var body: some View {
     List {
@@ -457,6 +487,32 @@ private struct TamperLogEntryView: View {
         Text(entry.explanation)
         if let summary = entry.summary {
           Text(summary)
+        }
+      }
+
+      if !fixAlerts.isEmpty || showsTimeSensitiveFix {
+        Section("Turn back on") {
+          ForEach(fixAlerts) { alert in
+            fixRow(
+              message: alert.message,
+              title: alert.primaryActionTitle,
+              disabledReason: disabledReason(for: alert)
+            ) {
+              runPrimaryAction(for: alert)
+            }
+          }
+
+          if showsTimeSensitiveFix {
+            fixRow(
+              message: String(localized: "Time Sensitive notifications turned off"),
+              title: String(localized: "Open Settings"),
+              disabledReason: nil
+            ) {
+              if let url = URL(string: UIApplication.openNotificationSettingsURLString) {
+                UIApplication.shared.open(url)
+              }
+            }
+          }
         }
       }
 
@@ -475,5 +531,63 @@ private struct TamperLogEntryView: View {
     }
     .navigationTitle(entry.title)
     .navigationBarTitleDisplayMode(.inline)
+    .task { await refresh() }
+    // Coming back from Settings with it turned back on drops the button.
+    .onChange(of: scenePhase) { _, newPhase in
+      guard newPhase == .active else { return }
+      Task { await refresh() }
+    }
+  }
+
+  private func fixRow(
+    message: String, title: String, disabledReason: String?, action: @escaping () -> Void
+  ) -> some View {
+    VStack(alignment: .leading, spacing: 10) {
+      Text(message)
+        .font(.subheadline)
+        .foregroundStyle(.secondary)
+
+      if let disabledReason {
+        Text(disabledReason)
+          .font(.footnote)
+          .foregroundStyle(.secondary)
+      }
+
+      ActionButton(
+        title: title,
+        backgroundColor: themeManager.themeColor,
+        isDisabled: disabledReason != nil,
+        action: action
+      )
+    }
+    .padding(.vertical, 6)
+  }
+
+  private func disabledReason(for alert: HomeAlert) -> String? {
+    alertsManager.disabledReason(
+      for: alert, profiles: profiles, isBlocking: strategyManager.isBlocking)
+  }
+
+  private func runPrimaryAction(for alert: HomeAlert) {
+    alertsManager.runPrimaryAction(
+      for: alert,
+      profiles: profiles,
+      isBlocking: strategyManager.isBlocking,
+      requestAuthorizer: requestAuthorizer,
+      onScheduleRepaired: {
+        Task { await refresh() }
+      }
+    )
+  }
+
+  @MainActor
+  private func refresh() async {
+    requestAuthorizer.refreshAuthorizationStatus()
+    alertsManager.refreshAlerts(
+      profiles: profiles, authorizationStatus: requestAuthorizer.effectiveStatus)
+
+    guard entry.type == .timeSensitiveTurnedOff else { return }
+    let settings = await UNUserNotificationCenter.current().notificationSettings()
+    timeSensitiveIsOff = settings.timeSensitiveSetting == .disabled
   }
 }

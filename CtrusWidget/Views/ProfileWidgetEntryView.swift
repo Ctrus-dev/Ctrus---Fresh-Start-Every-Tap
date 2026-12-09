@@ -32,10 +32,6 @@ struct ProfileWidgetEntryView: View {
     return activeSession.blockedProfileId.uuidString != selectedProfileId
   }
 
-  private var quickLaunchEnabled: Bool {
-    return entry.useProfileURL == true
-  }
-
   private var linkToOpen: URL {
     // Don't open the app via profile to stop the session
     if entry.isBreakActive || entry.isSessionActive {
@@ -61,9 +57,9 @@ struct ProfileWidgetEntryView: View {
           title: { Text("On a Break") },
           icon: { Image(systemName: "cup.and.heat.waves.fill") }
         )
-      } else if entry.isSessionActive, let startTime = entry.sessionStartTime {
+      } else if entry.isSessionActive, let timerDate = entry.sessionTimerDate {
         Label(
-          title: { Text(startTime, style: .timer) },
+          title: { Text(timerDate, style: .timer) },
           icon: { Image(systemName: "clock.fill") }
         )
       } else {
@@ -96,7 +92,7 @@ struct ProfileWidgetEntryView: View {
               .font(.caption2)
           }
           // Session info (Blocked count + enabled options count)
-        } else if entry.isSessionActive, let startTime = entry.sessionStartTime {
+        } else if entry.isSessionActive, let timerDate = entry.sessionTimerDate {
           if let profile = entry.profileSnapshot {
             Text("\(getBlockedCount(from: profile)) Blocked")
               .font(.caption2)
@@ -106,7 +102,7 @@ struct ProfileWidgetEntryView: View {
           HStack(spacing: 4) {
             Image(systemName: "clock.fill")
               .font(.caption2)
-            Text(startTime, style: .timer)
+            Text(timerDate, style: .timer)
               .font(.system(size: 16).bold())
           }
         } else {
@@ -186,26 +182,20 @@ struct ProfileWidgetEntryView: View {
                   .foregroundColor(.white)
               }
             } else if entry.isSessionActive {
-              if let startTime = entry.sessionStartTime {
+              if let timerDate = entry.sessionTimerDate {
                 HStack(spacing: 4) {
                   Image(systemName: "clock.fill")
                     .font(.body)
                     .foregroundColor(.white)
-                  Text(
-                    Date(
-                      timeIntervalSinceNow: startTime.timeIntervalSince1970
-                        - Date().timeIntervalSince1970
-                    ),
-                    style: .timer
-                  )
-                  .font(.system(size: 22))
-                  .fontWeight(.bold)
-                  .foregroundColor(.white)
+                  Text(timerDate, style: .timer)
+                    .font(.system(size: 22))
+                    .fontWeight(.bold)
+                    .foregroundColor(.white)
                 }
               }
             } else {
               Link(destination: linkToOpen) {
-                Text(quickLaunchEnabled ? "Tap to launch" : "Tap to open")
+                Text("Tap to open")
                   .font(.body)
                   .fontWeight(.medium)
                   .foregroundColor(shouldUseWhiteText ? .white : .secondary)
@@ -286,8 +276,7 @@ private func getBlockedCount(from profile: SharedData.ProfileSnapshot) -> Int {
       disableBackgroundStops: nil
     ),
     deepLinkURL: URL(string: "https://ctrus.pt/profile/test-id"),
-    focusMessage: "Stay focused and avoid distractions",
-    useProfileURL: true
+    focusMessage: "Stay focused and avoid distractions"
   )
 
   // Preview 2: Active session matching widget profile
@@ -327,8 +316,7 @@ private func getBlockedCount(from profile: SharedData.ProfileSnapshot) -> Int {
       disableBackgroundStops: nil
     ),
     deepLinkURL: URL(string: "https://ctrus.pt/profile/\(activeProfileId.uuidString)"),
-    focusMessage: "Deep focus time",
-    useProfileURL: true
+    focusMessage: "Deep focus time"
   )
 
   // Preview 3: Active session with break matching widget profile
@@ -368,8 +356,7 @@ private func getBlockedCount(from profile: SharedData.ProfileSnapshot) -> Int {
       disableBackgroundStops: nil
     ),
     deepLinkURL: URL(string: "https://ctrus.pt/profile/\(breakProfileId.uuidString)"),
-    focusMessage: "Take a well-deserved break",
-    useProfileURL: true
+    focusMessage: "Take a well-deserved break"
   )
 
   // Preview 4: Active session with pause matching widget profile
@@ -411,8 +398,7 @@ private func getBlockedCount(from profile: SharedData.ProfileSnapshot) -> Int {
       disableBackgroundStops: nil
     ),
     deepLinkURL: URL(string: "https://ctrus.pt/profile/\(pauseProfileId.uuidString)"),
-    focusMessage: "Session is paused",
-    useProfileURL: true
+    focusMessage: "Session is paused"
   )
 
   // Preview 5: No profile selected
@@ -423,8 +409,7 @@ private func getBlockedCount(from profile: SharedData.ProfileSnapshot) -> Int {
     activeSession: nil,
     profileSnapshot: nil,
     deepLinkURL: URL(string: "Ctrus://"),
-    focusMessage: "Select a profile to get started",
-    useProfileURL: false
+    focusMessage: "Select a profile to get started"
   )
 
   // Preview 6: Unavailable state - different profile active
@@ -465,8 +450,7 @@ private func getBlockedCount(from profile: SharedData.ProfileSnapshot) -> Int {
       disableBackgroundStops: nil
     ),
     deepLinkURL: URL(string: "https://ctrus.pt/profile/\(unavailableProfileId.uuidString)"),
-    focusMessage: "Different profile is currently active",
-    useProfileURL: true
+    focusMessage: "Different profile is currently active"
   )
 }
 
@@ -502,8 +486,7 @@ private func getBlockedCount(from profile: SharedData.ProfileSnapshot) -> Int {
       disableBackgroundStops: nil
     ),
     deepLinkURL: URL(string: "https://ctrus.pt/profile/\(idleProfileId.uuidString)"),
-    focusMessage: "Stay focused",
-    useProfileURL: true
+    focusMessage: "Stay focused"
   )
 
   // Preview 2: Active session
@@ -543,8 +526,7 @@ private func getBlockedCount(from profile: SharedData.ProfileSnapshot) -> Int {
       disableBackgroundStops: nil
     ),
     deepLinkURL: URL(string: "https://ctrus.pt/profile/\(activeProfileId.uuidString)"),
-    focusMessage: "Deep focus time",
-    useProfileURL: true
+    focusMessage: "Deep focus time"
   )
 
   // Preview 3: Break state
@@ -584,8 +566,7 @@ private func getBlockedCount(from profile: SharedData.ProfileSnapshot) -> Int {
       disableBackgroundStops: nil
     ),
     deepLinkURL: URL(string: "https://ctrus.pt/profile/\(breakProfileId.uuidString)"),
-    focusMessage: "Take a break",
-    useProfileURL: true
+    focusMessage: "Take a break"
   )
 
   // Preview 4: No profile selected
@@ -596,8 +577,7 @@ private func getBlockedCount(from profile: SharedData.ProfileSnapshot) -> Int {
     activeSession: nil,
     profileSnapshot: nil,
     deepLinkURL: URL(string: "Ctrus://"),
-    focusMessage: "Select a profile to get started",
-    useProfileURL: false
+    focusMessage: "Select a profile to get started"
   )
 
   // Preview 5: Paused state
@@ -639,8 +619,7 @@ private func getBlockedCount(from profile: SharedData.ProfileSnapshot) -> Int {
       disableBackgroundStops: nil
     ),
     deepLinkURL: URL(string: "https://ctrus.pt/profile/\(pauseProfileId.uuidString)"),
-    focusMessage: "Session paused",
-    useProfileURL: true
+    focusMessage: "Session paused"
   )
 }
 
@@ -676,8 +655,7 @@ private func getBlockedCount(from profile: SharedData.ProfileSnapshot) -> Int {
       disableBackgroundStops: nil
     ),
     deepLinkURL: URL(string: "https://ctrus.pt/profile/\(idleProfileId.uuidString)"),
-    focusMessage: "Stay focused",
-    useProfileURL: true
+    focusMessage: "Stay focused"
   )
 
   // Preview 2: Active session
@@ -717,8 +695,7 @@ private func getBlockedCount(from profile: SharedData.ProfileSnapshot) -> Int {
       disableBackgroundStops: nil
     ),
     deepLinkURL: URL(string: "https://ctrus.pt/profile/\(activeProfileId.uuidString)"),
-    focusMessage: "Deep focus",
-    useProfileURL: true
+    focusMessage: "Deep focus"
   )
 
   // Preview 3: No profile selected
@@ -729,8 +706,7 @@ private func getBlockedCount(from profile: SharedData.ProfileSnapshot) -> Int {
     activeSession: nil,
     profileSnapshot: nil,
     deepLinkURL: URL(string: "Ctrus://"),
-    focusMessage: "Select a profile to get started",
-    useProfileURL: false
+    focusMessage: "Select a profile to get started"
   )
 
   // Preview 4: Break state
@@ -770,7 +746,6 @@ private func getBlockedCount(from profile: SharedData.ProfileSnapshot) -> Int {
       disableBackgroundStops: nil
     ),
     deepLinkURL: URL(string: "https://ctrus.pt/profile/\(breakProfileId.uuidString)"),
-    focusMessage: "Take a break",
-    useProfileURL: true
+    focusMessage: "Take a break"
   )
 }

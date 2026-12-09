@@ -167,7 +167,7 @@ enum ChildSessionLimit {
 
   // Spelled out: the strategy types aren't part of the device monitor.
   private static let timerStrategyIds: Set<String> = [
-    "NFCTimerBlockingStrategy", "ShortcutTimerBlockingStrategy",
+    "NFCBlockingStrategy", "NFCTimerBlockingStrategy", "ShortcutTimerBlockingStrategy",
   ]
 
   static func hasFixedEnd(_ profile: SharedData.ProfileSnapshot) -> Bool {
@@ -182,15 +182,19 @@ enum ChildSessionLimit {
     guard timerStrategyIds.contains(profile.blockingStrategyId ?? ""),
       let strategyData = profile.strategyData
     else { return nil }
+    let timer = try? JSONDecoder().decode(TimerDuration.self, from: strategyData)
+    if profile.blockingStrategyId == "NFCBlockingStrategy", timer?.endHour == nil {
+      return nil
+    }
     // StrategyTimerData's duration, which falls back to 15 minutes the same way.
-    let minutes =
-      (try? JSONDecoder().decode(TimerDuration.self, from: strategyData))?
-      .durationInMinutes ?? 15
+    let minutes = timer?.durationInMinutes ?? 15
     return TimeInterval(minutes * 60)
   }
 
   private struct TimerDuration: Decodable {
     let durationInMinutes: Int
+    // Ctrus NFC is only timed when it has an end time.
+    let endHour: Int?
   }
 
   /// The fixed duration counts from the schedule's start, so a session that

@@ -5,6 +5,7 @@ import SwiftUI
 private enum GuidedProfileStep: Int, Identifiable {
   case name
   case strategy
+  case endTime
   case apps
   case domains
   case strictUnlocks
@@ -21,6 +22,8 @@ private enum GuidedProfileStep: Int, Identifiable {
       return "Name"
     case .strategy:
       return "Method"
+    case .endTime:
+      return "End"
     case .apps:
       return "Apps"
     case .domains:
@@ -44,6 +47,8 @@ private enum GuidedProfileStep: Int, Identifiable {
       return String(localized: "Name this profile")
     case .strategy:
       return String(localized: "Choose how it starts")
+    case .endTime:
+      return String(localized: "Choose how it ends")
     case .apps:
       return String(localized: "Choose apps and how to block them")
     case .domains:
@@ -68,6 +73,10 @@ private enum GuidedProfileStep: Int, Identifiable {
         localized: "Profiles group the apps, websites, and rules you want to use together.")
     case .strategy:
       return String(localized: "Pick the blocking method that fits this profile.")
+    case .endTime:
+      return String(
+        localized:
+          "End the session with your Ctrus, or also let it stop on its own at a time you choose.")
     case .apps:
       return String(
         localized: "Select the apps or categories this profile should restrict or allow.")
@@ -116,6 +125,10 @@ struct GuidedBlockedProfileCreationView: View {
 
   private var steps: [GuidedProfileStep] {
     var result: [GuidedProfileStep] = [.name, .strategy]
+
+    if draft.useEndTime {
+      result.append(.endTime)
+    }
 
     if draft.useSchedule {
       result.append(.schedule)
@@ -327,6 +340,15 @@ struct GuidedBlockedProfileCreationView: View {
         BlockedProfileStrictUnlocksFields(draft: draft, disabled: false)
       }
 
+    case .endTime:
+      guidedCard(title: "End Time") {
+        BlockedProfileEndTimeFields(
+          draft: draft,
+          disabled: false,
+          showsSeparators: true
+        )
+      }
+
     case .schedule:
       guidedCard(title: "Schedule") {
         BlockedProfileScheduleFields(
@@ -472,6 +494,10 @@ private struct GuidedProfileReviewContent: View {
       reviewDivider
       reviewRow(title: String(localized: "Domains"), value: domainSummary)
       reviewDivider
+      if draft.useEndTime {
+        reviewRow(title: String(localized: "End Time"), value: endTimeSummary)
+        reviewDivider
+      }
       if draft.useSchedule {
         reviewRow(title: String(localized: "Schedule"), value: scheduleSummary)
         reviewDivider
@@ -518,6 +544,14 @@ private struct GuidedProfileReviewContent: View {
 
   private var reviewDivider: some View {
     Divider()
+  }
+
+  private var endTimeSummary: String {
+    guard draft.endsAtTime,
+      let date = Calendar.current.date(
+        bySettingHour: draft.endHour, minute: draft.endMinute, second: 0, of: Date())
+    else { return String(localized: "With your Ctrus") }
+    return date.formatted(date: .omitted, time: .shortened)
   }
 
   private var scheduleSummary: String {

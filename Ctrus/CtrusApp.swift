@@ -5,7 +5,6 @@
 //  Created by Ali Waseem on 2024-10-06.
 //
 
-import AppIntents
 import BackgroundTasks
 import SwiftData
 import SwiftUI
@@ -43,15 +42,6 @@ struct CtrusApp: App {
   init() {
     TimersUtil.registerBackgroundTasks()
     LiveActivityCleanupUtil.endLeftoverActivities()
-
-    let asyncDependency: @Sendable () async -> (ModelContainer) = {
-      @MainActor in
-      return container
-    }
-    AppDependencyManager.shared.add(
-      key: "ModelContainer",
-      dependency: asyncDependency
-    )
   }
 
   var body: some Scene {

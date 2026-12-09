@@ -17,7 +17,6 @@ struct ProfileWidgetEntry: TimelineEntry {
   let profileSnapshot: SharedData.ProfileSnapshot?
   let deepLinkURL: URL?
   let focusMessage: String
-  let useProfileURL: Bool?
 
   var isSessionActive: Bool {
     if let active = activeSession {
@@ -61,5 +60,42 @@ struct ProfileWidgetEntry: TimelineEntry {
 
   var sessionStartTime: Date? {
     return activeSession?.startTime
+  }
+
+  /// When a timed session stops on its own: a timer, or Ctrus NFC with an end
+  /// time. Mirrors SessionTimeCalculator's timer branch. Spelled out: the
+  /// strategy types aren't part of the widget.
+  var sessionEndDate: Date? {
+    guard isSessionActive,
+      let session = activeSession,
+      let profile = profileSnapshot,
+      profile.id == session.blockedProfileId,
+      let strategyId = profile.blockingStrategyId,
+      Self.timerStrategyIds.contains(strategyId),
+      let strategyData = profile.strategyData
+    else {
+      return nil
+    }
+
+    let timer = try? JSONDecoder().decode(TimerData.self, from: strategyData)
+    if strategyId == "NFCBlockingStrategy", timer?.endHour == nil {
+      return nil
+    }
+    let minutes = timer?.durationInMinutes ?? 15
+    return session.startTime.addingTimeInterval(TimeInterval(minutes * 60))
+  }
+
+  /// Counts down to the end of a timed session, otherwise up from its start.
+  var sessionTimerDate: Date? {
+    sessionEndDate ?? sessionStartTime
+  }
+
+  private static let timerStrategyIds: Set<String> = [
+    "NFCBlockingStrategy", "NFCTimerBlockingStrategy", "ShortcutTimerBlockingStrategy",
+  ]
+
+  private struct TimerData: Decodable {
+    let durationInMinutes: Int
+    let endHour: Int?
   }
 }
