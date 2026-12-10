@@ -1,6 +1,7 @@
 import FamilyControls
 import SwiftData
 import SwiftUI
+import WidgetKit
 
 struct SettingsView: View {
   @Environment(\.dismiss) private var dismiss
@@ -146,7 +147,7 @@ struct SettingsView: View {
         strategyManager.endSessionConfirmedByParents(context: context)
       }
     } label: {
-      Text("Unblock with the parent code")
+      Text("Unblock with the Parent Code")
     }
     .tint(themeManager.themeColor)
     .disabled(!strategyManager.isBlocking)
@@ -160,7 +161,7 @@ struct SettingsView: View {
         strategyManager.endSessionConfirmedByParents(context: context)
       }
     } label: {
-      Text("Use the parents' Ctrus")
+      Text("Use the Parents' Ctrus")
     }
     .tint(themeManager.themeColor)
     .disabled(!strategyManager.isBlocking)
@@ -199,6 +200,7 @@ struct SettingsView: View {
           }
           .onChange(of: themeManager.selectedColorName) { _, _ in
             UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+            WidgetCenter.shared.reloadTimelines(ofKind: "ProfileControlWidget")
           }
         }
 

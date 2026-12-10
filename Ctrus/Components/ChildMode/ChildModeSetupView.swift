@@ -95,10 +95,10 @@ struct ChildModeSetupView: View {
 
   private var stepTitle: String {
     switch step {
-    case .code: return String(localized: "Choose a 6-digit parent code")
+    case .code: return String(localized: "Choose a 6-Digit Parent Code")
     case .confirmCode: return String(localized: "Enter the code again")
     case .parentTags: return String(localized: "Parents' Ctrus")
-    case .recoveryKey: return String(localized: "Your recovery key")
+    case .recoveryKey: return String(localized: "Your Recovery Key")
     }
   }
 
@@ -214,7 +214,7 @@ struct ChildModeSetupView: View {
         Text(
           parentTags.isEmpty
             ? String(localized: "Tap the parents' Ctrus")
-            : String(localized: "Add another parents' Ctrus")
+            : String(localized: "Add Another Parents' Ctrus")
         )
         .fontWeight(.semibold)
         .font(.subheadline)
@@ -237,7 +237,7 @@ struct ChildModeSetupView: View {
 
   private var primaryButton: some View {
     ActionButton(
-      title: step == .recoveryKey ? String(localized: "I've saved it") : String(localized: "Next"),
+      title: step == .recoveryKey ? String(localized: "I've Saved It") : String(localized: "Next"),
       backgroundColor: themeManager.themeColor,
       isDisabled: !canContinue
     ) {

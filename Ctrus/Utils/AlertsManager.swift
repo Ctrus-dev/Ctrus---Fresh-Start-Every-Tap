@@ -10,6 +10,9 @@ class AlertsManager: ObservableObject {
 
   @Published var alerts: [HomeAlert] = []
   @Published var selectedAlert: HomeAlert?
+  /// Alarm mode's Time Sensitive notifications are off. There's no Home
+  /// alert for it; child mode's log offers the way to turn them back on.
+  @Published var isTimeSensitiveOff = false
 
   func refreshAlerts(
     profiles: [BlockedProfiles],
@@ -104,6 +107,7 @@ class AlertsManager: ObservableObject {
 
     alerts = updatedAlerts
     clearSelectedAlertIfResolved()
+    logMissingPermissionsForParents()
   }
 
   func present(_ alert: HomeAlert) {
@@ -204,6 +208,21 @@ class AlertsManager: ObservableObject {
         && settings.timeSensitiveSetting == .enabled
       DispatchQueue.main.async {
         ChildModeStore.noteTimeSensitive(isOn: isOn, hasAlarmProfiles: hasAlarmProfiles)
+        self.isTimeSensitiveOff = hasAlarmProfiles && !isOn
+        if self.isTimeSensitiveOff {
+          ChildModeStore.logIfMissing(.timeSensitiveTurnedOff)
+        }
+      }
+    }
+  }
+
+  private func logMissingPermissionsForParents() {
+    for alert in alerts {
+      switch alert.type {
+      case .screenTimeAccess: ChildModeStore.logIfMissing(.permissionRevoked)
+      case .alarmAccessOff: ChildModeStore.logIfMissing(.alarmAccessRevoked)
+      case .alarmLiveActivitiesOff: ChildModeStore.logIfMissing(.liveActivitiesTurnedOff)
+      case .scheduleOutOfSync: break
       }
     }
   }

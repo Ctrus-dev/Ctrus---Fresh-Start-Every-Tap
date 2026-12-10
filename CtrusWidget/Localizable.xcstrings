@@ -12112,6 +12112,29 @@
         }
       }
     },
+    "Your Ctrus on the Home Screen. Tap it to open the app." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your Ctrus on the Home Screen. Tap it to open the app."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu Ctrus en la pantalla de inicio. Tócalo para abrir la app."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O teu Ctrus no ecrã principal. Toca nele para abrir a app."
+          }
+        }
+      }
+    },
     "Your mind goes where your attention flows" : {
       "extractionState" : "manual",
       "localizations" : {

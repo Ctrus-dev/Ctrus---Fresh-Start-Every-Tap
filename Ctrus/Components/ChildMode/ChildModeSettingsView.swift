@@ -1,6 +1,5 @@
 import SwiftData
 import SwiftUI
-import UserNotifications
 
 /// Settings > Child mode, reached only after the parents confirm.
 struct ChildModeSettingsView: View {
@@ -26,7 +25,7 @@ struct ChildModeSettingsView: View {
       List {
         Section {
           NavigationLink(value: Destination.changeCode) {
-            themedLabel("Change parent code", systemImage: "lock.rotation")
+            themedLabel("Change Parent Code", systemImage: "lock.rotation")
           }
 
           NavigationLink(value: Destination.parentTags) {
@@ -34,11 +33,11 @@ struct ChildModeSettingsView: View {
           }
 
           NavigationLink(value: Destination.newRecoveryKey) {
-            themedLabel("Create a new recovery key", systemImage: "key")
+            themedLabel("Create a New Recovery Key", systemImage: "key")
           }
 
           NavigationLink(value: Destination.log) {
-            themedLabel("Attempt log", systemImage: "list.bullet.rectangle")
+            themedLabel("Attempt Log", systemImage: "list.bullet.rectangle")
           }
         }
 
@@ -110,6 +109,8 @@ extension ChildModeSettingsView {
       Image(systemName: systemImage)
         .foregroundStyle(themeManager.themeColor)
     }
+    // The divider runs the full width, not from the text past the icon.
+    .alignmentGuide(.listRowSeparatorLeading) { _ in 0 }
   }
 }
 
@@ -188,7 +189,7 @@ private struct ChangeParentCodeView: View {
       Text(
         isConfirming
           ? String(localized: "Enter the code again")
-          : String(localized: "Choose a 6-digit parent code")
+          : String(localized: "Choose a 6-Digit Parent Code")
       )
       .font(.title3)
       .fontWeight(.semibold)
@@ -228,7 +229,7 @@ private struct ChangeParentCodeView: View {
       Spacer()
     }
     .padding(24)
-    .navigationTitle(String(localized: "Change parent code"))
+    .navigationTitle(String(localized: "Change Parent Code"))
     .navigationBarTitleDisplayMode(.inline)
   }
 }
@@ -267,6 +268,7 @@ private struct ParentTagsView: View {
               .accessibilityLabel("Delete")
             }
           }
+          .alignmentGuide(.listRowSeparatorLeading) { _ in 0 }
         }
       } footer: {
         Text("Changes apply to every profile straight away.")
@@ -276,7 +278,7 @@ private struct ParentTagsView: View {
         Button {
           addTag()
         } label: {
-          Label("Add another parents' Ctrus", systemImage: "plus")
+          Label("Add Another Parents' Ctrus", systemImage: "plus")
         }
         .foregroundStyle(themeManager.themeColor)
       }
@@ -349,7 +351,7 @@ private struct NewRecoveryKeyView: View {
           .background(Color.secondary.opacity(0.12), in: RoundedRectangle(cornerRadius: 14))
 
         ActionButton(
-          title: String(localized: "I've saved it"),
+          title: String(localized: "I've Saved It"),
           backgroundColor: themeManager.themeColor,
           isDisabled: !canConfirm
         ) {
@@ -362,7 +364,7 @@ private struct NewRecoveryKeyView: View {
           .fixedSize(horizontal: false, vertical: true)
 
         ActionButton(
-          title: String(localized: "Create a new recovery key"),
+          title: String(localized: "Create a New Recovery Key"),
           backgroundColor: themeManager.themeColor
         ) {
           recoveryKey = ParentCredentials.makeRecoveryKey()
@@ -377,7 +379,7 @@ private struct NewRecoveryKeyView: View {
       Spacer()
     }
     .padding(24)
-    .navigationTitle(String(localized: "Your recovery key"))
+    .navigationTitle(String(localized: "Your Recovery Key"))
     .navigationBarTitleDisplayMode(.inline)
     .navigationBarBackButtonHidden(recoveryKey != nil)
   }
@@ -386,10 +388,30 @@ private struct NewRecoveryKeyView: View {
 // MARK: - Attempt log
 
 struct TamperLogView: View {
+  @Environment(\.scenePhase) private var scenePhase
   @EnvironmentObject private var themeManager: ThemeManager
+  @EnvironmentObject private var alertsManager: AlertsManager
+  @EnvironmentObject private var requestAuthorizer: RequestAuthorizer
+  @Query(sort: \BlockedProfiles.order) private var profiles: [BlockedProfiles]
 
   @State private var entries = Array(ChildModeStore.tamperLog.reversed())
   @State private var showClearAlert = false
+
+  // Everything turned off sits in one row at the top; the date changes and
+  // wrong codes follow, newest first.
+  private var permissionEntries: [TamperLogEntry] {
+    entries.filter { $0.type.isPermission }
+  }
+
+  private var otherEntries: [TamperLogEntry] {
+    entries.filter { !$0.type.isPermission }
+  }
+
+  // Clearing while something is still off would leave Home's pill with no
+  // entry to fix it from, so the log stays until it's all back on.
+  private var isPermissionStillOff: Bool {
+    alertsManager.alerts.contains { $0.type.isPermission } || alertsManager.isTimeSensitiveOff
+  }
 
   var body: some View {
     List {
@@ -397,32 +419,33 @@ struct TamperLogView: View {
         Text("Nothing recorded yet.")
           .foregroundStyle(.secondary)
       } else {
-        ForEach(entries) { entry in
+        if let latest = permissionEntries.first {
           NavigationLink {
-            TamperLogEntryView(entry: entry)
+            PermissionsLogView(entries: permissionEntries)
           } label: {
-            HStack(alignment: .firstTextBaseline, spacing: 12) {
-              Image(systemName: entry.systemImage)
-                .foregroundStyle(themeManager.themeColor)
-                .frame(width: 24)
-              VStack(alignment: .leading, spacing: 3) {
-                Text(entry.title)
-                if let summary = entry.summary {
-                  Text(summary)
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                }
-                Text(entry.at, format: .dateTime.day().month().year().hour().minute())
-                  .font(.caption)
-                  .foregroundStyle(.secondary)
-              }
+            TamperLogRow(
+              title: String(localized: "Some Permissions May Have Been Turned Off"),
+              summary: String(localized: "\(permissionEntries.count) recorded"),
+              date: latest.at
+            )
+          }
+        }
+
+        ForEach(otherEntries) { entry in
+          // Wrong codes have nothing more to show or turn back on.
+          if entry.type == .pinLockout {
+            TamperLogRow(entry: entry)
+          } else {
+            NavigationLink {
+              TamperLogEntryView(entry: entry)
+            } label: {
+              TamperLogRow(entry: entry)
             }
           }
         }
       }
-
     }
-    .navigationTitle(String(localized: "Attempt log"))
+    .navigationTitle(String(localized: "Attempt Log"))
     .navigationBarTitleDisplayMode(.inline)
     .toolbar {
       if !entries.isEmpty {
@@ -431,6 +454,7 @@ struct TamperLogView: View {
             showClearAlert = true
           }
           .tint(themeManager.themeColor)
+          .disabled(isPermissionStillOff)
         }
       }
     }
@@ -446,7 +470,78 @@ struct TamperLogView: View {
     }
     .onAppear {
       ChildModeStore.tamperLogUnseen = false
+      refreshAlerts()
     }
+    .onChange(of: scenePhase) { _, newPhase in
+      guard newPhase == .active else { return }
+      refreshAlerts()
+    }
+    .onChange(of: alertsManager.isTimeSensitiveOff) { _, _ in
+      reloadEntries()
+    }
+  }
+
+  private func refreshAlerts() {
+    requestAuthorizer.refreshAuthorizationStatus()
+    alertsManager.refreshAlerts(
+      profiles: profiles, authorizationStatus: requestAuthorizer.effectiveStatus)
+    reloadEntries()
+  }
+
+  // Refreshing can add an entry for something still off.
+  private func reloadEntries() {
+    entries = Array(ChildModeStore.tamperLog.reversed())
+    ChildModeStore.tamperLogUnseen = false
+  }
+}
+
+/// One row for each thing turned off.
+private struct PermissionsLogView: View {
+  let entries: [TamperLogEntry]
+
+  var body: some View {
+    List {
+      ForEach(entries) { entry in
+        NavigationLink {
+          TamperLogEntryView(entry: entry)
+        } label: {
+          TamperLogRow(entry: entry)
+        }
+      }
+    }
+    .navigationTitle(String(localized: "Some Permissions May Have Been Turned Off"))
+    .navigationBarTitleDisplayMode(.inline)
+  }
+}
+
+private struct TamperLogRow: View {
+  let title: String
+  let summary: String?
+  let date: Date
+
+  init(title: String, summary: String?, date: Date) {
+    self.title = title
+    self.summary = summary
+    self.date = date
+  }
+
+  init(entry: TamperLogEntry) {
+    self.init(title: entry.title, summary: entry.summary, date: entry.at)
+  }
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 3) {
+      Text(title)
+      if let summary {
+        Text(summary)
+          .font(.subheadline)
+          .foregroundStyle(.secondary)
+      }
+      Text(date, format: .dateTime.day().month().year().hour().minute())
+        .font(.caption)
+        .foregroundStyle(.secondary)
+    }
+    .alignmentGuide(.listRowSeparatorLeading) { _ in 0 }
   }
 }
 
@@ -460,12 +555,10 @@ private struct TamperLogEntryView: View {
 
   let entry: TamperLogEntry
 
-  @State private var timeSensitiveIsOff = false
-
-  // What this entry turned off and is still off, with the same buttons as
-  // Home's alerts. Gone once it's back on.
-  private var fixAlerts: [HomeAlert] {
-    alertsManager.alerts.filter { alert in
+  // What this entry turned off, while it's still off, with the same button
+  // as Home's alert. Gone once it's back on.
+  private var fixAlert: HomeAlert? {
+    alertsManager.alerts.first { alert in
       switch (entry.type, alert.type) {
       case (.permissionRevoked, .screenTimeAccess),
         (.alarmAccessRevoked, .alarmAccessOff),
@@ -478,89 +571,72 @@ private struct TamperLogEntryView: View {
   }
 
   private var showsTimeSensitiveFix: Bool {
-    entry.type == .timeSensitiveTurnedOff && timeSensitiveIsOff
+    entry.type == .timeSensitiveTurnedOff && alertsManager.isTimeSensitiveOff
   }
 
   var body: some View {
     List {
-      Section("What happened") {
+      Section("What Happened") {
         Text(entry.explanation)
+          .alignmentGuide(.listRowSeparatorLeading) { _ in 0 }
         if let summary = entry.summary {
           Text(summary)
-        }
-      }
-
-      if !fixAlerts.isEmpty || showsTimeSensitiveFix {
-        Section("Turn back on") {
-          ForEach(fixAlerts) { alert in
-            fixRow(
-              message: alert.message,
-              title: alert.primaryActionTitle,
-              disabledReason: disabledReason(for: alert)
-            ) {
-              runPrimaryAction(for: alert)
-            }
-          }
-
-          if showsTimeSensitiveFix {
-            fixRow(
-              message: String(localized: "Time Sensitive notifications turned off"),
-              title: String(localized: "Open Settings"),
-              disabledReason: nil
-            ) {
-              if let url = URL(string: UIApplication.openNotificationSettingsURLString) {
-                UIApplication.shared.open(url)
-              }
-            }
-          }
+            .alignmentGuide(.listRowSeparatorLeading) { _ in 0 }
         }
       }
 
       Section("When") {
         LabeledContent(
           String(localized: "Date"),
-          value: entry.at.formatted(.dateTime.day().month().year().hour().minute()))
+          value: entry.at.formatted(.dateTime.day().month().year().hour().minute())
+        )
+        .alignmentGuide(.listRowSeparatorLeading) { _ in 0 }
         if let activeProfileName = entry.activeProfileName {
-          LabeledContent(String(localized: "Session running"), value: activeProfileName)
+          LabeledContent(String(localized: "Session Running"), value: activeProfileName)
+            .alignmentGuide(.listRowSeparatorLeading) { _ in 0 }
         }
       }
 
-      Section("What you can do") {
-        Text(entry.advice)
+      if let fixAlert {
+        fixButton(title: fixAlert.primaryActionTitle, disabledReason: disabledReason(for: fixAlert))
+        {
+          runPrimaryAction(for: fixAlert)
+        }
+      } else if showsTimeSensitiveFix {
+        fixButton(title: String(localized: "Open Settings"), disabledReason: nil) {
+          if let url = URL(string: UIApplication.openNotificationSettingsURLString) {
+            UIApplication.shared.open(url)
+          }
+        }
       }
     }
     .navigationTitle(entry.title)
     .navigationBarTitleDisplayMode(.inline)
-    .task { await refresh() }
+    .task { refresh() }
     // Coming back from Settings with it turned back on drops the button.
     .onChange(of: scenePhase) { _, newPhase in
       guard newPhase == .active else { return }
-      Task { await refresh() }
+      refresh()
     }
   }
 
-  private func fixRow(
-    message: String, title: String, disabledReason: String?, action: @escaping () -> Void
+  private func fixButton(
+    title: String, disabledReason: String?, action: @escaping () -> Void
   ) -> some View {
-    VStack(alignment: .leading, spacing: 10) {
-      Text(message)
-        .font(.subheadline)
-        .foregroundStyle(.secondary)
-
-      if let disabledReason {
-        Text(disabledReason)
-          .font(.footnote)
-          .foregroundStyle(.secondary)
-      }
-
+    Section {
       ActionButton(
         title: title,
         backgroundColor: themeManager.themeColor,
         isDisabled: disabledReason != nil,
         action: action
       )
+      .listRowInsets(EdgeInsets())
+      .listRowBackground(Color.clear)
+    } footer: {
+      if let disabledReason {
+        Text(disabledReason)
+      }
     }
-    .padding(.vertical, 6)
   }
 
   private func disabledReason(for alert: HomeAlert) -> String? {
@@ -574,20 +650,13 @@ private struct TamperLogEntryView: View {
       profiles: profiles,
       isBlocking: strategyManager.isBlocking,
       requestAuthorizer: requestAuthorizer,
-      onScheduleRepaired: {
-        Task { await refresh() }
-      }
+      onScheduleRepaired: refresh
     )
   }
 
-  @MainActor
-  private func refresh() async {
+  private func refresh() {
     requestAuthorizer.refreshAuthorizationStatus()
     alertsManager.refreshAlerts(
       profiles: profiles, authorizationStatus: requestAuthorizer.effectiveStatus)
-
-    guard entry.type == .timeSensitiveTurnedOff else { return }
-    let settings = await UNUserNotificationCenter.current().notificationSettings()
-    timeSensitiveIsOff = settings.timeSensitiveSetting == .disabled
   }
 }

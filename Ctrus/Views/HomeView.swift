@@ -52,7 +52,7 @@ struct HomeView: View {
   @State private var skipUntilErrorMessage: String? = nil
   @State private var toastMessage: String? = nil
   @State private var parentConfirmationRequest: ParentConfirmationRequest? = nil
-  @State private var unseenTamperEntry: TamperLogEntry? = nil
+  @State private var unseenTamperEntries: [TamperLogEntry] = []
   @State private var showTamperLog = false
 
   // Navigate to profile
@@ -542,7 +542,7 @@ struct HomeView: View {
   // was closed: an automatic end that's already due, or a moved date.
   private func checkChildMode() {
     guard ChildModeStore.isChildMode else {
-      unseenTamperEntry = nil
+      unseenTamperEntries = []
       ChildSessionLimit.check()
       return
     }
@@ -552,19 +552,23 @@ struct HomeView: View {
   }
 
   private func refreshTamperBanner() {
-    unseenTamperEntry =
-      ChildModeStore.isChildMode && ChildModeStore.tamperLogUnseen
-      ? ChildModeStore.tamperLog.last : nil
+    unseenTamperEntries = ChildModeStore.unseenTamperEntries
   }
 
-  // Child mode: the way into the parents' log comes first whenever something
-  // new was logged or anything is turned off, and stays while it's still off.
-  // The log has the buttons to turn it back on.
+  // Child mode's only pill. Anything turned off, now or since the log was
+  // last opened, comes first as "Some permissions may have been turned off";
+  // otherwise a new date change or wrong codes. The log says what exactly
+  // and has the buttons to turn it back on.
   private var tamperPillTitle: String? {
     guard ChildModeStore.isChildMode else { return nil }
-    if let unseenTamperEntry { return unseenTamperEntry.title }
-    guard !alertsManager.alerts.isEmpty else { return nil }
-    return String(localized: "Attempt log")
+    let isPermissionOff =
+      alertsManager.alerts.contains { $0.type.isPermission } || alertsManager.isTimeSensitiveOff
+    if isPermissionOff || unseenTamperEntries.contains(where: { $0.type.isPermission }) {
+      return String(
+        localized: "HomePill.SomePermissions",
+        defaultValue: "Some permissions may have been turned off")
+    }
+    return unseenTamperEntries.last?.pillTitle
   }
 
   private func openTamperLog() {

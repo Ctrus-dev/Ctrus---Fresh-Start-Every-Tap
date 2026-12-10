@@ -44,7 +44,7 @@ struct ParentConfirmationView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
 
           ActionButton(
-            title: String(localized: "Use the parents' Ctrus"),
+            title: String(localized: "Use the Parents' Ctrus"),
             backgroundColor: themeManager.themeColor,
             iconName: "wave.3.right"
           ) {
@@ -85,9 +85,9 @@ struct ParentConfirmationView: View {
 
   private var stepTitle: String {
     switch step {
-    case .code: return String(localized: "Parent code")
-    case .recoveryKey: return String(localized: "Enter the recovery key")
-    case .newCode, .confirmNewCode: return String(localized: "Choose a 6-digit parent code")
+    case .code: return String(localized: "Parent Code")
+    case .recoveryKey: return String(localized: "Enter the Recovery Key")
+    case .newCode, .confirmNewCode: return String(localized: "Choose a 6-Digit Parent Code")
     }
   }
 
@@ -104,7 +104,7 @@ struct ParentConfirmationView: View {
           lockText
         }
 
-        Button(String(localized: "I forgot the code")) {
+        Button(String(localized: "I Forgot the Code")) {
           message = nil
           step = .recoveryKey
           refreshLock()

@@ -30,6 +30,17 @@ struct TamperLogEntry: Codable, Equatable, Identifiable {
     case alarmAccessRevoked
     case liveActivitiesTurnedOff
     case timeSensitiveTurnedOff
+
+    /// Grouped in the log under "Some permissions may have been turned off".
+    var isPermission: Bool {
+      switch self {
+      case .permissionRevoked, .alarmAccessRevoked, .liveActivitiesTurnedOff,
+        .timeSensitiveTurnedOff:
+        return true
+      case .clockChanged, .pinLockout:
+        return false
+      }
+    }
   }
 
   var id = UUID()
@@ -44,24 +55,27 @@ struct TamperLogEntry: Codable, Equatable, Identifiable {
 
   var title: String {
     switch type {
-    case .permissionRevoked: return String(localized: "Some permissions may have been turned off")
-    case .clockChanged: return String(localized: "Phone date changed")
-    case .pinLockout: return String(localized: "5 wrong codes in a row")
-    case .alarmAccessRevoked: return String(localized: "Alarms turned off")
-    case .liveActivitiesTurnedOff: return String(localized: "Live Activities turned off")
+    case .permissionRevoked: return String(localized: "Screen Time Access Turned Off")
+    case .clockChanged: return String(localized: "Phone Date Changed")
+    case .pinLockout: return String(localized: "5 Wrong Codes in a Row")
+    case .alarmAccessRevoked: return String(localized: "Alarms Turned Off")
+    case .liveActivitiesTurnedOff: return String(localized: "Live Activities Turned Off")
     case .timeSensitiveTurnedOff:
-      return String(localized: "Time Sensitive notifications turned off")
+      return String(localized: "Time Sensitive Notifications Turned Off")
     }
   }
 
-  var systemImage: String {
+  /// Home's pill, for what isn't a permission; written as a sentence.
+  var pillTitle: String {
     switch type {
-    case .permissionRevoked: return "shield.slash"
-    case .clockChanged: return "clock.badge.exclamationmark"
-    case .pinLockout: return "lock.fill"
-    case .alarmAccessRevoked: return "alarm.waves.left.and.right"
-    case .liveActivitiesTurnedOff: return "alarm"
-    case .timeSensitiveTurnedOff: return "bell.slash"
+    case .clockChanged:
+      return String(localized: "HomePill.PhoneDateChanged", defaultValue: "Phone date changed")
+    case .pinLockout:
+      return String(localized: "HomePill.WrongCodes", defaultValue: "5 wrong codes in a row")
+    default:
+      return String(
+        localized: "HomePill.SomePermissions",
+        defaultValue: "Some permissions may have been turned off")
     }
   }
 
@@ -115,37 +129,6 @@ struct TamperLogEntry: Codable, Equatable, Identifiable {
     }
   }
 
-  var advice: String {
-    switch type {
-    case .permissionRevoked:
-      return String(
-        localized:
-          "It can be turned off in Settings › Screen Time, and is sometimes reset by an iOS update. Open Ctrus and allow access again so apps are blocked."
-      )
-    case .clockChanged:
-      return String(
-        localized:
-          "Ctrus times sessions by the real time that has passed, so this doesn't end them sooner. Check that Set Automatically is on in Settings › General › Date & Time."
-      )
-    case .pinLockout:
-      return String(
-        localized:
-          "If it wasn't you, your child may be trying to guess the code. If you think they know it, change it in Child Mode settings."
-      )
-    case .alarmAccessRevoked:
-      return String(
-        localized: "Turn Alarms back on in Settings › Ctrus so the alarm rings again.")
-    case .liveActivitiesTurnedOff:
-      return String(
-        localized: "Turn Live Activities back on in Settings › Ctrus so the alarm shows again.")
-    case .timeSensitiveTurnedOff:
-      return String(
-        localized:
-          "Turn Notifications and Time Sensitive Notifications back on in Settings › Ctrus › Notifications."
-      )
-    }
-  }
-
   private static func formattedDuration(_ interval: TimeInterval) -> String {
     let formatter = DateComponentsFormatter()
     formatter.unitsStyle = .full
@@ -168,6 +151,7 @@ enum ChildModeStore {
     case parentTags
     case tamperLog
     case tamperLogUnseen
+    case unseenTamperEntryIds
     case lastKnownAlarmAccess
     case lastKnownLiveActivities
     case lastKnownTimeSensitive
@@ -196,7 +180,24 @@ enum ChildModeStore {
 
   static var tamperLogUnseen: Bool {
     get { suite.bool(forKey: Key.tamperLogUnseen.rawValue) }
-    set { suite.set(newValue, forKey: Key.tamperLogUnseen.rawValue) }
+    set {
+      suite.set(newValue, forKey: Key.tamperLogUnseen.rawValue)
+      if !newValue { unseenTamperEntryIds = [] }
+    }
+  }
+
+  private static var unseenTamperEntryIds: [UUID] {
+    get { decoded([UUID].self, forKey: .unseenTamperEntryIds) ?? [] }
+    set { encode(newValue, forKey: .unseenTamperEntryIds) }
+  }
+
+  /// Entries logged since the parents last opened the log, oldest first.
+  static var unseenTamperEntries: [TamperLogEntry] {
+    guard isChildMode, tamperLogUnseen else { return [] }
+    let ids = Set(unseenTamperEntryIds)
+    // Logged before the ids were kept: only the latest is known to be new.
+    guard !ids.isEmpty else { return tamperLog.last.map { [$0] } ?? [] }
+    return tamperLog.filter { ids.contains($0.id) }
   }
 
   /// Lowercase hex with no separators, the one format both apps compare in.
@@ -235,6 +236,8 @@ enum ChildModeStore {
     }
     tamperLog = log
     tamperLogUnseen = true
+    unseenTamperEntryIds = Array(
+      (unseenTamperEntryIds + [log[log.count - 1].id]).suffix(maxTamperLogEntries))
   }
 
   /// Logs Alarm mode's own permissions being turned off in Settings › Ctrus,
@@ -268,6 +271,14 @@ enum ChildModeStore {
       logTamper(.timeSensitiveTurnedOff)
     }
     suite.set(isOn, forKey: Key.lastKnownTimeSensitive.rawValue)
+  }
+
+  /// Something still off with no entry left for it — the log was cleared, or
+  /// it was off before child mode — gets one, so the log always has the
+  /// button to turn it back on.
+  static func logIfMissing(_ kind: TamperLogEntry.Kind) {
+    guard isChildMode, !tamperLog.contains(where: { $0.type == kind }) else { return }
+    logTamper(kind)
   }
 
   // A single watcher reads the clock only to spot date changes, so one change

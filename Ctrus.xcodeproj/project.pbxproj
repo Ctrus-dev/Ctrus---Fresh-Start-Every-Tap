@@ -124,6 +124,7 @@
 				Models/SoftUnblockGrant.swift,
 				Utils/AppBlockerUtil.swift,
 				Utils/SoftUnblockGrantStore.swift,
+				Utils/ThemeManager.swift,
 				Utils/TrustedClock.swift,
 			);
 			target = 80FF388C2D80DB540032BC5E /* CtrusWidgetExtension */;

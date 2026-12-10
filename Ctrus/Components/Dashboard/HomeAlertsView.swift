@@ -1,35 +1,28 @@
 import SwiftUI
 
+// One pill at a time. In child mode the parents' pill, into the attempt log,
+// takes the place of the others; otherwise the most important alert shows,
+// and the next one once it's fixed.
 struct HomeAlertsView: View {
   let alerts: [HomeAlert]
   let onAlertTapped: (HomeAlert) -> Void
-  // Child mode's attempt log, always the first pill: the parents fix things
-  // from there.
   var tamperTitle: String? = nil
   var onTamperTapped: () -> Void = {}
 
   var body: some View {
-    if !alerts.isEmpty || tamperTitle != nil {
-      ScrollView(.horizontal, showsIndicators: false) {
-        HStack(spacing: 8) {
-          if let tamperTitle {
-            Button(action: onTamperTapped) {
-              HomeAlertPill(iconName: "exclamationmark.shield.fill", title: tamperTitle)
-            }
-            .buttonStyle(.plain)
-          }
-
-          ForEach(alerts) { alert in
-            Button {
-              onAlertTapped(alert)
-            } label: {
-              HomeAlertPill(iconName: alert.iconName, title: alert.title)
-                .accessibilityHint(alert.message)
-            }
-            .buttonStyle(.plain)
-          }
-        }
+    if let tamperTitle {
+      Button(action: onTamperTapped) {
+        HomeAlertPill(iconName: "exclamationmark.shield.fill", title: tamperTitle)
       }
+      .buttonStyle(.plain)
+    } else if let alert = alerts.first {
+      Button {
+        onAlertTapped(alert)
+      } label: {
+        HomeAlertPill(iconName: alert.iconName, title: alert.title)
+          .accessibilityHint(alert.message)
+      }
+      .buttonStyle(.plain)
     }
   }
 }
@@ -49,6 +42,7 @@ private struct HomeAlertPill: View {
         .fontWeight(.semibold)
         .foregroundStyle(.white)
         .lineLimit(1)
+        .minimumScaleFactor(0.75)
     }
     .padding(.horizontal, 12)
     .padding(.vertical, 9)

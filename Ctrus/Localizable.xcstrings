@@ -855,6 +855,65 @@
         }
       }
     },
+    "%lld recorded": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld recorded"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld recorded"
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld registrado"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld registrados"
+                }
+              }
+            }
+          }
+        },
+        "pt": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld registado"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld registados"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld/%lld": {
       "localizations": {
         "en": {
@@ -1372,25 +1431,25 @@
         }
       }
     },
-    "5 wrong codes in a row": {
+    "5 Wrong Codes in a Row": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "5 wrong codes in a row"
+            "value": "5 Wrong Codes in a Row"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "5 códigos incorrectos seguidos"
+            "value": "5 Códigos Incorrectos Seguidos"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "5 códigos errados seguidos"
+            "value": "5 Códigos Errados Seguidos"
           }
         }
       }
@@ -1717,25 +1776,25 @@
         }
       }
     },
-    "Add another parents' Ctrus": {
+    "Add Another Parents' Ctrus": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add another parents' Ctrus"
+            "value": "Add Another Parents' Ctrus"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Añadir otro Ctrus de los padres"
+            "value": "Añadir Otro Ctrus de los Padres"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Adicionar outro Ctrus dos pais"
+            "value": "Adicionar Outro Ctrus dos Pais"
           }
         }
       }
@@ -1901,25 +1960,25 @@
         }
       }
     },
-    "Alarms turned off": {
+    "Alarms Turned Off": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alarms turned off"
+            "value": "Alarms Turned Off"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alarmas desactivadas"
+            "value": "Alarmas Desactivadas"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alarmes desligados"
+            "value": "Alarmes Desligados"
           }
         }
       }
@@ -2591,25 +2650,25 @@
         }
       }
     },
-    "Attempt log": {
+    "Attempt Log": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Attempt log"
+            "value": "Attempt Log"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Registro de intentos"
+            "value": "Registro de Intentos"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Registo de tentativas"
+            "value": "Registo de Tentativas"
           }
         }
       }
@@ -3327,25 +3386,25 @@
         }
       }
     },
-    "Change parent code": {
+    "Change Parent Code": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change parent code"
+            "value": "Change Parent Code"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cambiar el código parental"
+            "value": "Cambiar el Código Parental"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mudar o código dos pais"
+            "value": "Mudar o Código dos Pais"
           }
         }
       }
@@ -3511,25 +3570,25 @@
         }
       }
     },
-    "Choose a 6-digit parent code": {
+    "Choose a 6-Digit Parent Code": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choose a 6-digit parent code"
+            "value": "Choose a 6-Digit Parent Code"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Elige un código parental de 6 dígitos"
+            "value": "Elige un Código Parental de 6 Dígitos"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Escolhe um código dos pais com 6 dígitos"
+            "value": "Escolhe um Código dos Pais com 6 Dígitos"
           }
         }
       }
@@ -4109,25 +4168,25 @@
         }
       }
     },
-    "Create a new recovery key": {
+    "Create a New Recovery Key": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Create a new recovery key"
+            "value": "Create a New Recovery Key"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Generar una nueva clave de recuperación"
+            "value": "Generar una Nueva Clave de Recuperación"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gerar uma nova chave de recuperação"
+            "value": "Gerar uma Nova Chave de Recuperação"
           }
         }
       }
@@ -5581,25 +5640,25 @@
         }
       }
     },
-    "Enter the recovery key": {
+    "Enter the Recovery Key": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enter the recovery key"
+            "value": "Enter the Recovery Key"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Escribe la clave de recuperación"
+            "value": "Escribe la Clave de Recuperación"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Escreve a chave de recuperação"
+            "value": "Escreve a Chave de Recuperação"
           }
         }
       }
@@ -6317,6 +6376,75 @@
         }
       }
     },
+    "HomePill.PhoneDateChanged": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phone date changed"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fecha del móvil cambiada"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data do telemóvel alterada"
+          }
+        }
+      }
+    },
+    "HomePill.SomePermissions": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some permissions may have been turned off"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Algumas permissões podem ter sido desligadas"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es posible que se hayan desactivado algunos permisos"
+          }
+        }
+      }
+    },
+    "HomePill.WrongCodes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 wrong codes in a row"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 códigos incorrectos seguidos"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 códigos errados seguidos"
+          }
+        }
+      }
+    },
     "Hope you enjoyed your break, starting %@ in 1 minute.": {
       "extractionState": "manual",
       "localizations": {
@@ -6340,48 +6468,48 @@
         }
       }
     },
-    "I forgot the code": {
+    "I Forgot the Code": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "I forgot the code"
+            "value": "I Forgot the Code"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Olvidé el código"
+            "value": "Olvidé el Código"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Esqueci o código"
+            "value": "Esqueci o Código"
           }
         }
       }
     },
-    "I've saved it": {
+    "I've Saved It": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "I've saved it"
+            "value": "I've Saved It"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ya la he guardado"
+            "value": "Ya la He Guardado"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Já guardei"
+            "value": "Já Guardei"
           }
         }
       }
@@ -6938,25 +7066,25 @@
         }
       }
     },
-    "Live Activities turned off": {
+    "Live Activities Turned Off": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Live Activities turned off"
+            "value": "Live Activities Turned Off"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Actividades en directo desactivadas"
+            "value": "Actividades en Directo Desactivadas"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Atividades em tempo real desligadas"
+            "value": "Atividades em Tempo Real Desligadas"
           }
         }
       }
@@ -8640,25 +8768,25 @@
         }
       }
     },
-    "Parent code": {
+    "Parent Code": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Parent code"
+            "value": "Parent Code"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Código parental"
+            "value": "Código Parental"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Código dos pais"
+            "value": "Código dos Pais"
           }
         }
       }
@@ -8675,13 +8803,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ctrus de los padres"
+            "value": "Ctrus de los Padres"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ctrus dos pais"
+            "value": "Ctrus dos Pais"
           }
         }
       }
@@ -8847,25 +8975,25 @@
         }
       }
     },
-    "Phone date changed": {
+    "Phone Date Changed": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Phone date changed"
+            "value": "Phone Date Changed"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fecha del móvil cambiada"
+            "value": "Fecha del Móvil Cambiada"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Data do telemóvel alterada"
+            "value": "Data do Telemóvel Alterada"
           }
         }
       }
@@ -9997,6 +10125,29 @@
         }
       }
     },
+    "Screen Time Access Turned Off": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screen Time Access Turned Off"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acceso a Tiempo de Uso Desactivado"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acesso ao Tempo de Ecrã Desligado"
+          }
+        }
+      }
+    },
     "See All": {
       "extractionState": "manual",
       "localizations": {
@@ -10384,6 +10535,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "Proteção da Sessão"
+          }
+        }
+      }
+    },
+    "Session Running": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Session Running"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesión Activa"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sessão Ativa"
           }
         }
       }
@@ -10960,25 +11134,25 @@
         }
       }
     },
-    "Some permissions may have been turned off": {
+    "Some Permissions May Have Been Turned Off": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Some permissions may have been turned off"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Algumas permissões podem ter sido desligadas"
+            "value": "Some Permissions May Have Been Turned Off"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Es posible que se hayan desactivado algunos permisos"
+            "value": "Es Posible Que Se Hayan Desactivado Algunos Permisos"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Algumas Permissões Podem Ter Sido Desligadas"
           }
         }
       }
@@ -13168,25 +13342,25 @@
         }
       }
     },
-    "Time Sensitive notifications turned off": {
+    "Time Sensitive Notifications Turned Off": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Time Sensitive notifications turned off"
+            "value": "Time Sensitive Notifications Turned Off"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notificaciones urgentes desactivadas"
+            "value": "Notificaciones Urgentes Desactivadas"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notificações urgentes desligadas"
+            "value": "Notificações Urgentes Desligadas"
           }
         }
       }
@@ -13743,98 +13917,6 @@
         }
       }
     },
-    "Turn Alarms back on in Settings › Ctrus so the alarm rings again.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Turn Alarms back on in Settings › Ctrus so the alarm rings again."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vuelve a activar las Alarmas en Ajustes › Ctrus para que la alarma vuelva a sonar."
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Volta a ligar os Alarmes em Definições › Ctrus para o alarme voltar a tocar."
-          }
-        }
-      }
-    },
-    "Turn back on": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Turn back on"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Volver a activar"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Voltar a ligar"
-          }
-        }
-      }
-    },
-    "Turn Live Activities back on in Settings › Ctrus so the alarm shows again.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Turn Live Activities back on in Settings › Ctrus so the alarm shows again."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vuelve a activar las Actividades en directo en Ajustes › Ctrus para que la alarma vuelva a aparecer."
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Volta a ligar as Atividades em tempo real em Definições › Ctrus para o alarme voltar a aparecer."
-          }
-        }
-      }
-    },
-    "Turn Notifications and Time Sensitive Notifications back on in Settings › Ctrus › Notifications.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Turn Notifications and Time Sensitive Notifications back on in Settings › Ctrus › Notifications."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vuelve a activar las Notificaciones y las Notificaciones urgentes en Ajustes › Ctrus › Notificaciones."
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Volta a ligar as Notificações e as Notificações urgentes em Definições › Ctrus › Notificações."
-          }
-        }
-      }
-    },
     "Turn on Child Mode": {
       "extractionState": "manual",
       "localizations": {
@@ -13927,25 +14009,25 @@
         }
       }
     },
-    "Unblock with the parent code": {
+    "Unblock with the Parent Code": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unblock with the parent code"
+            "value": "Unblock with the Parent Code"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Desbloquear con el código parental"
+            "value": "Desbloquear con el Código Parental"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Desbloquear com o código dos pais"
+            "value": "Desbloquear com o Código dos Pais"
           }
         }
       }
@@ -14203,25 +14285,25 @@
         }
       }
     },
-    "Use the parents' Ctrus": {
+    "Use the Parents' Ctrus": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Use the parents' Ctrus"
+            "value": "Use the Parents' Ctrus"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Usar el Ctrus de los padres"
+            "value": "Usar el Ctrus de los Padres"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Usar o Ctrus dos pais"
+            "value": "Usar o Ctrus dos Pais"
           }
         }
       }
@@ -14590,6 +14672,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "Estamos a manter a tua atenção onde a querias."
+          }
+        }
+      }
+    },
+    "What Happened": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What Happened"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo Que Pasó"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Que Aconteceu"
           }
         }
       }
@@ -15287,25 +15392,25 @@
         }
       }
     },
-    "Your recovery key": {
+    "Your Recovery Key": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your recovery key"
+            "value": "Your Recovery Key"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tu clave de recuperación"
+            "value": "Tu Clave de Recuperación"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "A tua chave de recuperação"
+            "value": "A Tua Chave de Recuperação"
           }
         }
       }
@@ -15382,28 +15487,6 @@
       }
     },
     "🇵🇹": {},
-    "What happened": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "What happened"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lo que pasó"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O que aconteceu"
-          }
-        }
-      }
-    },
     "When": {
       "localizations": {
         "en": {
@@ -15444,50 +15527,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Data"
-          }
-        }
-      }
-    },
-    "Session running": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Session running"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sesión activa"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sessão ativa"
-          }
-        }
-      }
-    },
-    "What you can do": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "What you can do"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Qué puedes hacer"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O que podes fazer"
           }
         }
       }
@@ -15620,72 +15659,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Alguém introduziu um código dos pais errado 5 vezes seguidas, por isso ficou bloqueado durante algum tempo."
-          }
-        }
-      }
-    },
-    "It can be turned off in Settings › Screen Time, and is sometimes reset by an iOS update. Open Ctrus and allow access again so apps are blocked.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "It can be turned off in Settings › Screen Time, and is sometimes reset by an iOS update. Open Ctrus and allow access again so apps are blocked."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Se puede desactivar en Ajustes › Tiempo de uso y a veces se restablece con una actualización de iOS. Abre Ctrus y vuelve a permitir el acceso para que las apps se bloqueen."
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pode ser desligado em Definições › Tempo de ecrã e às vezes é reposto por uma atualização do iOS. Abre o Ctrus e volta a permitir o acesso para que as apps sejam bloqueadas."
-          }
-        }
-      }
-    },
-    "Ctrus times sessions by the real time that has passed, so this doesn't end them sooner. Check that Set Automatically is on in Settings › General › Date & Time.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ctrus times sessions by the real time that has passed, so this doesn't end them sooner. Check that Set Automatically is on in Settings › General › Date & Time."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ctrus mide las sesiones con el tiempo real transcurrido, así que esto no las termina antes. Comprueba que «Ajuste automático» está activado en Ajustes › General › Fecha y hora."
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O Ctrus mede as sessões com o tempo real que passou, por isso isto não as termina mais cedo. Confirma que «Definir automaticamente» está ativado em Definições › Geral › Data e hora."
-          }
-        }
-      }
-    },
-    "If it wasn't you, your child may be trying to guess the code. If you think they know it, change it in Child Mode settings.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "If it wasn't you, your child may be trying to guess the code. If you think they know it, change it in Child Mode settings."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Si no fuiste tú, puede que estén intentando adivinar el código. Si crees que lo saben, cámbialo en los ajustes del Modo Infantil."
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Se não foste tu, a criança pode estar a tentar adivinhar o código. Se achas que já o sabe, muda-o nas definições do Modo Criança."
           }
         }
       }

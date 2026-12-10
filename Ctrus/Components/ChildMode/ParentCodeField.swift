@@ -51,7 +51,7 @@ struct ParentCodeField: View {
     .onAppear {
       isFocused = !isDisabled
     }
-    .accessibilityLabel(String(localized: "Parent code"))
+    .accessibilityLabel(String(localized: "Parent Code"))
   }
 }
 

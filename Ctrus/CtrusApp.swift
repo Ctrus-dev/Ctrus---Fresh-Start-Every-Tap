@@ -5,7 +5,6 @@
 //  Created by Ali Waseem on 2024-10-06.
 //
 
-import BackgroundTasks
 import SwiftData
 import SwiftUI
 
@@ -40,7 +39,8 @@ struct CtrusApp: App {
   @StateObject private var wakeAlarmManager = WakeAlarmManager.shared
 
   init() {
-    TimersUtil.registerBackgroundTasks()
+    // Left by the background task that used to back up each reminder.
+    UserDefaults.standard.removeObject(forKey: "com.Ctrus.backgroundtasks")
     LiveActivityCleanupUtil.endLeftoverActivities()
   }
 

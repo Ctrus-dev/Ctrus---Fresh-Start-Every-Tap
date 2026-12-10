@@ -6,6 +6,14 @@ struct HomeAlert: Identifiable {
     case scheduleOutOfSync(profileId: UUID)
     case alarmLiveActivitiesOff
     case alarmAccessOff(profileId: UUID)
+
+    /// Something turned off in Settings, as opposed to a schedule to repair.
+    var isPermission: Bool {
+      switch self {
+      case .screenTimeAccess, .alarmLiveActivitiesOff, .alarmAccessOff: return true
+      case .scheduleOutOfSync: return false
+      }
+    }
   }
 
   let type: AlertType
