@@ -545,6 +545,15 @@ class StrategyManager: ObservableObject {
   }
 
   private func syncScheduleSessions(context: ModelContext) {
+    // One left behind already ended is moved to the completed ones, so it
+    // isn't taken as still running (its alarm would ring on with no way to
+    // stop it).
+    if let endedSession = SharedData.getActiveSharedSession(), endedSession.endTime != nil {
+      BlockedProfileSession.upsertSessionFromSnapshot(in: context, withSnapshot: endedSession)
+      SharedData.flushActiveSession()
+      WakeAlarmManager.shared.sessionEnded(profileId: endedSession.blockedProfileId)
+    }
+
     // Process any active scheduled sessions
     if let activeScheduledSession = SharedData.getActiveSharedSession() {
       BlockedProfileSession.upsertSessionFromSnapshot(
@@ -591,12 +600,25 @@ class StrategyManager: ObservableObject {
     for profile in profiles where WakeAlarmManager.isAlarmProfile(profile.blockingStrategyId) {
       guard
         let start = profile.schedule?.currentAlarmOccurrenceStart(
-          grace: WakeAlarmManager.missedSessionGrace, skip: profile.scheduleSkip),
-        // Already ran, and was stopped.
-        !profile.sessions.contains(where: {
-          $0.startTime
-            >= start.addingTimeInterval(-BlockedProfileSchedule.registrationSettleSeconds)
-        }),
+          grace: WakeAlarmManager.missedSessionGrace, skip: profile.scheduleSkip)
+      else {
+        continue
+      }
+
+      // Already ran, and was stopped: the alarm is told too, in case the end
+      // never reached it, or it keeps the occurrence's alarm ringing.
+      let settledStart = start.addingTimeInterval(-BlockedProfileSchedule.registrationSettleSeconds)
+      let occurrenceSessions = profile.sessions.filter { $0.startTime >= settledStart }
+      if !occurrenceSessions.isEmpty {
+        if let ended = occurrenceSessions.compactMap(\.endTime).max(),
+          WakeAlarmManager.shared.lastSessionEnd(for: profile.id) ?? .distantPast < start
+        {
+          WakeAlarmManager.shared.sessionEnded(profileId: profile.id, at: ended)
+        }
+        continue
+      }
+
+      guard WakeAlarmManager.shared.lastSessionEnd(for: profile.id) ?? .distantPast < start,
         let profileSnapshot = SharedData.snapshot(for: profile.id.uuidString)
       else {
         continue
@@ -798,6 +820,10 @@ class StrategyManager: ObservableObject {
   // Recovery path for someone who lost their Ctrus tag and has no emergency
   // breaks left. The code is fetched from recover.ctrus.pt, outside the app,
   // and is single-use.
+  // On the main actor: after the network call it would otherwise go on in
+  // the background, ending the session through the main context there, which
+  // froze the app until iOS killed it, before the alarm was stopped.
+  @MainActor
   func unlockWithRecoveryCode(_ code: String, context: ModelContext) async
     -> RecoveryCodeVerification
   {

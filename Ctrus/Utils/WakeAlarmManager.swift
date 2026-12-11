@@ -64,6 +64,15 @@ final class WakeAlarmManager: ObservableObject {
     }
   }
 
+  /// The shared session, unless it has already ended: one can be left
+  /// behind with its end time set, and its alarm mustn't ring on.
+  static var runningSession: SharedData.SessionSnapshot? {
+    guard let session = SharedData.getActiveSharedSession(), session.endTime == nil else {
+      return nil
+    }
+    return session
+  }
+
   static func isAlarmProfile(_ strategyId: String?) -> Bool {
     strategyId == AlarmBlockingStrategy.id
   }
@@ -274,7 +283,7 @@ final class WakeAlarmManager: ObservableObject {
       return nil
     }
 
-    if let session = SharedData.getActiveSharedSession(), session.blockedProfileId == profileId {
+    if let session = Self.runningSession, session.blockedProfileId == profileId {
       return schedule.alarmDate(after: session.startTime)
     }
 
@@ -305,12 +314,12 @@ final class WakeAlarmManager: ObservableObject {
 
   /// The Ctrus or an emergency unblock ended the session: silence it and set
   /// the next session's alarm.
-  func sessionEnded(profileId: UUID) {
+  func sessionEnded(profileId: UUID, at endDate: Date = Date()) {
     log.notice("Session ended for \(profileId, privacy: .public)")
     stopSound()
     setSnoozedUntil(nil)
     setDueProfileId(nil)
-    setSessionEnd(Date(), for: profileId)
+    setSessionEnd(endDate, for: profileId)
 
     guard #available(iOS 26.0, *) else { return }
     enqueue {
@@ -554,7 +563,7 @@ final class WakeAlarmManager: ObservableObject {
   }
 
   private func updateDueState() {
-    guard let session = SharedData.getActiveSharedSession(),
+    guard let session = Self.runningSession,
       let record = records[session.blockedProfileId.uuidString],
       record.alarmDate <= Date()
     else {
@@ -773,6 +782,11 @@ final class WakeAlarmManager: ObservableObject {
     if let data = try? JSONEncoder().encode(all) {
       defaults.set(data, forKey: recordsKey)
     }
+  }
+
+  /// When this profile's last session was stopped, however it was stopped.
+  func lastSessionEnd(for profileId: UUID) -> Date? {
+    sessionEnds[profileId.uuidString]
   }
 
   private var sessionEnds: [String: Date] {
