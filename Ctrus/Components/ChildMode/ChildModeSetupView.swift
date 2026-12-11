@@ -61,6 +61,16 @@ struct ChildModeSetupView: View {
             }
           }
         }
+
+        // Leaves setup from any step, as profile creation does.
+        if let onCancel {
+          ToolbarItem(placement: .topBarTrailing) {
+            Button(action: onCancel) {
+              Image(systemName: "xmark")
+            }
+            .accessibilityLabel("Cancel")
+          }
+        }
       }
     }
     .interactiveDismissDisabled()
@@ -213,7 +223,8 @@ struct ChildModeSetupView: View {
           .font(.system(size: 16, weight: .medium))
         Text(
           parentTags.isEmpty
-            ? String(localized: "Tap the parents' Ctrus")
+            ? String(
+              localized: "ChildSetup.TapParentsCtrus", defaultValue: "Tap the Parents' Ctrus")
             : String(localized: "Add Another Parents' Ctrus")
         )
         .fontWeight(.semibold)

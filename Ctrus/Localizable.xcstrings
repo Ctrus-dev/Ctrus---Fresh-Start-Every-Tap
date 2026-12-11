@@ -12333,6 +12333,29 @@
         }
       }
     },
+    "ChildSetup.TapParentsCtrus": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap the Parents' Ctrus"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acerca el Ctrus de los padres"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Encosta o Ctrus dos pais"
+          }
+        }
+      }
+    },
     "Tap to launch": {
       "extractionState": "manual",
       "localizations": {
