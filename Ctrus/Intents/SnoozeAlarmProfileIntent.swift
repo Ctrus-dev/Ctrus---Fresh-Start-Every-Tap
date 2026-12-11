@@ -4,7 +4,7 @@ import AppIntents
 /// alarm and its spares back until the snooze is over.
 @available(iOS 26.0, *)
 struct SnoozeAlarmProfileIntent: LiveActivityIntent {
-  static var title: LocalizedStringResource = "Snooze the alarm"
+  static var title: LocalizedStringResource = "Snooze the Alarm"
   static var openAppWhenRun = false
   static var isDiscoverable = false
 

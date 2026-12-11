@@ -23,35 +23,39 @@ struct BlockedProfileDomainSelector: View {
       : String(localized: "Select Domains to Restrict")
   }
 
+  // One row, so a form doesn't put a separator between the button and its count.
   var body: some View {
-    Button(action: buttonAction) {
-      HStack {
-        Text(buttonText)
-          .foregroundStyle(themeManager.themeColor)
-        Spacer()
-        Image(systemName: "chevron.right")
-          .foregroundStyle(.gray)
+    VStack(alignment: .leading, spacing: 4) {
+      Button(action: buttonAction) {
+        HStack {
+          Text(buttonText)
+            .foregroundStyle(themeManager.themeColor)
+          Spacer()
+          Image(systemName: "chevron.right")
+            .foregroundStyle(.gray)
+        }
+        .contentShape(Rectangle())
       }
-    }
-    .disabled(disabled)
+      .buttonStyle(.plain)
+      .disabled(disabled)
 
-    if let disabledText = disabledText, disabled {
-      Text(disabledText)
-        .foregroundStyle(.red)
-        .padding(.top, 4)
-        .font(.caption)
-    } else if domainCount == 0 {
-      Text("No domains selected")
+      if let disabledText = disabledText, disabled {
+        Text(disabledText)
+          .foregroundStyle(.red)
+          .font(.caption)
+      } else if domainCount == 0 {
+        Text("No domains selected")
+          .font(.footnote)
+          .foregroundStyle(.gray)
+      } else {
+        Text(
+          domainCount == 1
+            ? "\(domainCount) domain selected"
+            : "\(domainCount) domains selected"
+        )
+        .font(.footnote)
         .foregroundStyle(.gray)
-    } else {
-      Text(
-        domainCount == 1
-          ? "\(domainCount) domain selected"
-          : "\(domainCount) domains selected"
-      )
-      .font(.footnote)
-      .foregroundStyle(.gray)
-      .padding(.top, 4)
+      }
     }
   }
 }

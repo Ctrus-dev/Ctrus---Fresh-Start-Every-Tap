@@ -64,7 +64,7 @@ struct ChartConfigurationSheet: View {
           }
         }
       }
-      .navigationTitle("Manage chart")
+      .navigationTitle("Manage Chart")
       .navigationBarTitleDisplayMode(.inline)
       .toolbar {
         ToolbarItem(placement: .topBarTrailing) {

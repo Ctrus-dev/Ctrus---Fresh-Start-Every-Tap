@@ -107,7 +107,7 @@ struct SettingsView: View {
     }
 
     HStack {
-      TextField("Enter code", text: $unlockCode)
+      TextField("Enter Code", text: $unlockCode)
         .textInputAutocapitalization(.never)
         .autocorrectionDisabled()
         .disabled(isVerifyingUnlockCode || !hasRecoveryUnlockRemaining)
@@ -128,12 +128,11 @@ struct SettingsView: View {
     HStack(spacing: 6) {
       Image(systemName: "clock.arrow.circlepath")
         .font(.caption2)
-        .foregroundStyle(.secondary)
 
       recoveryUnlockStatusText
         .font(.caption)
-        .foregroundStyle(isRecoveryUnlockLow ? Color.red : Color.secondary)
     }
+    .foregroundStyle(isRecoveryUnlockLow ? Color.red : Color.secondary)
   }
 
   // Child mode replaces the recover.ctrus.pt code: only the parents end a

@@ -329,16 +329,16 @@ struct ProfileBalloonRow: View {
       Divider()
 
       Button(action: onSkipNextTapped) {
-        Label("Skip next session", systemImage: "forward.end")
+        Label("Skip Next Session", systemImage: "forward.end")
       }
 
       Button(action: onSkipUntilTapped) {
-        Label("Skip until…", systemImage: "calendar")
+        Label("Skip Until…", systemImage: "calendar")
       }
 
       if profile.scheduleSkip.isActive() {
         Button(action: onResumeScheduleTapped) {
-          Label("Resume schedule", systemImage: "arrow.uturn.backward")
+          Label("Resume Schedule", systemImage: "arrow.uturn.backward")
         }
       }
     }

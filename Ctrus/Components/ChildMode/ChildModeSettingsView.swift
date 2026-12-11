@@ -188,7 +188,7 @@ private struct ChangeParentCodeView: View {
     VStack(spacing: 24) {
       Text(
         isConfirming
-          ? String(localized: "Enter the code again")
+          ? String(localized: "Enter the Code Again")
           : String(localized: "Choose a 6-Digit Parent Code")
       )
       .font(.title3)
@@ -458,7 +458,7 @@ struct TamperLogView: View {
         }
       }
     }
-    .alert(String(localized: "Clear the attempt log?"), isPresented: $showClearAlert) {
+    .alert(String(localized: "Clear the Attempt Log?"), isPresented: $showClearAlert) {
       Button(String(localized: "Clear"), role: .destructive) {
         ChildModeStore.tamperLog = []
         ChildModeStore.tamperLogUnseen = false

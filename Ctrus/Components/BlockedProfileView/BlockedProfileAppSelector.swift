@@ -18,10 +18,6 @@ struct BlockedProfileAppSelector: View {
     return FamilyActivityUtil.countSelectedActivities(selection, allowMode: allowMode)
   }
 
-  private var countDisplayText: String {
-    return FamilyActivityUtil.getCountDisplayText(selection, allowMode: allowMode)
-  }
-
   private var shouldShowWarning: Bool {
     return FamilyActivityUtil.shouldShowAllowModeWarning(selection, allowMode: allowMode)
   }
@@ -32,30 +28,32 @@ struct BlockedProfileAppSelector: View {
       : String(localized: "Select Apps to Restrict")
   }
 
+  // One row, so a form doesn't put a separator between the button and its count.
   var body: some View {
-
-    Button(action: buttonAction) {
-      HStack {
-        Text(buttonText)
-          .foregroundStyle(themeManager.themeColor)
-        Spacer()
-        Image(systemName: "chevron.right")
-          .foregroundStyle(.gray)
+    VStack(alignment: .leading, spacing: 4) {
+      Button(action: buttonAction) {
+        HStack {
+          Text(buttonText)
+            .foregroundStyle(themeManager.themeColor)
+          Spacer()
+          Image(systemName: "chevron.right")
+            .foregroundStyle(.gray)
+        }
+        .contentShape(Rectangle())
       }
-    }
-    .disabled(disabled)
+      .buttonStyle(.plain)
+      .disabled(disabled)
 
-    if let disabledText = disabledText, disabled {
-      Text(disabledText)
-        .foregroundStyle(.red)
-        .padding(.top, 4)
-        .font(.caption)
-    } else if catAndAppCount == 0 {
-      Text("No apps selected")
-        .foregroundStyle(.gray)
-    } else {
-      VStack(alignment: .leading, spacing: 4) {
-        Text("\(countDisplayText) selected")
+      if let disabledText = disabledText, disabled {
+        Text(disabledText)
+          .foregroundStyle(.red)
+          .font(.caption)
+      } else if catAndAppCount == 0 {
+        Text("No apps selected")
+          .font(.footnote)
+          .foregroundStyle(.gray)
+      } else {
+        Text("\(catAndAppCount) items selected")
           .font(.footnote)
           .foregroundStyle(.gray)
 
@@ -66,9 +64,7 @@ struct BlockedProfileAppSelector: View {
             .padding(.top, 4)
         }
       }
-      .padding(.top, 4)
     }
-
   }
 }
 

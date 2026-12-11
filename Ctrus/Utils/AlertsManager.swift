@@ -24,7 +24,7 @@ class AlertsManager: ObservableObject {
       updatedAlerts.append(
         HomeAlert(
           type: .screenTimeAccess,
-          title: String(localized: "Screen Time access needed"),
+          title: String(localized: "Screen Time Access Needed"),
           message: String(localized: "Blocking is paused until access is restored."),
           detailMessage:
             String(
@@ -46,7 +46,7 @@ class AlertsManager: ObservableObject {
       contentsOf: alarmProfilesWithoutAccess.map { profile in
         HomeAlert(
           type: .alarmAccessOff(profileId: profile.id),
-          title: String(localized: "Schedule needs repair"),
+          title: String(localized: "Schedule Needs Repair"),
           message: String(localized: "\(profile.name)'s alarm is turned off."),
           detailMessage:
             String(
@@ -75,7 +75,7 @@ class AlertsManager: ObservableObject {
           .map { profile in
             HomeAlert(
               type: .scheduleOutOfSync(profileId: profile.id),
-              title: String(localized: "Schedule needs repair"),
+              title: String(localized: "Schedule Needs Repair"),
               message: String(localized: "\(profile.name)'s schedule is not running."),
               detailMessage:
                 String(
@@ -97,7 +97,7 @@ class AlertsManager: ObservableObject {
       updatedAlerts.append(
         HomeAlert(
           type: .alarmLiveActivitiesOff,
-          title: String(localized: "Live Activities are off"),
+          title: String(localized: "Live Activities Are Off"),
           message: String(localized: "Alarm mode's alarm can't show on the lock screen."),
           detailMessage: WakeAlarmManager.liveActivitiesOffMessage,
           primaryActionTitle: String(localized: "Open Settings"),
@@ -114,7 +114,7 @@ class AlertsManager: ObservableObject {
     selectedAlert = alert
   }
 
-  // Presents the "Screen Time access needed" alert if it's currently active.
+  // Presents the "Screen Time Access Needed" alert if it's currently active.
   // Returns whether it was presented, so callers can bail out of whatever
   // action (e.g. starting a profile) required that access.
   @discardableResult

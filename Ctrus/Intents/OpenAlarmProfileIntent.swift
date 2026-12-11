@@ -4,7 +4,7 @@ import AppIntents
 /// app, where the sound carries on until the Ctrus is tapped.
 @available(iOS 26.0, *)
 struct OpenAlarmProfileIntent: LiveActivityIntent {
-  static var title: LocalizedStringResource = "Open the alarm's profile"
+  static var title: LocalizedStringResource = "Open the Alarm's Profile"
   static var openAppWhenRun = true
   static var isDiscoverable = false
 

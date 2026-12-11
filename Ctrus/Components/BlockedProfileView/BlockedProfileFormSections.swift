@@ -98,12 +98,20 @@ struct BlockedProfileEndTimeFields: View {
   var showsSeparators: Bool = false
 
   var body: some View {
+    // Two options, one always on: turning either off turns the other on.
     CustomToggle(
-      title: String(localized: "Stop at a Set Time"),
+      title: String(localized: "Only With Your Ctrus"),
+      description: String(localized: "The session runs until you scan your Ctrus."),
+      isOn: Binding(get: { !draft.endsAtTime }, set: { draft.endsAtTime = !$0 }),
+      isDisabled: disabled
+    )
+
+    ProfileFieldDivider(isVisible: showsSeparators)
+
+    CustomToggle(
+      title: String(localized: "At a Set Time"),
       description: String(
-        localized:
-          "The session also ends on its own at this time, without your Ctrus. If it starts after this time, it ends at this time the next day."
-      ),
+        localized: "The session ends on its own at this time. Your Ctrus can still end it sooner."),
       isOn: $draft.endsAtTime,
       isDisabled: disabled
     )
@@ -112,7 +120,7 @@ struct BlockedProfileEndTimeFields: View {
       ProfileFieldDivider(isVisible: showsSeparators)
 
       DatePicker(
-        String(localized: "End Time"),
+        String(localized: "Ends At"),
         selection: endTimeBinding,
         displayedComponents: .hourAndMinute
       )
@@ -159,21 +167,23 @@ struct BlockedProfileAppsFields: View {
   var showsSeparators: Bool = false
 
   var body: some View {
-    BlockedProfileAppSelector(
-      selection: draft.selectedActivity,
-      buttonAction: { showingActivityPicker = true },
-      allowMode: draft.enableAllowMode,
-      disabled: disabled
-    )
-
-    // iOS doesn't always shield every app in a chosen category.
-    if !draft.enableAllowMode {
-      Text(
-        "If an app isn't blocked when you choose its whole category, open the category and select its apps one by one instead."
+    VStack(alignment: .leading, spacing: 8) {
+      BlockedProfileAppSelector(
+        selection: draft.selectedActivity,
+        buttonAction: { showingActivityPicker = true },
+        allowMode: draft.enableAllowMode,
+        disabled: disabled
       )
-      .font(.caption)
-      .foregroundStyle(.secondary)
-      .fixedSize(horizontal: false, vertical: true)
+
+      // iOS doesn't always shield every app in a chosen category.
+      if !draft.enableAllowMode {
+        Text(
+          "If an app isn't blocked when you choose its whole category, open the category and select its apps one by one instead."
+        )
+        .font(.caption)
+        .foregroundStyle(.secondary)
+        .fixedSize(horizontal: false, vertical: true)
+      }
     }
 
     ProfileFieldDivider(isVisible: showsSeparators)
@@ -353,7 +363,7 @@ struct ChildModeProfileTagFields: View {
     } else {
       Button {
         tagReader.read(
-          prompt: String(localized: "Add the child's Ctrus"),
+          prompt: String(localized: "Add the Child's Ctrus"),
           requiresGenuineCtrus: true,
           // A parents' Ctrus is already the master key; it can't be the child's
           // too. Easy to mix up with several Ctrus about, so the scan says so.
@@ -367,7 +377,7 @@ struct ChildModeProfileTagFields: View {
             uid: ChildModeStore.normalizedUID(result.id), url: result.url)
         }
       } label: {
-        Label("Add the child's Ctrus", systemImage: "plus")
+        Label("Add the Child's Ctrus", systemImage: "plus")
       }
       .foregroundStyle(themeManager.themeColor)
       .disabled(disabled)
@@ -422,7 +432,7 @@ struct BlockedProfileScheduleFields: View {
   var body: some View {
     if draft.useAlarm {
       CustomToggle(
-        title: String(localized: "Ring only once"),
+        title: String(localized: "Ring Only Once"),
         description: String(
           localized:
             "Rings the next time the end time comes around. Once you stop it, this profile is deleted."
@@ -499,7 +509,7 @@ struct BlockedProfileScheduleFields: View {
 
     // A menu rather than a picker, so choosing a sound again still plays it.
     HStack {
-      Text("Alarm sound")
+      Text("Alarm Sound")
         .foregroundStyle(.primary)
 
       Spacer()
@@ -551,7 +561,7 @@ struct BlockedProfileScheduleFields: View {
 
   private var skipSessionsBlock: some View {
     VStack(alignment: .leading, spacing: 10) {
-      Toggle(String(localized: "Allow skipping sessions"), isOn: $draft.allowSkip)
+      Toggle(String(localized: "Allow Skipping Sessions"), isOn: $draft.allowSkip)
         .tint(themeManager.themeColor)
         .disabled(disabled)
 
@@ -674,7 +684,7 @@ struct BlockedProfileBreaksFields: View {
       }
     } else {
       ProfileFieldNotice(
-        title: String(localized: "Breaks are off for Temporary Access"),
+        title: String(localized: "Breaks Are Off for Temporary Access"),
         message:
           String(
             localized:

@@ -35,7 +35,7 @@ struct SkipUntilView: View {
   var body: some View {
     NavigationStack {
       content
-        .navigationTitle(String(localized: "Skip until…"))
+        .navigationTitle(String(localized: "Skip Until…"))
         .navigationBarTitleDisplayMode(.large)
         .toolbar {
           ToolbarItem(placement: .topBarLeading) {

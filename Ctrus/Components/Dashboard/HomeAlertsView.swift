@@ -138,7 +138,7 @@ struct HomeAlertDetailView: View {
     alerts: [
       HomeAlert(
         type: .screenTimeAccess,
-        title: "Screen Time access needed",
+        title: "Screen Time Access Needed",
         message: "Blocking is paused until access is restored.",
         detailMessage:
           "Ctrus needs Screen Time access to block apps and websites. Grant access again to restore blocking.",

@@ -59,7 +59,7 @@ final class WakeAlarmManager: ObservableObject {
     case "ctrus_groove": return String(localized: "Groove")
     case "ctrus_oldclock": return String(localized: "Old Clock")
     case "ctrus_birdsong": return String(localized: "Birdsong")
-    case BlockedProfileSchedule.vibrateAlarmSound: return String(localized: "Vibrate only")
+    case BlockedProfileSchedule.vibrateAlarmSound: return String(localized: "Vibrate Only")
     default: return soundId
     }
   }

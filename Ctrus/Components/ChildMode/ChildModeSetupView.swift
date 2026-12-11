@@ -96,7 +96,7 @@ struct ChildModeSetupView: View {
   private var stepTitle: String {
     switch step {
     case .code: return String(localized: "Choose a 6-Digit Parent Code")
-    case .confirmCode: return String(localized: "Enter the code again")
+    case .confirmCode: return String(localized: "Enter the Code Again")
     case .parentTags: return String(localized: "Parents' Ctrus")
     case .recoveryKey: return String(localized: "Your Recovery Key")
     }

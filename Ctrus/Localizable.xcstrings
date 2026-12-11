@@ -84,13 +84,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ Copia"
+            "value": "%@ copia"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ Cópia"
+            "value": "%@ cópia"
           }
         }
       }
@@ -153,13 +153,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ no se inició porque el acceso a Tiempo de Uso está desactivado. Vuelve a activarlo en Ctrus para reanudar el bloqueo."
+            "value": "%@ no se inició porque el acceso a Tiempo de uso está desactivado. Vuelve a activarlo en Ctrus para reanudar el bloqueo."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ não começou porque o acesso ao Tempo de Ecrã está desativado. Reativa-o no Ctrus para retomar o bloqueio."
+            "value": "%@ não começou porque o acesso ao Tempo de ecrã está desativado. Reativa-o no Ctrus para retomar o bloqueio."
           }
         }
       }
@@ -302,25 +302,61 @@
         }
       }
     },
-    "%@ selected": {
+    "%lld items selected": {
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ selected"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld item selected"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld items selected"
+                }
+              }
+            }
           }
         },
         "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ seleccionado(s)"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld elemento seleccionado"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld elementos seleccionados"
+                }
+              }
+            }
           }
         },
         "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ selecionado(s)"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld item selecionado"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld itens selecionados"
+                }
+              }
+            }
           }
         }
       }
@@ -429,13 +465,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "El horario de %@ está guardado, pero las alarmas de Ctrus se han desactivado en Ajustes, así que su alarma no sonará. Vuelve a activar las Alarmas de Ctrus en Ajustes para repararlo."
+            "value": "El horario de %@ está guardado, pero las alarmas de Ctrus se han desactivado en Ajustes, así que su alarma no sonará. Vuelve a activar las alarmas de Ctrus en Ajustes para repararlo."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "O horário de %@ está guardado, mas os alarmes do Ctrus foram desligados nas Definições, por isso o alarme não vai tocar. Volta a ligar os Alarmes do Ctrus nas Definições para o reparar."
+            "value": "O horário de %@ está guardado, mas os alarmes do Ctrus foram desligados nas Definições, por isso o alarme não vai tocar. Volta a ligar os alarmes do Ctrus nas Definições para o reparar."
           }
         }
       }
@@ -452,13 +488,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "El horario de %@ está guardado, pero iOS ya no lo está supervisando. Puede pasar si usas Ctrus junto con otras apps de bloqueo (es mejor desactivarlas) o después de desactivar y volver a activar el acceso a Tiempo de Uso."
+            "value": "El horario de %@ está guardado, pero iOS ya no lo está supervisando. Puede pasar si usas Ctrus junto con otras apps de bloqueo (es mejor desactivarlas) o después de desactivar y volver a activar el acceso a Tiempo de uso."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "O horário de %@ está guardado, mas o iOS já não o está a acompanhar. Pode acontecer se usares o Ctrus com outras apps de bloqueio (é melhor desativá-las) ou depois de desligares e voltares a ligar o acesso ao Tempo de Ecrã."
+            "value": "O horário de %@ está guardado, mas o iOS já não o está a acompanhar. Pode acontecer se usares o Ctrus com outras apps de bloqueio (é melhor desativá-las) ou depois de desligares e voltares a ligar o acesso ao Tempo de ecrã."
           }
         }
       }
@@ -499,13 +535,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld Apps"
+            "value": "%lld apps"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld Apps"
+            "value": "%lld apps"
           }
         }
       }
@@ -522,13 +558,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld Bloqueadas"
+            "value": "%lld bloqueadas"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld Bloqueadas"
+            "value": "%lld bloqueadas"
           }
         }
       }
@@ -637,13 +673,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld Dominios"
+            "value": "%lld dominios"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld Domínios"
+            "value": "%lld domínios"
           }
         }
       }
@@ -721,21 +757,57 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld items"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld item"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld items"
+                }
+              }
+            }
           }
         },
         "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld elementos"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld elemento"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld elementos"
+                }
+              }
+            }
           }
         },
         "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld itens"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld item"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld itens"
+                }
+              }
+            }
           }
         }
       }
@@ -1121,13 +1193,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "1 App"
+            "value": "1 app"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "1 App"
+            "value": "1 app"
           }
         }
       }
@@ -1144,13 +1216,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "1 Dominio"
+            "value": "1 dominio"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "1 Domínio"
+            "value": "1 domínio"
           }
         }
       }
@@ -1443,13 +1515,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "5 Códigos Incorrectos Seguidos"
+            "value": "5 códigos incorrectos seguidos"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "5 Códigos Errados Seguidos"
+            "value": "5 códigos errados seguidos"
           }
         }
       }
@@ -1719,13 +1791,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Perfil Activo %@"
+            "value": "Perfil activo %@"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Perfil Ativo %@"
+            "value": "Perfil ativo %@"
           }
         }
       }
@@ -1788,13 +1860,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Añadir Otro Ctrus de los Padres"
+            "value": "Añadir otro Ctrus de los padres"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Adicionar Outro Ctrus dos Pais"
+            "value": "Adicionar outro Ctrus dos pais"
           }
         }
       }
@@ -1811,13 +1883,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Añadir Dominio"
+            "value": "Añadir dominio"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Adicionar Domínio"
+            "value": "Adicionar domínio"
           }
         }
       }
@@ -1857,24 +1929,24 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Añadir Etiqueta"
+            "value": "Añadir etiqueta"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Adicionar Tag"
+            "value": "Adicionar tag"
           }
         }
       }
     },
-    "Add the child's Ctrus": {
+    "Add the Child's Ctrus": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add the child's Ctrus"
+            "value": "Add the Child's Ctrus"
           }
         },
         "es": {
@@ -1937,13 +2009,13 @@
         }
       }
     },
-    "Alarm sound": {
+    "Alarm Sound": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alarm sound"
+            "value": "Alarm Sound"
           }
         },
         "es": {
@@ -1972,13 +2044,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alarmas Desactivadas"
+            "value": "Alarmas desactivadas"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alarmes Desligados"
+            "value": "Alarmes desligados"
           }
         }
       }
@@ -1995,24 +2067,24 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Todas las Sesiones"
+            "value": "Todas las sesiones"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Todas as Sessões"
+            "value": "Todas as sessões"
           }
         }
       }
     },
-    "Allow breaks": {
+    "Allow Breaks": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Allow breaks"
+            "value": "Allow Breaks"
           }
         },
         "es": {
@@ -2041,13 +2113,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Permitir Dominios"
+            "value": "Permitir dominios"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Permitir Domínios"
+            "value": "Permitir domínios"
           }
         }
       }
@@ -2064,13 +2136,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Permitir Varios Descansos"
+            "value": "Permitir varios descansos"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Permitir Várias Pausas"
+            "value": "Permitir várias pausas"
           }
         }
       }
@@ -2087,13 +2159,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Permitir Solo Apps Seleccionadas"
+            "value": "Permitir solo apps seleccionadas"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Permitir Apenas Apps Selecionadas"
+            "value": "Permitir apenas apps selecionadas"
           }
         }
       }
@@ -2110,13 +2182,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Permitir Solo Dominios Seleccionados"
+            "value": "Permitir solo dominios seleccionados"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Permitir Apenas Domínios Selecionados"
+            "value": "Permitir apenas domínios selecionados"
           }
         }
       }
@@ -2133,24 +2205,24 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Permitir Acceso a Tiempo de Uso"
+            "value": "Permitir acceso a Tiempo de uso"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Permitir Acesso ao Tempo de Ecrã"
+            "value": "Permitir acesso ao Tempo de ecrã"
           }
         }
       }
     },
-    "Allow skipping sessions": {
+    "Allow Skipping Sessions": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Allow skipping sessions"
+            "value": "Allow Skipping Sessions"
           }
         },
         "es": {
@@ -2202,13 +2274,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Permitir Descansos Cronometrados"
+            "value": "Permitir descansos cronometrados"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Permitir Pausas Cronometradas"
+            "value": "Permitir pausas cronometradas"
           }
         }
       }
@@ -2225,13 +2297,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apps Permitidas"
+            "value": "Apps permitidas"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apps Permitidas"
+            "value": "Apps permitidas"
           }
         }
       }
@@ -2248,13 +2320,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dominios Permitidos"
+            "value": "Dominios permitidos"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Domínios Permitidos"
+            "value": "Domínios permitidos"
           }
         }
       }
@@ -2271,13 +2343,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aperturas Permitidas"
+            "value": "Aperturas permitidas"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aberturas Permitidas"
+            "value": "Aberturas permitidas"
           }
         }
       }
@@ -2409,13 +2481,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Icono de la App"
+            "value": "Icono de la app"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ícone da App"
+            "value": "Ícone da app"
           }
         }
       }
@@ -2501,13 +2573,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Límite de 50 Apps de Apple"
+            "value": "Límite de 50 apps de Apple"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Limite de 50 Apps da Apple"
+            "value": "Limite de 50 apps da Apple"
           }
         }
       }
@@ -2662,13 +2734,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Registro de Intentos"
+            "value": "Registro de intentos"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Registo de Tentativas"
+            "value": "Registo de tentativas"
           }
         }
       }
@@ -2731,13 +2803,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Inicio Automático"
+            "value": "Inicio automático"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Início Automático"
+            "value": "Início automático"
           }
         }
       }
@@ -2754,13 +2826,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Estrategias Disponibles:"
+            "value": "Estrategias disponibles:"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Estratégias Disponíveis:"
+            "value": "Estratégias disponíveis:"
           }
         }
       }
@@ -2777,13 +2849,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Media por Sesión"
+            "value": "Media por sesión"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Média por Sessão"
+            "value": "Média por sessão"
           }
         }
       }
@@ -2892,13 +2964,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Empezar Sesión"
+            "value": "Empezar sesión"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Começar Sessão"
+            "value": "Começar sessão"
           }
         }
       }
@@ -2938,13 +3010,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bloquear Sitios de Contenido Adulto"
+            "value": "Bloquear sitios de contenido adulto"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bloquear Sites de Conteúdo Adulto"
+            "value": "Bloquear sites de conteúdo adulto"
           }
         }
       }
@@ -2961,13 +3033,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bloquear Dominios"
+            "value": "Bloquear dominios"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bloquear Domínios"
+            "value": "Bloquear domínios"
           }
         }
       }
@@ -2984,13 +3056,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bloquear Sitios Web en Safari"
+            "value": "Bloquear sitios web en Safari"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bloquear Sites no Safari"
+            "value": "Bloquear sites no Safari"
           }
         }
       }
@@ -3030,13 +3102,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apps Bloqueadas"
+            "value": "Apps bloqueadas"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apps Bloqueadas"
+            "value": "Apps bloqueadas"
           }
         }
       }
@@ -3053,13 +3125,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dominios Bloqueados"
+            "value": "Dominios bloqueados"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Domínios Bloqueados"
+            "value": "Domínios bloqueados"
           }
         }
       }
@@ -3099,13 +3171,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bloqueo de Apps Nativas"
+            "value": "Bloqueo de apps nativas"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bloqueio de Apps Nativas"
+            "value": "Bloqueio de apps nativas"
           }
         }
       }
@@ -3122,13 +3194,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Estrategia de Bloqueo"
+            "value": "Estrategia de bloqueo"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Estratégia de Bloqueio"
+            "value": "Estratégia de bloqueio"
           }
         }
       }
@@ -3237,13 +3309,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Duración del Descanso"
+            "value": "Duración del descanso"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Duração da Pausa"
+            "value": "Duração da pausa"
           }
         }
       }
@@ -3271,13 +3343,13 @@
         }
       }
     },
-    "Breaks are off": {
+    "Breaks Are Off": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Breaks are off"
+            "value": "Breaks Are Off"
           }
         },
         "es": {
@@ -3294,25 +3366,25 @@
         }
       }
     },
-    "Breaks are off for Temporary Access": {
+    "Breaks Are Off for Temporary Access": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Breaks are off for Temporary Access"
+            "value": "Breaks Are Off for Temporary Access"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Los descansos están desactivados para Acceso Temporal"
+            "value": "Los descansos están desactivados para acceso temporal"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "As pausas estão desativadas para Acesso Temporário"
+            "value": "As pausas estão desativadas para acesso temporário"
           }
         }
       }
@@ -3352,13 +3424,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No Se Puede Eliminar el Perfil Activo"
+            "value": "No se puede eliminar el perfil activo"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Não É Possível Eliminar o Perfil Ativo"
+            "value": "Não é possível eliminar o perfil ativo"
           }
         }
       }
@@ -3398,13 +3470,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cambiar el Código Parental"
+            "value": "Cambiar el código parental"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mudar o Código dos Pais"
+            "value": "Mudar o código dos pais"
           }
         }
       }
@@ -3444,13 +3516,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tipo de Gráfico"
+            "value": "Tipo de gráfico"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tipo de Gráfico"
+            "value": "Tipo de gráfico"
           }
         }
       }
@@ -3513,13 +3585,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Comprobar si la Sesión de Ctrus Está Activa"
+            "value": "Comprobar si la sesión de Ctrus está activa"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verificar se a Sessão Ctrus Está Ativa"
+            "value": "Verificar se a sessão Ctrus está ativa"
           }
         }
       }
@@ -3536,13 +3608,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Modo Infantil"
+            "value": "Modo infantil"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Modo Criança"
+            "value": "Modo criança"
           }
         }
       }
@@ -3582,24 +3654,24 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Elige un Código Parental de 6 Dígitos"
+            "value": "Elige un código parental de 6 dígitos"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Escolhe um Código dos Pais com 6 Dígitos"
+            "value": "Escolhe um código dos pais com 6 dígitos"
           }
         }
       }
     },
-    "Choose apps and how to block them": {
+    "Choose Apps and How to Block Them": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choose apps and how to block them"
+            "value": "Choose Apps and How to Block Them"
           }
         },
         "es": {
@@ -3639,13 +3711,13 @@
         }
       }
     },
-    "Choose domains and how to block them": {
+    "Choose Domains and How to Block Them": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choose domains and how to block them"
+            "value": "Choose Domains and How to Block Them"
           }
         },
         "es": {
@@ -3662,13 +3734,13 @@
         }
       }
     },
-    "Choose how it ends": {
+    "Choose How It Ends": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choose how it ends"
+            "value": "Choose How It Ends"
           }
         },
         "es": {
@@ -3685,13 +3757,13 @@
         }
       }
     },
-    "Choose how it starts": {
+    "Choose How It Starts": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choose how it starts"
+            "value": "Choose How It Starts"
           }
         },
         "es": {
@@ -3766,13 +3838,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Elige cuánto debe durar el bloqueo. Para detenerlo antes, escanea cualquier etiqueta NFC. Usa Desbloqueos Estrictos si quieres que solo funcionen las etiquetas seleccionadas."
+            "value": "Elige cuánto debe durar el bloqueo. Para detenerlo antes, escanea cualquier etiqueta NFC. Usa desbloqueos estrictos si quieres que solo funcionen las etiquetas seleccionadas."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Escolhe quanto tempo deve durar o bloqueio. Para terminar mais cedo, lê qualquer tag NFC. Usa os Desbloqueios Estritos se quiseres que só as tags selecionadas funcionem."
+            "value": "Escolhe quanto tempo deve durar o bloqueio. Para terminar mais cedo, lê qualquer tag NFC. Usa os desbloqueios estritos se quiseres que só as tags selecionadas funcionem."
           }
         }
       }
@@ -3800,13 +3872,13 @@
         }
       }
     },
-    "Choose session protection": {
+    "Choose Session Protection": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choose session protection"
+            "value": "Choose Session Protection"
           }
         },
         "es": {
@@ -3892,13 +3964,13 @@
         }
       }
     },
-    "Clear the attempt log?": {
+    "Clear the Attempt Log?": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Clear the attempt log?"
+            "value": "Clear the Attempt Log?"
           }
         },
         "es": {
@@ -3996,13 +4068,13 @@
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Problema de Ligação"
+            "value": "Problema de ligação"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Problema de Conexión"
+            "value": "Problema de conexión"
           }
         }
       }
@@ -4042,13 +4114,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copiado al Portapapeles"
+            "value": "Copiado al portapapeles"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copiado para a Área de Transferência"
+            "value": "Copiado para a área de transferência"
           }
         }
       }
@@ -4134,13 +4206,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No Se Pudo Iniciar"
+            "value": "No se pudo iniciar"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Não Foi Possível Iniciar"
+            "value": "Não foi possível iniciar"
           }
         }
       }
@@ -4180,13 +4252,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Generar una Nueva Clave de Recuperación"
+            "value": "Generar una nueva clave de recuperación"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gerar uma Nova Chave de Recuperação"
+            "value": "Gerar uma nova chave de recuperação"
           }
         }
       }
@@ -4226,13 +4298,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Crear Perfil"
+            "value": "Crear perfil"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Criar Perfil"
+            "value": "Criar perfil"
           }
         }
       }
@@ -4364,13 +4436,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ctrus necesita acceso a Tiempo de Uso para bloquear apps y sitios web. Concede el acceso de nuevo para restaurar el bloqueo."
+            "value": "Ctrus necesita acceso a Tiempo de uso para bloquear apps y sitios web. Concede el acceso de nuevo para restaurar el bloqueo."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Ctrus precisa de acesso ao Tempo de Ecrã para bloquear apps e sites. Concede o acesso novamente para restaurar o bloqueio."
+            "value": "O Ctrus precisa de acesso ao Tempo de ecrã para bloquear apps e sites. Concede o acesso novamente para restaurar o bloqueio."
           }
         }
       }
@@ -4410,13 +4482,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Estado del Perfil Ctrus"
+            "value": "Estado del perfil Ctrus"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Estado do Perfil Ctrus"
+            "value": "Estado do perfil Ctrus"
           }
         }
       }
@@ -4640,13 +4712,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Modo de Depuración"
+            "value": "Modo de depuración"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Modo de Depuração"
+            "value": "Modo de depuração"
           }
         }
       }
@@ -4709,13 +4781,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Eliminar Todo"
+            "value": "Eliminar todo"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Eliminar Tudo"
+            "value": "Eliminar tudo"
           }
         }
       }
@@ -4732,13 +4804,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Eliminar Todas las Sesiones"
+            "value": "Eliminar todas las sesiones"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Eliminar Todas as Sessões"
+            "value": "Eliminar todas as sessões"
           }
         }
       }
@@ -4755,13 +4827,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Eliminar Perfil"
+            "value": "Eliminar perfil"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Eliminar Perfil"
+            "value": "Eliminar perfil"
           }
         }
       }
@@ -4778,13 +4850,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Eliminar Sesión"
+            "value": "Eliminar sesión"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Eliminar Sessão"
+            "value": "Eliminar sessão"
           }
         }
       }
@@ -4801,13 +4873,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Eliminación Bloqueada"
+            "value": "Eliminación bloqueada"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Eliminação Bloqueada"
+            "value": "Eliminação bloqueada"
           }
         }
       }
@@ -4824,13 +4896,13 @@
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "ID do Dispositivo"
+            "value": "ID do dispositivo"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "ID del Dispositivo"
+            "value": "ID del dispositivo"
           }
         }
       }
@@ -4916,13 +4988,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "¿Descartar Cambios?"
+            "value": "¿Descartar cambios?"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Descartar Alterações?"
+            "value": "Descartar alterações?"
           }
         }
       }
@@ -5077,13 +5149,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Duplicar Perfil"
+            "value": "Duplicar perfil"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Duplicar Perfil"
+            "value": "Duplicar perfil"
           }
         }
       }
@@ -5238,13 +5310,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Editar Perfil"
+            "value": "Editar perfil"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Editar Perfil"
+            "value": "Editar perfil"
           }
         }
       }
@@ -5307,13 +5379,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Acceso de Emergencia"
+            "value": "Acceso de emergencia"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Acesso de Emergência"
+            "value": "Acesso de emergência"
           }
         }
       }
@@ -5330,13 +5402,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Desbloqueo de Emergencia"
+            "value": "Desbloqueo de emergencia"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Desbloqueio de Emergência"
+            "value": "Desbloqueio de emergência"
           }
         }
       }
@@ -5433,25 +5505,25 @@
         }
       }
     },
-    "End the session with your Ctrus, or also let it stop on its own at a time you choose.": {
+    "Your Ctrus always ends the session. You can also have it end on its own at a set time.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "End the session with your Ctrus, or also let it stop on its own at a time you choose."
+            "value": "Your Ctrus always ends the session. You can also have it end on its own at a set time."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Termina la sesión con tu Ctrus, o deja también que se detenga sola a la hora que elijas."
+            "value": "Tu Ctrus siempre termina la sesión. También puedes hacer que termine sola a una hora fija."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Termina a sessão com o teu Ctrus, ou deixa-a também parar sozinha a uma hora que escolheres."
+            "value": "O teu Ctrus termina sempre a sessão. Também a podes fazer terminar sozinha a uma hora definida."
           }
         }
       }
@@ -5468,13 +5540,36 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hora de Fin"
+            "value": "Hora de fin"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hora de Fim"
+            "value": "Hora de fim"
+          }
+        }
+      }
+    },
+    "Ends At": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ends At"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Termina a las"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Termina às"
           }
         }
       }
@@ -5571,13 +5666,13 @@
         }
       }
     },
-    "Enter code": {
+    "Enter Code": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enter code"
+            "value": "Enter Code"
           }
         },
         "es": {
@@ -5617,13 +5712,13 @@
         }
       }
     },
-    "Enter the code again": {
+    "Enter the Code Again": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enter the code again"
+            "value": "Enter the Code Again"
           }
         },
         "es": {
@@ -5652,13 +5747,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Escribe la Clave de Recuperación"
+            "value": "Escribe la clave de recuperación"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Escreve a Chave de Recuperação"
+            "value": "Escreve a chave de recuperação"
           }
         }
       }
@@ -5859,13 +5954,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Primeros Pasos"
+            "value": "Primeros pasos"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Primeiros Passos"
+            "value": "Primeiros passos"
           }
         }
       }
@@ -5882,13 +5977,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Corregir Horario"
+            "value": "Corregir horario"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Corrigir Horário"
+            "value": "Corrigir horário"
           }
         }
       }
@@ -5951,13 +6046,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Iniciado a la Fuerza"
+            "value": "Iniciado a la fuerza"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Iniciado à Força"
+            "value": "Iniciado à força"
           }
         }
       }
@@ -5997,13 +6092,13 @@
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Desbloqueios Frequentes"
+            "value": "Desbloqueios frequentes"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Desbloqueos Frecuentes"
+            "value": "Desbloqueos frecuentes"
           }
         }
       }
@@ -6020,13 +6115,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Un Nuevo Comienzo en Cada Toque"
+            "value": "Un nuevo comienzo en cada toque"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Um Novo Começo a Cada Toque"
+            "value": "Um novo começo a cada toque"
           }
         }
       }
@@ -6066,13 +6161,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Obtener un Código de Desbloqueo"
+            "value": "Obtener un código de desbloqueo"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Obter um Código de Desbloqueio"
+            "value": "Obter um código de desbloqueio"
           }
         }
       }
@@ -6146,13 +6241,13 @@
         }
       }
     },
-    "Got it": {
+    "Got It": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Got it"
+            "value": "Got It"
           }
         },
         "es": {
@@ -6181,13 +6276,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Actividades de Concesión"
+            "value": "Actividades de concesión"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Atividades de Concessão"
+            "value": "Atividades de concessão"
           }
         }
       }
@@ -6250,13 +6345,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ocultar Botón Detener"
+            "value": "Ocultar botón Detener"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ocultar Botão Parar"
+            "value": "Ocultar botão Parar"
           }
         }
       }
@@ -6480,13 +6575,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Olvidé el Código"
+            "value": "Olvidé el código"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Esqueci o Código"
+            "value": "Esqueci o código"
           }
         }
       }
@@ -6503,13 +6598,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ya la He Guardado"
+            "value": "Ya la he guardado"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Já Guardei"
+            "value": "Já guardei"
           }
         }
       }
@@ -6595,13 +6690,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "En Modo Infantil, las sesiones terminan solas a las 24 horas."
+            "value": "En modo infantil, las sesiones terminan solas a las 24 horas."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "No Modo Criança, as sessões acabam sozinhas ao fim de 24 horas."
+            "value": "No modo criança, as sessões acabam sozinhas ao fim de 24 horas."
           }
         }
       }
@@ -6618,13 +6713,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "En Curso"
+            "value": "En curso"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Em Curso"
+            "value": "Em curso"
           }
         }
       }
@@ -6687,13 +6782,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Código No Válido"
+            "value": "Código no válido"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Código Inválido"
+            "value": "Código inválido"
           }
         }
       }
@@ -6710,13 +6805,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "URL No Válida"
+            "value": "URL no válida"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "URL Inválido"
+            "value": "URL inválido"
           }
         }
       }
@@ -6802,13 +6897,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nombre del Elemento"
+            "value": "Nombre del elemento"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nome do Item"
+            "value": "Nome do item"
           }
         }
       }
@@ -6848,13 +6943,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mes Pasado"
+            "value": "Mes pasado"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mês Passado"
+            "value": "Mês passado"
           }
         }
       }
@@ -6871,13 +6966,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Semana Pasada"
+            "value": "Semana pasada"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Semana Passada"
+            "value": "Semana passada"
           }
         }
       }
@@ -6894,13 +6989,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Diseño para Zurdos"
+            "value": "Diseño para zurdos"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Disposição para Canhotos"
+            "value": "Disposição para canhotos"
           }
         }
       }
@@ -7043,13 +7138,13 @@
         }
       }
     },
-    "Live Activities are off": {
+    "Live Activities Are Off": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Live Activities are off"
+            "value": "Live Activities Are Off"
           }
         },
         "es": {
@@ -7078,13 +7173,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Actividades en Directo Desactivadas"
+            "value": "Actividades en directo desactivadas"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Atividades em Tempo Real Desligadas"
+            "value": "Atividades em tempo real desligadas"
           }
         }
       }
@@ -7124,13 +7219,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Actividad en Directo"
+            "value": "Actividad en directo"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Atividade em Tempo Real"
+            "value": "Atividade em tempo real"
           }
         }
       }
@@ -7153,7 +7248,7 @@
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ficaste Bloqueado e Perdeste o Teu Ctrus?"
+            "value": "Ficaste bloqueado e perdeste o teu Ctrus?"
           }
         }
       }
@@ -7170,13 +7265,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "¿Buscas Respuestas?"
+            "value": "¿Buscas respuestas?"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "À Procura de Respostas?"
+            "value": "À procura de respostas?"
           }
         }
       }
@@ -7250,13 +7345,13 @@
         }
       }
     },
-    "Manage chart": {
+    "Manage Chart": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Manage chart"
+            "value": "Manage Chart"
           }
         },
         "es": {
@@ -7331,13 +7426,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Inicio Manual"
+            "value": "Inicio manual"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Início Manual"
+            "value": "Início manual"
           }
         }
       }
@@ -7492,13 +7587,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Buenos Días"
+            "value": "Buenos días"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bom Dia"
+            "value": "Bom dia"
           }
         }
       }
@@ -7549,13 +7644,13 @@
         }
       }
     },
-    "Name this profile": {
+    "Name This Profile": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Name this profile"
+            "value": "Name This Profile"
           }
         },
         "es": {
@@ -7630,13 +7725,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nuevo Perfil"
+            "value": "Nuevo perfil"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Novo Perfil"
+            "value": "Novo perfil"
           }
         }
       }
@@ -7722,13 +7817,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "NFC + Temporizador de Pausa"
+            "value": "NFC + temporizador de pausa"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "NFC + Temporizador de Pausa"
+            "value": "NFC + temporizador de pausa"
           }
         }
       }
@@ -7745,13 +7840,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "NFC + Temporizador"
+            "value": "NFC + temporizador"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "NFC + Temporizador"
+            "value": "NFC + temporizador"
           }
         }
       }
@@ -8067,13 +8162,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sin Perfil"
+            "value": "Sin perfil"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sem Perfil"
+            "value": "Sem perfil"
           }
         }
       }
@@ -8136,13 +8231,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sin Horario Establecido"
+            "value": "Sin horario establecido"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sem Horário Definido"
+            "value": "Sem horário definido"
           }
         }
       }
@@ -8274,13 +8369,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Modo Normal"
+            "value": "Modo normal"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Modo Normal"
+            "value": "Modo normal"
           }
         }
       }
@@ -8297,13 +8392,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No Autorizado"
+            "value": "No autorizado"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Não Autorizado"
+            "value": "Não autorizado"
           }
         }
       }
@@ -8354,13 +8449,13 @@
         }
       }
     },
-    "Not right now": {
+    "Not Right Now": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Not right now"
+            "value": "Not Right Now"
           }
         },
         "es": {
@@ -8435,13 +8530,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "De Descanso"
+            "value": "De descanso"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Em Pausa"
+            "value": "Em pausa"
           }
         }
       }
@@ -8458,13 +8553,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "En Descanso"
+            "value": "En descanso"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Em Pausa"
+            "value": "Em pausa"
           }
         }
       }
@@ -8653,13 +8748,13 @@
         }
       }
     },
-    "Open the alarm's profile": {
+    "Open the Alarm's Profile": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open the alarm's profile"
+            "value": "Open the Alarm's Profile"
           }
         },
         "es": {
@@ -8688,13 +8783,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tiempo de Apertura"
+            "value": "Tiempo de apertura"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tempo de Abertura"
+            "value": "Tempo de abertura"
           }
         }
       }
@@ -8757,13 +8852,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Supera el Límite de 50 Apps"
+            "value": "Supera el límite de 50 apps"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Acima do Limite de 50 Apps"
+            "value": "Acima do limite de 50 apps"
           }
         }
       }
@@ -8780,13 +8875,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Código Parental"
+            "value": "Código parental"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Código dos Pais"
+            "value": "Código dos pais"
           }
         }
       }
@@ -8803,13 +8898,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ctrus de los Padres"
+            "value": "Ctrus de los padres"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ctrus dos Pais"
+            "value": "Ctrus dos pais"
           }
         }
       }
@@ -8872,13 +8967,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Duración de la Pausa"
+            "value": "Duración de la pausa"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Duração da Pausa"
+            "value": "Duração da pausa"
           }
         }
       }
@@ -8895,13 +8990,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pausa Bloqueada"
+            "value": "Pausa bloqueada"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pausa Bloqueada"
+            "value": "Pausa bloqueada"
           }
         }
       }
@@ -8924,7 +9019,7 @@
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Em Pausa"
+            "value": "Em pausa"
           }
         }
       }
@@ -8941,13 +9036,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Perfil Pausado %@"
+            "value": "Perfil pausado %@"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Perfil Pausado %@"
+            "value": "Perfil pausado %@"
           }
         }
       }
@@ -8987,13 +9082,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fecha del Móvil Cambiada"
+            "value": "Fecha del móvil cambiada"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Data do Telemóvel Alterada"
+            "value": "Data do telemóvel alterada"
           }
         }
       }
@@ -9010,13 +9105,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Desbloqueos Físicos"
+            "value": "Desbloqueos físicos"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Desbloqueios Físicos"
+            "value": "Desbloqueios físicos"
           }
         }
       }
@@ -9125,13 +9220,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Impedir Eliminación de Apps"
+            "value": "Impedir eliminación de apps"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Impedir Eliminação de Apps"
+            "value": "Impedir eliminação de apps"
           }
         }
       }
@@ -9171,13 +9266,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Impedir Instalación de Nuevas Apps"
+            "value": "Impedir instalación de nuevas apps"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Impedir Instalação de Novas Apps"
+            "value": "Impedir instalação de novas apps"
           }
         }
       }
@@ -9194,13 +9289,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Política de Privacidad"
+            "value": "Política de privacidad"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Política de Privacidade"
+            "value": "Política de privacidade"
           }
         }
       }
@@ -9263,13 +9358,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Acciones del Perfil"
+            "value": "Acciones del perfil"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ações do Perfil"
+            "value": "Ações do perfil"
           }
         }
       }
@@ -9286,13 +9381,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "ID del Perfil"
+            "value": "ID del perfil"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "ID do Perfil"
+            "value": "ID do perfil"
           }
         }
       }
@@ -9309,13 +9404,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nombre del Perfil"
+            "value": "Nombre del perfil"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nome do Perfil"
+            "value": "Nome do perfil"
           }
         }
       }
@@ -9447,13 +9542,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Acción Protegida"
+            "value": "Acción protegida"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ação Protegida"
+            "value": "Ação protegida"
           }
         }
       }
@@ -9481,13 +9576,13 @@
         }
       }
     },
-    "Quick pause": {
+    "Quick Pause": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quick pause"
+            "value": "Quick Pause"
           }
         },
         "es": {
@@ -9631,13 +9726,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Renombrar Elemento"
+            "value": "Renombrar elemento"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Renomear Item"
+            "value": "Renomear item"
           }
         }
       }
@@ -9677,13 +9772,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Restablecer Estado de Bloqueo"
+            "value": "Restablecer estado de bloqueo"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Repor Estado de Bloqueio"
+            "value": "Repor estado de bloqueio"
           }
         }
       }
@@ -9700,13 +9795,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Restablecer Aperturas"
+            "value": "Restablecer aperturas"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Repor Aberturas"
+            "value": "Repor aberturas"
           }
         }
       }
@@ -9723,13 +9818,13 @@
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Repor Desbloqueios de Recuperação"
+            "value": "Repor desbloqueios de recuperação"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Restablecer Desbloqueos de Recuperación"
+            "value": "Restablecer desbloqueos de recuperación"
           }
         }
       }
@@ -9803,13 +9898,13 @@
         }
       }
     },
-    "Resume schedule": {
+    "Resume Schedule": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Resume schedule"
+            "value": "Resume Schedule"
           }
         },
         "es": {
@@ -9826,13 +9921,13 @@
         }
       }
     },
-    "Review your profile": {
+    "Review Your Profile": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Review your profile"
+            "value": "Review Your Profile"
           }
         },
         "es": {
@@ -9849,25 +9944,25 @@
         }
       }
     },
-    "Ring only once": {
+    "Ring Only Once": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ring only once"
+            "value": "Ring Only Once"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sonar Solo una Vez"
+            "value": "Sonar solo una vez"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tocar Só uma Vez"
+            "value": "Tocar só uma vez"
           }
         }
       }
@@ -10056,13 +10151,13 @@
         }
       }
     },
-    "Schedule needs repair": {
+    "Schedule Needs Repair": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Schedule needs repair"
+            "value": "Schedule Needs Repair"
           }
         },
         "es": {
@@ -10091,36 +10186,36 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Acceso a Tiempo de Uso"
+            "value": "Acceso a Tiempo de uso"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Acesso ao Tempo de Ecrã"
+            "value": "Acesso ao Tempo de ecrã"
           }
         }
       }
     },
-    "Screen Time access needed": {
+    "Screen Time Access Needed": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Screen Time access needed"
+            "value": "Screen Time Access Needed"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Se necesita acceso a Tiempo de Uso"
+            "value": "Se necesita acceso a Tiempo de uso"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "É necessário acesso ao Tempo de Ecrã"
+            "value": "É necessário acesso ao Tempo de ecrã"
           }
         }
       }
@@ -10137,13 +10232,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Acceso a Tiempo de Uso Desactivado"
+            "value": "Acceso a Tiempo de uso desactivado"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Acesso ao Tempo de Ecrã Desligado"
+            "value": "Acesso ao Tempo de ecrã desligado"
           }
         }
       }
@@ -10160,13 +10255,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ver Todo"
+            "value": "Ver todo"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ver Tudo"
+            "value": "Ver tudo"
           }
         }
       }
@@ -10206,13 +10301,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Seleccionar Apps a Permitir"
+            "value": "Seleccionar apps a permitir"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Selecionar Apps a Permitir"
+            "value": "Selecionar apps a permitir"
           }
         }
       }
@@ -10229,13 +10324,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Seleccionar Apps a Restringir"
+            "value": "Seleccionar apps a restringir"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Selecionar Apps a Restringir"
+            "value": "Selecionar apps a restringir"
           }
         }
       }
@@ -10252,13 +10347,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Seleccionar Dominios a Permitir"
+            "value": "Seleccionar dominios a permitir"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Selecionar Domínios a Permitir"
+            "value": "Selecionar domínios a permitir"
           }
         }
       }
@@ -10275,13 +10370,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Seleccionar Dominios a Restringir"
+            "value": "Seleccionar dominios a restringir"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Selecionar Domínios a Restringir"
+            "value": "Selecionar domínios a restringir"
           }
         }
       }
@@ -10344,13 +10439,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Seleccionar Mes..."
+            "value": "Seleccionar mes..."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Selecionar Mês..."
+            "value": "Selecionar mês..."
           }
         }
       }
@@ -10413,13 +10508,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Seleccionar Semana..."
+            "value": "Seleccionar semana..."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Selecionar Semana..."
+            "value": "Selecionar semana..."
           }
         }
       }
@@ -10459,13 +10554,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Detalles de la Sesión"
+            "value": "Detalles de la sesión"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Detalhes da Sessão"
+            "value": "Detalhes da sessão"
           }
         }
       }
@@ -10482,13 +10577,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Información de la Sesión"
+            "value": "Información de la sesión"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Informação da Sessão"
+            "value": "Informação da sessão"
           }
         }
       }
@@ -10528,13 +10623,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Protección de la Sesión"
+            "value": "Protección de la sesión"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Proteção da Sessão"
+            "value": "Proteção da sessão"
           }
         }
       }
@@ -10551,13 +10646,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sesión Activa"
+            "value": "Sesión activa"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sessão Ativa"
+            "value": "Sessão ativa"
           }
         }
       }
@@ -10643,13 +10738,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Define un Desbloqueo Físico para continuar."
+            "value": "Define un desbloqueo físico para continuar."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Define um Desbloqueio Físico para continuar."
+            "value": "Define um desbloqueio físico para continuar."
           }
         }
       }
@@ -10666,13 +10761,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Definir Duración"
+            "value": "Definir duración"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Definir Duração"
+            "value": "Definir duração"
           }
         }
       }
@@ -10700,13 +10795,13 @@
         }
       }
     },
-    "Set your Ctrus": {
+    "Set Your Ctrus": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Set your Ctrus"
+            "value": "Set Your Ctrus"
           }
         },
         "es": {
@@ -10723,13 +10818,13 @@
         }
       }
     },
-    "Set your schedule": {
+    "Set Your Schedule": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Set your schedule"
+            "value": "Set Your Schedule"
           }
         },
         "es": {
@@ -10804,13 +10899,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mostrar Gráfico"
+            "value": "Mostrar gráfico"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mostrar Gráfico"
+            "value": "Mostrar gráfico"
           }
         }
       }
@@ -10861,13 +10956,13 @@
         }
       }
     },
-    "Skip next session": {
+    "Skip Next Session": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Skip next session"
+            "value": "Skip Next Session"
           }
         },
         "es": {
@@ -10884,13 +10979,13 @@
         }
       }
     },
-    "Skip until…": {
+    "Skip Until…": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Skip until…"
+            "value": "Skip Until…"
           }
         },
         "es": {
@@ -11054,13 +11149,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Duración al Posponer"
+            "value": "Duración al posponer"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tempo de Adiamento"
+            "value": "Tempo de adiamento"
           }
         }
       }
@@ -11088,13 +11183,13 @@
         }
       }
     },
-    "Snooze the alarm": {
+    "Snooze the Alarm": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Snooze the alarm"
+            "value": "Snooze the Alarm"
           }
         },
         "es": {
@@ -11146,13 +11241,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Es Posible Que Se Hayan Desactivado Algunos Permisos"
+            "value": "Es posible que se hayan desactivado algunos permisos"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Algumas Permissões Podem Ter Sido Desligadas"
+            "value": "Algumas permissões podem ter sido desligadas"
           }
         }
       }
@@ -11261,13 +11356,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Iniciar Bloqueo"
+            "value": "Iniciar bloqueo"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Iniciar Bloqueio"
+            "value": "Iniciar bloqueio"
           }
         }
       }
@@ -11307,13 +11402,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Iniciar Perfil de Ctrus"
+            "value": "Iniciar perfil de Ctrus"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Iniciar Perfil do Ctrus"
+            "value": "Iniciar perfil do Ctrus"
           }
         }
       }
@@ -11353,13 +11448,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Iniciar Perfil"
+            "value": "Iniciar perfil"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Iniciar Perfil"
+            "value": "Iniciar perfil"
           }
         }
       }
@@ -11422,13 +11517,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hora de Inicio"
+            "value": "Hora de inicio"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hora de Início"
+            "value": "Hora de início"
           }
         }
       }
@@ -11468,13 +11563,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "¡Está a Punto de Empezar!"
+            "value": "¡Está a punto de empezar!"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quase a Começar!"
+            "value": "Quase a começar!"
           }
         }
       }
@@ -11560,13 +11655,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "¿Sigues ahí? Tienes que configurar un código en tu iPhone para que Tiempo de Uso funcione bien."
+            "value": "¿Sigues ahí? Tienes que configurar un código en tu iPhone para que Tiempo de uso funcione bien."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ainda aqui? Tens de definir um código no teu iPhone para o Tempo de Ecrã funcionar bem."
+            "value": "Ainda aqui? Tens de definir um código no teu iPhone para o Tempo de ecrã funcionar bem."
           }
         }
       }
@@ -11629,13 +11724,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Detener Sesión Activa de Ctrus"
+            "value": "Detener sesión activa de Ctrus"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Terminar Sessão Ativa do Ctrus"
+            "value": "Terminar sessão ativa do Ctrus"
           }
         }
       }
@@ -11663,25 +11758,48 @@
         }
       }
     },
-    "Stop at a Set Time": {
+    "Only With Your Ctrus": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stop at a Set Time"
+            "value": "Only With Your Ctrus"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Detener a una Hora Fija"
+            "value": "Solo con tu Ctrus"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Parar a uma Hora Definida"
+            "value": "Só com o teu Ctrus"
+          }
+        }
+      }
+    },
+    "At a Set Time": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "At a Set Time"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A una hora fija"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A uma hora definida"
           }
         }
       }
@@ -11698,13 +11816,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Detener Perfil de Ctrus"
+            "value": "Detener perfil de Ctrus"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Terminar Perfil do Ctrus"
+            "value": "Terminar perfil do Ctrus"
           }
         }
       }
@@ -11721,13 +11839,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Detención Bloqueada"
+            "value": "Detención bloqueada"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Paragem Bloqueada"
+            "value": "Paragem bloqueada"
           }
         }
       }
@@ -11859,13 +11977,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Concesiones Guardadas"
+            "value": "Concesiones guardadas"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Concessões Guardadas"
+            "value": "Concessões guardadas"
           }
         }
       }
@@ -11905,13 +12023,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Configuración de Estrategia"
+            "value": "Configuración de estrategia"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Configuração da Estratégia"
+            "value": "Configuração da estratégia"
           }
         }
       }
@@ -12020,13 +12138,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cambiar al Modo Normal"
+            "value": "Cambiar al modo normal"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Passar para o Modo Normal"
+            "value": "Passar para o modo normal"
           }
         }
       }
@@ -12296,13 +12414,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Acceso Temporal"
+            "value": "Acceso temporal"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Acesso Temporário"
+            "value": "Acesso temporário"
           }
         }
       }
@@ -12319,13 +12437,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Acceso Temporal + NFC"
+            "value": "Acceso temporal + NFC"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Acesso Temporário + NFC"
+            "value": "Acesso temporário + NFC"
           }
         }
       }
@@ -12342,13 +12460,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "El Acceso Temporal ya concede aperturas breves para apps y categorías bloqueadas, por lo que los descansos cronometrados no son necesarios."
+            "value": "El acceso temporal ya concede aperturas breves para apps y categorías bloqueadas, por lo que los descansos cronometrados no son necesarios."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Acesso Temporário já concede aberturas breves para apps e categorias bloqueadas, por isso as pausas cronometradas não são necessárias."
+            "value": "O acesso temporário já concede aberturas breves para apps e categorias bloqueadas, por isso as pausas cronometradas não são necessárias."
           }
         }
       }
@@ -12733,13 +12851,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Se borran el código parental, la clave de recuperación y el registro de intentos. Los perfiles se mantienen y se pueden seguir desbloqueando con los Ctrus que usaban en el Modo Infantil."
+            "value": "Se borran el código parental, la clave de recuperación y el registro de intentos. Los perfiles se mantienen y se pueden seguir desbloqueando con los Ctrus que usaban en el modo infantil."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "O código dos pais, a chave de recuperação e o registo de tentativas são apagados. Os perfis mantêm-se e continuam a poder ser desbloqueados com os Ctrus que usavam no Modo Criança."
+            "value": "O código dos pais, a chave de recuperação e o registo de tentativas são apagados. Os perfis mantêm-se e continuam a poder ser desbloqueados com os Ctrus que usavam no modo criança."
           }
         }
       }
@@ -12790,25 +12908,48 @@
         }
       }
     },
-    "The session also ends on its own at this time, without your Ctrus. If it starts after this time, it ends at this time the next day.": {
+    "The session runs until you scan your Ctrus.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The session also ends on its own at this time, without your Ctrus. If it starts after this time, it ends at this time the next day."
+            "value": "The session runs until you scan your Ctrus."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "La sesión también termina sola a esta hora, sin tu Ctrus. Si empieza después, termina a esa hora al día siguiente."
+            "value": "La sesión sigue hasta que escanees tu Ctrus."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "A sessão também termina sozinha a esta hora, sem o teu Ctrus. Se começar depois dela, termina a essa hora no dia seguinte."
+            "value": "A sessão continua até leres o teu Ctrus."
+          }
+        }
+      }
+    },
+    "The session ends on its own at this time. Your Ctrus can still end it sooner.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The session ends on its own at this time. Your Ctrus can still end it sooner."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La sesión termina sola a esta hora. Tu Ctrus puede terminarla antes."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A sessão termina sozinha a esta hora. O teu Ctrus pode terminá-la mais cedo."
           }
         }
       }
@@ -12871,13 +13012,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Color del Tema"
+            "value": "Color del tema"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cor do Tema"
+            "value": "Cor do tema"
           }
         }
       }
@@ -13101,13 +13242,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Este Mes"
+            "value": "Este mes"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Este Mês"
+            "value": "Este mês"
           }
         }
       }
@@ -13285,13 +13426,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Esta Semana"
+            "value": "Esta semana"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Esta Semana"
+            "value": "Esta semana"
           }
         }
       }
@@ -13354,13 +13495,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notificaciones Urgentes Desactivadas"
+            "value": "Notificaciones urgentes desactivadas"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notificações Urgentes Desligadas"
+            "value": "Notificações urgentes desligadas"
           }
         }
       }
@@ -13423,13 +13564,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Temporizador + Manual"
+            "value": "Temporizador + manual"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Temporizador + Manual"
+            "value": "Temporizador + manual"
           }
         }
       }
@@ -13446,13 +13587,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Configuración del Temporizador"
+            "value": "Configuración del temporizador"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Definições do Temporizador"
+            "value": "Definições do temporizador"
           }
         }
       }
@@ -13607,13 +13748,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Para abrir los ajustes del Modo Infantil"
+            "value": "Para abrir los ajustes del modo infantil"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Para abrir as definições do Modo Criança"
+            "value": "Para abrir as definições do modo criança"
           }
         }
       }
@@ -13791,13 +13932,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tiempo Total de Descanso"
+            "value": "Tiempo total de descanso"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tempo Total de Pausa"
+            "value": "Tempo total de pausa"
           }
         }
       }
@@ -13814,13 +13955,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tiempo Total de Enfoque"
+            "value": "Tiempo total de enfoque"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tempo Total de Foco"
+            "value": "Tempo total de foco"
           }
         }
       }
@@ -13929,13 +14070,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Activar Modo Infantil"
+            "value": "Activar modo infantil"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ativar Modo Criança"
+            "value": "Ativar modo criança"
           }
         }
       }
@@ -13975,13 +14116,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No Se Pudo Cambiar el Icono de la App"
+            "value": "No se pudo cambiar el icono de la app"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Não Foi Possível Alterar o Ícone da App"
+            "value": "Não foi possível alterar o ícone da app"
           }
         }
       }
@@ -14021,13 +14162,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Desbloquear con el Código Parental"
+            "value": "Desbloquear con el código parental"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Desbloquear com o Código dos Pais"
+            "value": "Desbloquear com o código dos pais"
           }
         }
       }
@@ -14067,13 +14208,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Claves de Concesión No Decodificables"
+            "value": "Claves de concesión no decodificables"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chaves de Concessão Não Decodificáveis"
+            "value": "Chaves de concessão não decodificáveis"
           }
         }
       }
@@ -14297,13 +14438,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Usar el Ctrus de los Padres"
+            "value": "Usar el Ctrus de los padres"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Usar o Ctrus dos Pais"
+            "value": "Usar o Ctrus dos pais"
           }
         }
       }
@@ -14354,13 +14495,13 @@
         }
       }
     },
-    "Vibrate only": {
+    "Vibrate Only": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vibrate only"
+            "value": "Vibrate Only"
           }
         },
         "es": {
@@ -14412,13 +14553,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ver Estadísticas"
+            "value": "Ver estadísticas"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ver Estatísticas"
+            "value": "Ver estatísticas"
           }
         }
       }
@@ -14435,13 +14576,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ver Estadísticas de Todos los Perfiles"
+            "value": "Ver estadísticas de todos los perfiles"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ver Estatísticas de Todos os Perfis"
+            "value": "Ver estatísticas de todos os perfis"
           }
         }
       }
@@ -14550,13 +14691,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Necesitamos Acceso a Tiempo de Uso para empezar."
+            "value": "Necesitamos acceso a Tiempo de uso para empezar."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Precisamos de Acesso ao Tempo de Ecrã para começar."
+            "value": "Precisamos de acesso ao Tempo de ecrã para começar."
           }
         }
       }
@@ -14573,13 +14714,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dominios Web:"
+            "value": "Dominios web:"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Domínios Web:"
+            "value": "Domínios web:"
           }
         }
       }
@@ -14688,13 +14829,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lo Que Pasó"
+            "value": "Lo que pasó"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Que Aconteceu"
+            "value": "O que aconteceu"
           }
         }
       }
@@ -15404,13 +15545,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tu Clave de Recuperación"
+            "value": "Tu clave de recuperación"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "A Tua Chave de Recuperação"
+            "value": "A tua chave de recuperação"
           }
         }
       }
@@ -15813,13 +15954,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Veces que Posponer"
+            "value": "Veces que posponer"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Limite de Adiamentos"
+            "value": "Limite de adiamentos"
           }
         }
       }

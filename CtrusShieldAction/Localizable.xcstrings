@@ -82,13 +82,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ Copia"
+            "value" : "%@ copia"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ Cópia"
+            "value" : "%@ cópia"
           }
         }
       }
@@ -375,19 +375,19 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld Apps"
+            "value" : "%lld apps"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld Apps"
+            "value" : "%lld apps"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld Apps"
+            "value" : "%lld apps"
           }
         }
       }
@@ -404,13 +404,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld Bloqueadas"
+            "value" : "%lld bloqueadas"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld Bloqueadas"
+            "value" : "%lld bloqueadas"
           }
         }
       }
@@ -519,13 +519,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld Dominios"
+            "value" : "%lld dominios"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld Domínios"
+            "value" : "%lld domínios"
           }
         }
       }
@@ -996,19 +996,19 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "1 App"
+            "value" : "1 app"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "1 App"
+            "value" : "1 app"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "1 App"
+            "value" : "1 app"
           }
         }
       }
@@ -1025,13 +1025,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "1 Dominio"
+            "value" : "1 dominio"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "1 Domínio"
+            "value" : "1 domínio"
           }
         }
       }
@@ -1488,13 +1488,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Perfil Activo %@"
+            "value" : "Perfil activo %@"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Perfil Ativo %@"
+            "value" : "Perfil ativo %@"
           }
         }
       }
@@ -1557,13 +1557,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Añadir Dominio"
+            "value" : "Añadir dominio"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Adicionar Domínio"
+            "value" : "Adicionar domínio"
           }
         }
       }
@@ -1603,13 +1603,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Añadir Etiqueta"
+            "value" : "Añadir etiqueta"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Adicionar Tag"
+            "value" : "Adicionar tag"
           }
         }
       }
@@ -1626,24 +1626,24 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Todas las Sesiones"
+            "value" : "Todas las sesiones"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Todas as Sessões"
+            "value" : "Todas as sessões"
           }
         }
       }
     },
-    "Allow breaks" : {
+    "Allow Breaks" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Allow breaks"
+            "value" : "Allow Breaks"
           }
         },
         "es" : {
@@ -1672,13 +1672,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Permitir Dominios"
+            "value" : "Permitir dominios"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Permitir Domínios"
+            "value" : "Permitir domínios"
           }
         }
       }
@@ -1695,13 +1695,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Permitir Varios Descansos"
+            "value" : "Permitir varios descansos"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Permitir Várias Pausas"
+            "value" : "Permitir várias pausas"
           }
         }
       }
@@ -1718,13 +1718,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Permitir Solo Apps Seleccionadas"
+            "value" : "Permitir solo apps seleccionadas"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Permitir Apenas Apps Selecionadas"
+            "value" : "Permitir apenas apps selecionadas"
           }
         }
       }
@@ -1741,13 +1741,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Permitir Solo Dominios Seleccionados"
+            "value" : "Permitir solo dominios seleccionados"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Permitir Apenas Domínios Selecionados"
+            "value" : "Permitir apenas domínios selecionados"
           }
         }
       }
@@ -1764,13 +1764,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Permitir Acceso a Tiempo de Uso"
+            "value" : "Permitir acceso a Tiempo de uso"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Permitir Acesso ao Tempo de Ecrã"
+            "value" : "Permitir acesso ao Tempo de ecrã"
           }
         }
       }
@@ -1787,13 +1787,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Permitir Descansos Cronometrados"
+            "value" : "Permitir descansos cronometrados"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Permitir Pausas Cronometradas"
+            "value" : "Permitir pausas cronometradas"
           }
         }
       }
@@ -1810,13 +1810,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apps Permitidas"
+            "value" : "Apps permitidas"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apps Permitidas"
+            "value" : "Apps permitidas"
           }
         }
       }
@@ -1833,13 +1833,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dominios Permitidos"
+            "value" : "Dominios permitidos"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Domínios Permitidos"
+            "value" : "Domínios permitidos"
           }
         }
       }
@@ -1856,13 +1856,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aperturas Permitidas"
+            "value" : "Aperturas permitidas"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aberturas Permitidas"
+            "value" : "Aberturas permitidas"
           }
         }
       }
@@ -1971,13 +1971,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Icono de la App"
+            "value" : "Icono de la app"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ícone da App"
+            "value" : "Ícone da app"
           }
         }
       }
@@ -2063,13 +2063,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Límite de 50 Apps de Apple"
+            "value" : "Límite de 50 apps de Apple"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Limite de 50 Apps da Apple"
+            "value" : "Limite de 50 apps da Apple"
           }
         }
       }
@@ -2408,13 +2408,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Estrategias Disponibles:"
+            "value" : "Estrategias disponibles:"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Estratégias Disponíveis:"
+            "value" : "Estratégias disponíveis:"
           }
         }
       }
@@ -2431,13 +2431,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Media por Sesión"
+            "value" : "Media por sesión"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Média por Sessão"
+            "value" : "Média por sessão"
           }
         }
       }
@@ -2661,13 +2661,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Empezar Sesión"
+            "value" : "Empezar sesión"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Começar Sessão"
+            "value" : "Começar sessão"
           }
         }
       }
@@ -2707,13 +2707,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bloquear Sitios de Contenido Adulto"
+            "value" : "Bloquear sitios de contenido adulto"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bloquear Sites de Conteúdo Adulto"
+            "value" : "Bloquear sites de conteúdo adulto"
           }
         }
       }
@@ -2730,13 +2730,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bloquear Dominios"
+            "value" : "Bloquear dominios"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bloquear Domínios"
+            "value" : "Bloquear domínios"
           }
         }
       }
@@ -2753,13 +2753,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bloquear Sitios Web en Safari"
+            "value" : "Bloquear sitios web en Safari"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bloquear Sites no Safari"
+            "value" : "Bloquear sites no Safari"
           }
         }
       }
@@ -2799,13 +2799,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apps Bloqueadas"
+            "value" : "Apps bloqueadas"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apps Bloqueadas"
+            "value" : "Apps bloqueadas"
           }
         }
       }
@@ -2822,13 +2822,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dominios Bloqueados"
+            "value" : "Dominios bloqueados"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Domínios Bloqueados"
+            "value" : "Domínios bloqueados"
           }
         }
       }
@@ -2868,13 +2868,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bloqueo de Apps Nativas"
+            "value" : "Bloqueo de apps nativas"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bloqueio de Apps Nativas"
+            "value" : "Bloqueio de apps nativas"
           }
         }
       }
@@ -2891,13 +2891,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Estrategia de Bloqueo"
+            "value" : "Estrategia de bloqueo"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Estratégia de Bloqueio"
+            "value" : "Estratégia de bloqueio"
           }
         }
       }
@@ -3006,13 +3006,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Duración del Descanso"
+            "value" : "Duración del descanso"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Duração da Pausa"
+            "value" : "Duração da pausa"
           }
         }
       }
@@ -3040,13 +3040,13 @@
         }
       }
     },
-    "Breaks are off" : {
+    "Breaks Are Off" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Breaks are off"
+            "value" : "Breaks Are Off"
           }
         },
         "es" : {
@@ -3063,25 +3063,25 @@
         }
       }
     },
-    "Breaks are off for Temporary Access" : {
+    "Breaks Are Off for Temporary Access" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Breaks are off for Temporary Access"
+            "value" : "Breaks Are Off for Temporary Access"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Los descansos están desactivados para Acceso Temporal"
+            "value" : "Los descansos están desactivados para acceso temporal"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "As pausas estão desativadas para Acesso Temporário"
+            "value" : "As pausas estão desativadas para acesso temporário"
           }
         }
       }
@@ -3121,13 +3121,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No Se Puede Eliminar el Perfil Activo"
+            "value" : "No se puede eliminar el perfil activo"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Não É Possível Eliminar o Perfil Ativo"
+            "value" : "Não é possível eliminar o perfil ativo"
           }
         }
       }
@@ -3167,13 +3167,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tipo de Gráfico"
+            "value" : "Tipo de gráfico"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tipo de Gráfico"
+            "value" : "Tipo de gráfico"
           }
         }
       }
@@ -3236,24 +3236,24 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Comprobar si la Sesión de Ctrus Está Activa"
+            "value" : "Comprobar si la sesión de Ctrus está activa"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verificar se a Sessão Ctrus Está Ativa"
+            "value" : "Verificar se a sessão Ctrus está ativa"
           }
         }
       }
     },
-    "Choose apps and how to block them" : {
+    "Choose Apps and How to Block Them" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choose apps and how to block them"
+            "value" : "Choose Apps and How to Block Them"
           }
         },
         "es" : {
@@ -3270,13 +3270,13 @@
         }
       }
     },
-    "Choose domains and how to block them" : {
+    "Choose Domains and How to Block Them" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choose domains and how to block them"
+            "value" : "Choose Domains and How to Block Them"
           }
         },
         "es" : {
@@ -3293,13 +3293,13 @@
         }
       }
     },
-    "Choose how it starts" : {
+    "Choose How It Starts" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choose how it starts"
+            "value" : "Choose How It Starts"
           }
         },
         "es" : {
@@ -3374,13 +3374,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Elige cuánto debe durar el bloqueo. Para detenerlo antes, escanea cualquier etiqueta NFC. Usa Desbloqueos Estrictos si quieres que solo funcionen las etiquetas seleccionadas."
+            "value" : "Elige cuánto debe durar el bloqueo. Para detenerlo antes, escanea cualquier etiqueta NFC. Usa desbloqueos estrictos si quieres que solo funcionen las etiquetas seleccionadas."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Escolhe quanto tempo deve durar o bloqueio. Para terminar mais cedo, lê qualquer tag NFC. Usa os Desbloqueios Estritos se quiseres que só as tags selecionadas funcionem."
+            "value" : "Escolhe quanto tempo deve durar o bloqueio. Para terminar mais cedo, lê qualquer tag NFC. Usa os desbloqueios estritos se quiseres que só as tags selecionadas funcionem."
           }
         }
       }
@@ -3408,13 +3408,13 @@
         }
       }
     },
-    "Choose session protection" : {
+    "Choose Session Protection" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choose session protection"
+            "value" : "Choose Session Protection"
           }
         },
         "es" : {
@@ -3607,13 +3607,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Copiado al Portapapeles"
+            "value" : "Copiado al portapapeles"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Copiado para a Área de Transferência"
+            "value" : "Copiado para a área de transferência"
           }
         }
       }
@@ -3722,13 +3722,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Crear Perfil"
+            "value" : "Crear perfil"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Criar Perfil"
+            "value" : "Criar perfil"
           }
         }
       }
@@ -3863,13 +3863,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ctrus necesita acceso a Tiempo de Uso para bloquear apps y sitios web. Concede el acceso de nuevo para restaurar el bloqueo."
+            "value" : "Ctrus necesita acceso a Tiempo de uso para bloquear apps y sitios web. Concede el acceso de nuevo para restaurar el bloqueo."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Ctrus precisa de acesso ao Tempo de Ecrã para bloquear apps e sites. Concede o acesso novamente para restaurar o bloqueio."
+            "value" : "O Ctrus precisa de acesso ao Tempo de ecrã para bloquear apps e sites. Concede o acesso novamente para restaurar o bloqueio."
           }
         }
       }
@@ -3909,13 +3909,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Estado del Perfil Ctrus"
+            "value" : "Estado del perfil Ctrus"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Estado do Perfil Ctrus"
+            "value" : "Estado do perfil Ctrus"
           }
         }
       }
@@ -4050,13 +4050,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Modo de Depuración"
+            "value" : "Modo de depuración"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Modo de Depuração"
+            "value" : "Modo de depuração"
           }
         }
       }
@@ -4257,13 +4257,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eliminar Todo"
+            "value" : "Eliminar todo"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eliminar Tudo"
+            "value" : "Eliminar tudo"
           }
         }
       }
@@ -4280,13 +4280,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eliminar Todas las Sesiones"
+            "value" : "Eliminar todas las sesiones"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eliminar Todas as Sessões"
+            "value" : "Eliminar todas as sessões"
           }
         }
       }
@@ -4303,13 +4303,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eliminar Perfil"
+            "value" : "Eliminar perfil"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eliminar Perfil"
+            "value" : "Eliminar perfil"
           }
         }
       }
@@ -4326,13 +4326,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eliminar Sesión"
+            "value" : "Eliminar sesión"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eliminar Sessão"
+            "value" : "Eliminar sessão"
           }
         }
       }
@@ -4349,13 +4349,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eliminación Bloqueada"
+            "value" : "Eliminación bloqueada"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eliminação Bloqueada"
+            "value" : "Eliminação bloqueada"
           }
         }
       }
@@ -4464,13 +4464,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "¿Descartar Cambios?"
+            "value" : "¿Descartar cambios?"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Descartar Alterações?"
+            "value" : "Descartar alterações?"
           }
         }
       }
@@ -4625,13 +4625,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Duplicar Perfil"
+            "value" : "Duplicar perfil"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Duplicar Perfil"
+            "value" : "Duplicar perfil"
           }
         }
       }
@@ -4809,13 +4809,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Editar Perfil"
+            "value" : "Editar perfil"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Editar Perfil"
+            "value" : "Editar perfil"
           }
         }
       }
@@ -4901,13 +4901,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Acceso de Emergencia"
+            "value" : "Acceso de emergencia"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Acesso de Emergência"
+            "value" : "Acesso de emergência"
           }
         }
       }
@@ -4924,13 +4924,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Desbloqueo de Emergencia"
+            "value" : "Desbloqueo de emergencia"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Desbloqueio de Emergência"
+            "value" : "Desbloqueio de emergência"
           }
         }
       }
@@ -5292,13 +5292,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Corregir Horario"
+            "value" : "Corregir horario"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Corrigir Horário"
+            "value" : "Corrigir horário"
           }
         }
       }
@@ -5338,13 +5338,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Iniciado a la Fuerza"
+            "value" : "Iniciado a la fuerza"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Iniciado à Força"
+            "value" : "Iniciado à força"
           }
         }
       }
@@ -5384,13 +5384,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Un Nuevo Comienzo en Cada Toque"
+            "value" : "Un nuevo comienzo en cada toque"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Um Novo Começo a Cada Toque"
+            "value" : "Um novo começo a cada toque"
           }
         }
       }
@@ -5453,13 +5453,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Obtener un Código de Desbloqueo"
+            "value" : "Obtener un código de desbloqueo"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Obter um Código de Desbloqueio"
+            "value" : "Obter um código de desbloqueio"
           }
         }
       }
@@ -5522,13 +5522,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Primeros Pasos"
+            "value" : "Primeros pasos"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Primeiros Passos"
+            "value" : "Primeiros passos"
           }
         }
       }
@@ -5556,13 +5556,13 @@
         }
       }
     },
-    "Got it" : {
+    "Got It" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Got it"
+            "value" : "Got It"
           }
         },
         "es" : {
@@ -5591,13 +5591,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Actividades de Concesión"
+            "value" : "Actividades de concesión"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Atividades de Concessão"
+            "value" : "Atividades de concessão"
           }
         }
       }
@@ -5660,13 +5660,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ocultar Botón Detener"
+            "value" : "Ocultar botón Detener"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ocultar Botão Parar"
+            "value" : "Ocultar botão Parar"
           }
         }
       }
@@ -5847,13 +5847,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En Curso"
+            "value" : "En curso"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Em Curso"
+            "value" : "Em curso"
           }
         }
       }
@@ -5916,13 +5916,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Código No Válido"
+            "value" : "Código no válido"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Código Inválido"
+            "value" : "Código inválido"
           }
         }
       }
@@ -5939,13 +5939,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "URL No Válida"
+            "value" : "URL no válida"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "URL Inválido"
+            "value" : "URL inválido"
           }
         }
       }
@@ -6011,13 +6011,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nombre del Elemento"
+            "value" : "Nombre del elemento"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nome do Item"
+            "value" : "Nome do item"
           }
         }
       }
@@ -6034,13 +6034,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mes Pasado"
+            "value" : "Mes pasado"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mês Passado"
+            "value" : "Mês passado"
           }
         }
       }
@@ -6057,13 +6057,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Semana Pasada"
+            "value" : "Semana pasada"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Semana Passada"
+            "value" : "Semana passada"
           }
         }
       }
@@ -6172,13 +6172,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Actividad en Directo"
+            "value" : "Actividad en directo"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Atividade em Tempo Real"
+            "value" : "Atividade em tempo real"
           }
         }
       }
@@ -6201,7 +6201,7 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ficaste Bloqueado e Perdeste o Teu Ctrus?"
+            "value" : "Ficaste bloqueado e perdeste o teu Ctrus?"
           }
         }
       }
@@ -6275,13 +6275,13 @@
         }
       }
     },
-    "Manage chart" : {
+    "Manage Chart" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Manage chart"
+            "value" : "Manage Chart"
           }
         },
         "es" : {
@@ -6356,13 +6356,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Inicio Manual"
+            "value" : "Inicio manual"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Início Manual"
+            "value" : "Início manual"
           }
         }
       }
@@ -6534,13 +6534,13 @@
         }
       }
     },
-    "Name this profile" : {
+    "Name This Profile" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Name this profile"
+            "value" : "Name This Profile"
           }
         },
         "es" : {
@@ -6615,13 +6615,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nuevo Perfil"
+            "value" : "Nuevo perfil"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Novo Perfil"
+            "value" : "Novo perfil"
           }
         }
       }
@@ -6707,13 +6707,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "NFC + Temporizador de Pausa"
+            "value" : "NFC + temporizador de pausa"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "NFC + Temporizador de Pausa"
+            "value" : "NFC + temporizador de pausa"
           }
         }
       }
@@ -6730,13 +6730,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "NFC + Temporizador"
+            "value" : "NFC + temporizador"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "NFC + Temporizador"
+            "value" : "NFC + temporizador"
           }
         }
       }
@@ -7075,13 +7075,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sin Perfil"
+            "value" : "Sin perfil"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sem Perfil"
+            "value" : "Sem perfil"
           }
         }
       }
@@ -7144,13 +7144,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sin Horario Establecido"
+            "value" : "Sin horario establecido"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sem Horário Definido"
+            "value" : "Sem horário definido"
           }
         }
       }
@@ -7236,13 +7236,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No Autorizado"
+            "value" : "No autorizado"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Não Autorizado"
+            "value" : "Não autorizado"
           }
         }
       }
@@ -7293,13 +7293,13 @@
         }
       }
     },
-    "Not right now" : {
+    "Not Right Now" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Not right now"
+            "value" : "Not Right Now"
           }
         },
         "es" : {
@@ -7374,13 +7374,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "De Descanso"
+            "value" : "De descanso"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Em Pausa"
+            "value" : "Em pausa"
           }
         }
       }
@@ -7397,13 +7397,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En Descanso"
+            "value" : "En descanso"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Em Pausa"
+            "value" : "Em pausa"
           }
         }
       }
@@ -7581,13 +7581,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tiempo de Apertura"
+            "value" : "Tiempo de apertura"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tempo de Abertura"
+            "value" : "Tempo de abertura"
           }
         }
       }
@@ -7650,13 +7650,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Supera el Límite de 50 Apps"
+            "value" : "Supera el límite de 50 apps"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Acima do Limite de 50 Apps"
+            "value" : "Acima do limite de 50 apps"
           }
         }
       }
@@ -7696,13 +7696,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Duración de la Pausa"
+            "value" : "Duración de la pausa"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Duração da Pausa"
+            "value" : "Duração da pausa"
           }
         }
       }
@@ -7719,13 +7719,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pausa Bloqueada"
+            "value" : "Pausa bloqueada"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pausa Bloqueada"
+            "value" : "Pausa bloqueada"
           }
         }
       }
@@ -7748,7 +7748,7 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Em Pausa"
+            "value" : "Em pausa"
           }
         }
       }
@@ -7768,13 +7768,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Desbloqueos Físicos"
+            "value" : "Desbloqueos físicos"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Desbloqueios Físicos"
+            "value" : "Desbloqueios físicos"
           }
         }
       }
@@ -7860,13 +7860,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Impedir Eliminación de Apps"
+            "value" : "Impedir eliminación de apps"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Impedir Eliminação de Apps"
+            "value" : "Impedir eliminação de apps"
           }
         }
       }
@@ -7906,13 +7906,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Impedir Instalación de Nuevas Apps"
+            "value" : "Impedir instalación de nuevas apps"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Impedir Instalação de Novas Apps"
+            "value" : "Impedir instalação de novas apps"
           }
         }
       }
@@ -7975,13 +7975,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Acciones del Perfil"
+            "value" : "Acciones del perfil"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ações do Perfil"
+            "value" : "Ações do perfil"
           }
         }
       }
@@ -7998,13 +7998,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ID del Perfil"
+            "value" : "ID del perfil"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ID do Perfil"
+            "value" : "ID do perfil"
           }
         }
       }
@@ -8021,13 +8021,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nombre del Perfil"
+            "value" : "Nombre del perfil"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nome do Perfil"
+            "value" : "Nome do perfil"
           }
         }
       }
@@ -8228,13 +8228,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Acción Protegida"
+            "value" : "Acción protegida"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ação Protegida"
+            "value" : "Ação protegida"
           }
         }
       }
@@ -8308,13 +8308,13 @@
         }
       }
     },
-    "Quick pause" : {
+    "Quick Pause" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quick pause"
+            "value" : "Quick Pause"
           }
         },
         "es" : {
@@ -8435,13 +8435,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Renombrar Elemento"
+            "value" : "Renombrar elemento"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Renomear Item"
+            "value" : "Renomear item"
           }
         }
       }
@@ -8481,13 +8481,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Restablecer Estado de Bloqueo"
+            "value" : "Restablecer estado de bloqueo"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Repor Estado de Bloqueio"
+            "value" : "Repor estado de bloqueio"
           }
         }
       }
@@ -8504,13 +8504,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Restablecer Aperturas"
+            "value" : "Restablecer aperturas"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Repor Aberturas"
+            "value" : "Repor aberturas"
           }
         }
       }
@@ -8607,13 +8607,13 @@
         }
       }
     },
-    "Review your profile" : {
+    "Review Your Profile" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Review your profile"
+            "value" : "Review Your Profile"
           }
         },
         "es" : {
@@ -8722,13 +8722,13 @@
         }
       }
     },
-    "Schedule needs repair" : {
+    "Schedule Needs Repair" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Schedule needs repair"
+            "value" : "Schedule Needs Repair"
           }
         },
         "es" : {
@@ -8757,36 +8757,36 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Acceso a Tiempo de Uso"
+            "value" : "Acceso a Tiempo de uso"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Acesso ao Tempo de Ecrã"
+            "value" : "Acesso ao Tempo de ecrã"
           }
         }
       }
     },
-    "Screen Time access needed" : {
+    "Screen Time Access Needed" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Screen Time access needed"
+            "value" : "Screen Time Access Needed"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se necesita acceso a Tiempo de Uso"
+            "value" : "Se necesita acceso a Tiempo de uso"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "É necessário acesso ao Tempo de Ecrã"
+            "value" : "É necessário acesso ao Tempo de ecrã"
           }
         }
       }
@@ -8803,13 +8803,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ver Todo"
+            "value" : "Ver todo"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ver Tudo"
+            "value" : "Ver tudo"
           }
         }
       }
@@ -8849,13 +8849,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Seleccionar Apps a Permitir"
+            "value" : "Seleccionar apps a permitir"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Selecionar Apps a Permitir"
+            "value" : "Selecionar apps a permitir"
           }
         }
       }
@@ -8872,13 +8872,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Seleccionar Apps a Restringir"
+            "value" : "Seleccionar apps a restringir"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Selecionar Apps a Restringir"
+            "value" : "Selecionar apps a restringir"
           }
         }
       }
@@ -8895,13 +8895,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Seleccionar Dominios a Permitir"
+            "value" : "Seleccionar dominios a permitir"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Selecionar Domínios a Permitir"
+            "value" : "Selecionar domínios a permitir"
           }
         }
       }
@@ -8918,13 +8918,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Seleccionar Dominios a Restringir"
+            "value" : "Seleccionar dominios a restringir"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Selecionar Domínios a Restringir"
+            "value" : "Selecionar domínios a restringir"
           }
         }
       }
@@ -8987,13 +8987,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Seleccionar Mes..."
+            "value" : "Seleccionar mes..."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Selecionar Mês..."
+            "value" : "Selecionar mês..."
           }
         }
       }
@@ -9056,13 +9056,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Seleccionar Semana..."
+            "value" : "Seleccionar semana..."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Selecionar Semana..."
+            "value" : "Selecionar semana..."
           }
         }
       }
@@ -9102,13 +9102,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Detalles de la Sesión"
+            "value" : "Detalles de la sesión"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Detalhes da Sessão"
+            "value" : "Detalhes da sessão"
           }
         }
       }
@@ -9125,13 +9125,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Información de la Sesión"
+            "value" : "Información de la sesión"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Informação da Sessão"
+            "value" : "Informação da sessão"
           }
         }
       }
@@ -9171,13 +9171,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Protección de la Sesión"
+            "value" : "Protección de la sesión"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Proteção da Sessão"
+            "value" : "Proteção da sessão"
           }
         }
       }
@@ -9263,13 +9263,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Define un Desbloqueo Físico para continuar."
+            "value" : "Define un desbloqueo físico para continuar."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Define um Desbloqueio Físico para continuar."
+            "value" : "Define um desbloqueio físico para continuar."
           }
         }
       }
@@ -9286,24 +9286,24 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Definir Duración"
+            "value" : "Definir duración"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Definir Duração"
+            "value" : "Definir duração"
           }
         }
       }
     },
-    "Set your Ctrus" : {
+    "Set Your Ctrus" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Set your Ctrus"
+            "value" : "Set Your Ctrus"
           }
         },
         "es" : {
@@ -9378,13 +9378,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mostrar Gráfico"
+            "value" : "Mostrar gráfico"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mostrar Gráfico"
+            "value" : "Mostrar gráfico"
           }
         }
       }
@@ -9591,13 +9591,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Iniciar Bloqueo"
+            "value" : "Iniciar bloqueo"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Iniciar Bloqueio"
+            "value" : "Iniciar bloqueio"
           }
         }
       }
@@ -9614,13 +9614,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Iniciar Perfil de Ctrus"
+            "value" : "Iniciar perfil de Ctrus"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Iniciar Perfil do Ctrus"
+            "value" : "Iniciar perfil do Ctrus"
           }
         }
       }
@@ -9683,13 +9683,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Iniciar Perfil"
+            "value" : "Iniciar perfil"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Iniciar Perfil"
+            "value" : "Iniciar perfil"
           }
         }
       }
@@ -9890,13 +9890,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "¿Sigues ahí? Tienes que configurar un código en tu iPhone para que Tiempo de Uso funcione bien."
+            "value" : "¿Sigues ahí? Tienes que configurar un código en tu iPhone para que Tiempo de uso funcione bien."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ainda aqui? Tens de definir um código no teu iPhone para o Tempo de Ecrã funcionar bem."
+            "value" : "Ainda aqui? Tens de definir um código no teu iPhone para o Tempo de ecrã funcionar bem."
           }
         }
       }
@@ -9959,13 +9959,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Detener Sesión Activa de Ctrus"
+            "value" : "Detener sesión activa de Ctrus"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Terminar Sessão Ativa do Ctrus"
+            "value" : "Terminar sessão ativa do Ctrus"
           }
         }
       }
@@ -10005,13 +10005,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Detener Perfil de Ctrus"
+            "value" : "Detener perfil de Ctrus"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Terminar Perfil do Ctrus"
+            "value" : "Terminar perfil do Ctrus"
           }
         }
       }
@@ -10028,13 +10028,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Detención Bloqueada"
+            "value" : "Detención bloqueada"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Paragem Bloqueada"
+            "value" : "Paragem bloqueada"
           }
         }
       }
@@ -10143,13 +10143,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Concesiones Guardadas"
+            "value" : "Concesiones guardadas"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Concessões Guardadas"
+            "value" : "Concessões guardadas"
           }
         }
       }
@@ -10189,13 +10189,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Configuración de Estrategia"
+            "value" : "Configuración de estrategia"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Configuração da Estratégia"
+            "value" : "Configuração da estratégia"
           }
         }
       }
@@ -10534,13 +10534,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Acceso Temporal"
+            "value" : "Acceso temporal"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Acesso Temporário"
+            "value" : "Acesso temporário"
           }
         }
       }
@@ -10557,13 +10557,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Acceso Temporal + NFC"
+            "value" : "Acceso temporal + NFC"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Acesso Temporário + NFC"
+            "value" : "Acesso temporário + NFC"
           }
         }
       }
@@ -10580,13 +10580,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El Acceso Temporal ya concede aperturas breves para apps y categorías bloqueadas, por lo que los descansos cronometrados no son necesarios."
+            "value" : "El acceso temporal ya concede aperturas breves para apps y categorías bloqueadas, por lo que los descansos cronometrados no son necesarios."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Acesso Temporário já concede aberturas breves para apps e categorias bloqueadas, por isso as pausas cronometradas não são necessárias."
+            "value" : "O acesso temporário já concede aberturas breves para apps e categorias bloqueadas, por isso as pausas cronometradas não são necessárias."
           }
         }
       }
@@ -10744,13 +10744,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Color del Tema"
+            "value" : "Color del tema"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cor do Tema"
+            "value" : "Cor do tema"
           }
         }
       }
@@ -10905,13 +10905,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Este Mes"
+            "value" : "Este mes"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Este Mês"
+            "value" : "Este mês"
           }
         }
       }
@@ -11066,13 +11066,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esta Semana"
+            "value" : "Esta semana"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esta Semana"
+            "value" : "Esta semana"
           }
         }
       }
@@ -11181,13 +11181,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Temporizador + Manual"
+            "value" : "Temporizador + manual"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Temporizador + Manual"
+            "value" : "Temporizador + manual"
           }
         }
       }
@@ -11204,13 +11204,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Configuración del Temporizador"
+            "value" : "Configuración del temporizador"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Definições do Temporizador"
+            "value" : "Definições do temporizador"
           }
         }
       }
@@ -11365,13 +11365,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tiempo Total de Descanso"
+            "value" : "Tiempo total de descanso"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tempo Total de Pausa"
+            "value" : "Tempo total de pausa"
           }
         }
       }
@@ -11388,13 +11388,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tiempo Total de Enfoque"
+            "value" : "Tiempo total de enfoque"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tempo Total de Foco"
+            "value" : "Tempo total de foco"
           }
         }
       }
@@ -11480,13 +11480,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No Se Pudo Cambiar el Icono de la App"
+            "value" : "No se pudo cambiar el icono de la app"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Não Foi Possível Alterar o Ícone da App"
+            "value" : "Não foi possível alterar o ícone da app"
           }
         }
       }
@@ -11549,13 +11549,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Claves de Concesión No Decodificables"
+            "value" : "Claves de concesión no decodificables"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chaves de Concessão Não Decodificáveis"
+            "value" : "Chaves de concessão não decodificáveis"
           }
         }
       }
@@ -11848,13 +11848,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ver Estadísticas"
+            "value" : "Ver estadísticas"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ver Estatísticas"
+            "value" : "Ver estatísticas"
           }
         }
       }
@@ -11963,13 +11963,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Necesitamos Acceso a Tiempo de Uso para empezar"
+            "value" : "Necesitamos acceso a Tiempo de uso para empezar"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Precisamos de Acesso ao Tempo de Ecrã para começar"
+            "value" : "Precisamos de acesso ao Tempo de ecrã para começar"
           }
         }
       }
@@ -12009,13 +12009,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dominios Web:"
+            "value" : "Dominios web:"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Domínios Web:"
+            "value" : "Domínios web:"
           }
         }
       }

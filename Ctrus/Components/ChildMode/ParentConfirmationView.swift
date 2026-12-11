@@ -154,7 +154,7 @@ struct ParentConfirmationView: View {
 
     case .confirmNewCode:
       VStack(spacing: 12) {
-        Text("Enter the code again")
+        Text("Enter the Code Again")
           .font(.subheadline)
           .foregroundStyle(.secondary)
 

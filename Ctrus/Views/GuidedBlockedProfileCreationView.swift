@@ -44,25 +44,25 @@ private enum GuidedProfileStep: Int, Identifiable {
   var introTitle: String {
     switch self {
     case .name:
-      return String(localized: "Name this profile")
+      return String(localized: "Name This Profile")
     case .strategy:
-      return String(localized: "Choose how it starts")
+      return String(localized: "Choose How It Starts")
     case .endTime:
-      return String(localized: "Choose how it ends")
+      return String(localized: "Choose How It Ends")
     case .apps:
-      return String(localized: "Choose apps and how to block them")
+      return String(localized: "Choose Apps and How to Block Them")
     case .domains:
-      return String(localized: "Choose domains and how to block them")
+      return String(localized: "Choose Domains and How to Block Them")
     case .strictUnlocks:
-      return String(localized: "Set your Ctrus")
+      return String(localized: "Set Your Ctrus")
     case .schedule:
-      return String(localized: "Set your schedule")
+      return String(localized: "Set Your Schedule")
     case .breaks:
-      return String(localized: "Allow breaks")
+      return String(localized: "Allow Breaks")
     case .strictSafeguards:
-      return String(localized: "Choose session protection")
+      return String(localized: "Choose Session Protection")
     case .review:
-      return String(localized: "Review your profile")
+      return String(localized: "Review Your Profile")
     }
   }
 
@@ -76,7 +76,7 @@ private enum GuidedProfileStep: Int, Identifiable {
     case .endTime:
       return String(
         localized:
-          "End the session with your Ctrus, or also let it stop on its own at a time you choose.")
+          "Your Ctrus always ends the session. You can also have it end on its own at a set time.")
     case .apps:
       return String(
         localized: "Select the apps or categories this profile should restrict or allow.")
@@ -277,7 +277,7 @@ struct GuidedBlockedProfileCreationView: View {
 
   private var currentStepIntroTitle: String {
     if currentStep == .breaks && !draft.selectedStrategyAllowsTimedBreaks {
-      return String(localized: "Breaks are off")
+      return String(localized: "Breaks Are Off")
     }
 
     return currentStep.introTitle
