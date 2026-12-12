@@ -11758,13 +11758,13 @@
         }
       }
     },
-    "Only With Your Ctrus": {
+    "Only with Your Ctrus": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Only With Your Ctrus"
+            "value": "Only with Your Ctrus"
           }
         },
         "es": {

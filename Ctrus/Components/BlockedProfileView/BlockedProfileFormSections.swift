@@ -100,7 +100,7 @@ struct BlockedProfileEndTimeFields: View {
   var body: some View {
     // Two options, one always on: turning either off turns the other on.
     CustomToggle(
-      title: String(localized: "Only With Your Ctrus"),
+      title: String(localized: "Only with Your Ctrus"),
       description: String(localized: "The session runs until you scan your Ctrus."),
       isOn: Binding(get: { !draft.endsAtTime }, set: { draft.endsAtTime = !$0 }),
       isDisabled: disabled
