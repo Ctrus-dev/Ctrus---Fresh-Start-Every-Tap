@@ -201,7 +201,9 @@ final class SessionTimeCalculatorTests: XCTestCase {
     )
   }
 
-  func testScheduledSessionWithDurationCountsDown() {
+  // Schedules saved before the duration option went away still carry one;
+  // the session must ignore it and run until the Ctrus is scanned.
+  func testScheduledSessionWithStoredDurationCountsUp() {
     let startTime = Date(timeIntervalSinceReferenceDate: 1_000)
     let profile = makeProfile(
       strategyId: ScheduleBlockingStrategy.id,
@@ -215,18 +217,15 @@ final class SessionTimeCalculatorTests: XCTestCase {
 
     let currentTime = startTime.addingTimeInterval(30 * 60)
 
-    XCTAssertEqual(
-      SessionTimeCalculator.expectedEndTime(for: session),
-      startTime.addingTimeInterval(2 * 60 * 60)
-    )
+    XCTAssertNil(SessionTimeCalculator.expectedEndTime(for: session))
     XCTAssertEqual(
       SessionTimeCalculator.displayedTime(for: session, at: currentTime),
-      90 * 60,
+      30 * 60,
       accuracy: 0.1
     )
   }
 
-  func testScheduleEndComponentsFollowDuration() {
+  func testScheduleEndComponentsIgnoreStoredDuration() {
     var schedule = makeSchedule(durationInHours: nil)
     XCTAssertFalse(schedule.hasAutomaticEnd)
     XCTAssertEqual(schedule.endComponents.hour, 23)
@@ -236,9 +235,18 @@ final class SessionTimeCalculatorTests: XCTestCase {
     schedule.startMinute = 30
     schedule.durationInHours = 4
 
-    XCTAssertTrue(schedule.hasAutomaticEnd)
-    XCTAssertEqual(schedule.endComponents.hour, 2)
-    XCTAssertEqual(schedule.endComponents.minute, 30)
+    XCTAssertFalse(schedule.hasAutomaticEnd)
+    XCTAssertEqual(schedule.endComponents.hour, 23)
+    XCTAssertEqual(schedule.endComponents.minute, 59)
+  }
+
+  func testLateScheduleStartKeepsTheMinimumMonitoredWindow() {
+    var schedule = makeSchedule(durationInHours: nil)
+    schedule.startHour = 23
+    schedule.startMinute = 50
+
+    XCTAssertEqual(schedule.endComponents.hour, 0)
+    XCTAssertEqual(schedule.endComponents.minute, 5)
   }
 
   private func makeSchedule(durationInHours: Int?) -> BlockedProfileSchedule {
