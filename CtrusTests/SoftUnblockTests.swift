@@ -1,7 +1,7 @@
 import DeviceActivity
 import XCTest
 
-@testable import Ctrus
+@testable import Ctrus___Fresh_Start__Every_Tap
 
 final class SoftUnblockTests: XCTestCase {
   func testStrategyConfigurationRoundTrips() {

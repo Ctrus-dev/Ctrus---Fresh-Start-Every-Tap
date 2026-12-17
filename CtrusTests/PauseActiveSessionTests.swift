@@ -1,7 +1,7 @@
 import SwiftData
 import XCTest
 
-@testable import Ctrus
+@testable import Ctrus___Fresh_Start__Every_Tap
 
 @MainActor
 final class PauseActiveSessionTests: XCTestCase {

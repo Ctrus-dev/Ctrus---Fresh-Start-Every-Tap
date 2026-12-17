@@ -1,6 +1,6 @@
 import XCTest
 
-@testable import Ctrus
+@testable import Ctrus___Fresh_Start__Every_Tap
 
 final class SessionTimeCalculatorTests: XCTestCase {
   func testTimerSessionDisplaysRemainingTime() {
