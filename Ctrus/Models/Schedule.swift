@@ -464,11 +464,17 @@ struct ScheduleSkip: Equatable {
       || isSkipUntilActive(now: now, calendar: calendar)
   }
 
+  // Stored a day longer than it shows as active: an alarm mode session that
+  // starts before midnight rings the next morning, and the app would start
+  // that occurrence as a missed one — alarm and all — if the skip covering it
+  // were already gone. `skips` matches on the start's day, so keeping it
+  // around doesn't touch the next occurrence.
   func clearingExpired(now: Date = Date(), calendar: Calendar = .current) -> ScheduleSkip {
-    ScheduleSkip(
-      skipNextOccurrence: isNextOccurrenceSkipActive(now: now, calendar: calendar)
+    guard let yesterday = calendar.date(byAdding: .day, value: -1, to: now) else { return self }
+    return ScheduleSkip(
+      skipNextOccurrence: isNextOccurrenceSkipActive(now: yesterday, calendar: calendar)
         ? skipNextOccurrence : nil,
-      skipUntil: isSkipUntilActive(now: now, calendar: calendar) ? skipUntil : nil
+      skipUntil: isSkipUntilActive(now: yesterday, calendar: calendar) ? skipUntil : nil
     )
   }
 }

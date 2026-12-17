@@ -41,7 +41,8 @@ final class ScheduleSkipTests: XCTestCase {
 
     XCTAssertTrue(skip.isActive(now: date(6, 23, 59), calendar: calendar))
     XCTAssertFalse(skip.isActive(now: date(7, 0, 0), calendar: calendar))
-    XCTAssertNil(skip.clearingExpired(now: date(7, 0, 1), calendar: calendar).skipUntil)
+    XCTAssertNotNil(skip.clearingExpired(now: date(7, 7, 0), calendar: calendar).skipUntil)
+    XCTAssertNil(skip.clearingExpired(now: date(8, 0, 1), calendar: calendar).skipUntil)
   }
 
   func testGivenSkipNext_WhenItsDayEnds_ThenItExpires() {
@@ -49,6 +50,22 @@ final class ScheduleSkipTests: XCTestCase {
 
     XCTAssertTrue(skip.isActive(now: date(2, 23, 30), calendar: calendar))
     XCTAssertFalse(skip.isActive(now: date(3, 0, 1), calendar: calendar))
+  }
+
+  func testGivenSkipBeforeMidnight_WhenAppOpensNextMorning_ThenStillSkipped() {
+    let alarmSchedule = BlockedProfileSchedule(
+      days: [.monday], startHour: 22, startMinute: 50, updatedAt: date(1), alarmHour: 7,
+      alarmMinute: 0)
+    let skip = ScheduleSkip(skipNextOccurrence: date(2, 22, 50))
+    let morning = date(3, 7, 5)
+
+    let kept = skip.clearingExpired(now: morning, calendar: calendar)
+
+    XCTAssertEqual(kept, skip)
+    XCTAssertNil(
+      alarmSchedule.currentAlarmOccurrenceStart(
+        now: morning, grace: 30 * 60, skip: kept, calendar: calendar))
+    XCTAssertNil(skip.clearingExpired(now: date(4, 0, 1), calendar: calendar).skipNextOccurrence)
   }
 
   func testGivenCountingUntilAFriday_WhenTodaysSessionAlreadyStarted_ThenItIsNotCounted() {
